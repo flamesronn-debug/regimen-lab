@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="manifest.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5-Month Body & Regimen Lab — Pro Edition v3</title>
+<title>5-Month Body & Regimen Lab — Pro Edition v4</title>
 <style>
   :root {
     --primary: #0d9488;
@@ -21,11 +20,6 @@
     --success: #10b981;
   }
   * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
   header {
@@ -298,7 +292,7 @@
     <div class="card">
       <div class="card-header">
         <h2>1. Date & Regimen Strategy</h2>
-        <span class="badge saved" id="autosave-badge">Auto-Save Active</span>
+        <div style="display:flex; gap:6px; align-items:center;"><button class="btn-copy" style="background:#dcfce7; color:#166534; border-color:#86efac;" onclick="manualSaveNow()">Save Now</button><span class="badge saved" id="autosave-badge">Auto-Save Active</span></div>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
@@ -921,7 +915,7 @@
       </div>
       <div style="overflow-x:auto;">
         <table>
-          <thead><tr><th>Date</th><th>Score</th><th>Junk kcal</th><th>Workout Burn</th><th>Action</th></tr></thead>
+          <thead><tr><th>Date</th><th>Food / Target</th><th>Score</th><th>Burn</th><th>Action</th></tr></thead>
           <tbody id="history-body"></tbody>
         </table>
       </div>
@@ -1181,8 +1175,9 @@
   }
 
   function getDay1Weight() {
-    const base = getMilestones().find(m => m.stage === 'Day 1 Baseline');
-    return (base && base.weight) ? parseFloat(base.weight) : 75;
+    const ms = getMilestones().filter(m => m.weight !== null && m.weight !== '' && !isNaN(parseFloat(m.weight)));
+    if (ms.length > 0) return parseFloat(ms[ms.length - 1].weight);
+    return 75;
   }
 
   function recalcWorkout() {
@@ -1213,7 +1208,7 @@
     } else {
       coachBox.innerHTML = `<strong>Progressive Overload Coach:</strong> Maintain your current reps with crisp controlled form.`;
     }
-    updateDeficitMeter(burnKcal, getJunkKcal());
+    updateDeficitMeter(burnKcal);
     return { tutSec, burnKcal };
   }
 
@@ -1315,6 +1310,9 @@
       appetite: parseInt(getSelectedChips('appetite')) || 2,
       digestion: getSelectedChips('digestion'),
       mindset: getSelectedChips('mindset'),
+      totalFood: calcBreakfastKcal() + calcMainMealKcal('lunch') + calcMainMealKcal('supper') + junkKcal,
+      autoTarget: getAutoTargetKcal(),
+      overTargetKcal: Math.max(0, (calcBreakfastKcal() + calcMainMealKcal('lunch') + calcMainMealKcal('supper') + junkKcal - burnKcal) - getAutoTargetKcal()),
       note: document.getElementById('daily-note').value.trim()
     };
     entry.score = computeDailyScore(entry);
@@ -1540,7 +1538,7 @@
       : `<span class="hint">Log meals with "Hours Kept Full" to rank your highest-satiety Kenyan meals.</span>`;
 
     document.getElementById('history-body').innerHTML = logs.slice().reverse().slice(0, 30).map(l =>
-      `<tr><td><strong>${l.date}</strong></td><td>${l.score || '--'}/100</td><td>${l.junkKcal || 0} kcal</td><td>${l.burnKcal || 0} kcal</td><td><button class="btn-copy" onclick="editLog('${l.date}')">Edit</button></td></tr>`
+      `<tr><td><strong>${l.date}</strong></td><td>${l.totalFood != null ? l.totalFood.toLocaleString() : '--'} / ${l.autoTarget != null ? l.autoTarget.toLocaleString() : '--'} kcal${l.overTargetKcal > 0 ? ' <span style="color:#e11d48;font-weight:700;">(+'+l.overTargetKcal+' over)</span>' : ''}</td><td>${l.score || '--'}/100</td><td>${l.burnKcal || 0} kcal</td><td><button class="btn-copy" onclick="editLog('${l.date}')">Edit</button></td></tr>`
     ).join('');
 
     const metrics = [
@@ -1645,6 +1643,33 @@
       renderMilestones(); renderAnalytics(); showToast("All data cleared.");
     }
   }
+
+
+  function manualSaveNow() {
+    autoSaveCurrentDay();
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const badge = document.getElementById('autosave-badge');
+    if (badge) badge.innerText = `Saved ${hh}:${mm}`;
+    showToast(`All inputs saved (${hh}:${mm})`);
+  }
+
+  // Bullet-proof refresh: persist current state before page unload or tab hide
+  window.addEventListener('beforeunload', () => {
+    try {
+      const entry = collectFormEntry();
+      const logs = getLogs().filter(l => l.date !== entry.date);
+      logs.push(entry);
+      logs.sort((a, b) => a.date.localeCompare(b.date));
+      localStorage.setItem('regimen_daily_logs', JSON.stringify(logs));
+    } catch (e) {}
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      try { autoSaveCurrentDay(); } catch (e) {}
+    }
+  });
 
   loadDailyQuote();
   updateStrategyPointer();
