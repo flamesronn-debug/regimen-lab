@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5-Month Body & Regimen Lab — Pro Edition v2</title>
+<style>
+  :root {
+    --primary: #0d9488;
+    --primary-dark: #0f766e;
+    --primary-light: #ccfbf1;
+    --secondary: #4f46e5;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --danger: #e11d48;
+    --warn: #f59e0b;
+    --success: #10b981;
+  }
+  * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #115e59 60%, #0d9488 100%);
+    color: white; padding: 18px 18px 15px; position: sticky; top: 0; z-index: 60;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.25);
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: center; max-width: 780px; margin: 0 auto; gap: 10px; }
+  header h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.3px; }
+  header p { margin: 2px 0 0; font-size: 0.76rem; color: #99f6e4; }
+  .streak-pill {
+    background: rgba(255,255,255,0.14); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25); padding: 6px 12px;
+    border-radius: 20px; font-size: 0.76rem; font-weight: 700; color: #fde047; white-space: nowrap;
+  }
+
+  .nav-wrap {
+    background: rgba(255,255,255,0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); position: sticky; top: 69px; z-index: 50; padding: 8px 12px;
+  }
+  .tabs {
+    display: flex; max-width: 780px; margin: 0 auto; gap: 6px;
+    background: #e2e8f0; padding: 4px; border-radius: 12px;
+  }
+  .tab-btn {
+    flex: 1; padding: 9px 6px; border: none; background: transparent;
+    font-weight: 700; font-size: 0.8rem; color: #475569; cursor: pointer;
+    border-radius: 9px; transition: all 0.2s ease;
+  }
+  .tab-btn.active { background: white; color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+  .container { max-width: 780px; margin: 16px auto; padding: 0 14px; }
+  .section-view { display: none; animation: fadeIn 0.22s ease; }
+  .section-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Inspiration Banner */
+  .quote-banner {
+    background: linear-gradient(135deg, #1e293b 0%, #0f766e 100%);
+    color: white; border-radius: 16px; padding: 16px 18px; margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14); position: relative;
+  }
+  .quote-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+  .quote-tag { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: #99f6e4; background: rgba(255,255,255,0.12); padding: 3px 9px; border-radius: 12px; }
+  .quote-text { font-size: 0.96rem; font-weight: 600; line-height: 1.45; margin: 6px 0 10px; }
+  .quote-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .q-btn {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); color: white;
+    padding: 5px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .q-btn:hover { background: rgba(255,255,255,0.28); }
+  .why-form { display: none; margin-top: 10px; gap: 6px; }
+  .why-form input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 0.84rem; }
+
+  /* Deficit Meter Strip */
+  .deficit-strip {
+    background: white; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px 15px;
+    margin-bottom: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;
+    box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .def-item strong { display: block; font-size: 1.05rem; color: #0f172a; }
+  .def-item span { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .def-good { color: #059669 !important; }
+  .def-warn { color: #d97706 !important; }
+  .def-bad { color: #e11d48 !important; }
+
+  .card {
+    background: var(--card); border-radius: 16px; padding: 18px;
+    margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+  }
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid #f1f5f9;
+  }
+  .card-header h2 { margin: 0; font-size: 1.02rem; font-weight: 800; color: #0f172a; }
+  .badge {
+    font-size: 0.68rem; background: var(--primary-light); color: var(--primary-dark);
+    padding: 4px 9px; border-radius: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35px;
+  }
+  .badge.danger { background: #ffe4e6; color: #be123c; }
+  .badge.warn { background: #fef3c7; color: #b45309; }
+  .badge.indigo { background: #e0e7ff; color: #3730a3; }
+  .badge.saved { background: #dcfce7; color: #166534; }
+
+  label.field-label { display: block; font-size: 0.82rem; font-weight: 700; margin: 12px 0 5px; color: #334155; }
+  .hint { font-size: 0.76rem; color: var(--muted); margin-bottom: 7px; display: block; line-height: 1.4; }
+
+  input[type="number"], input[type="text"], input[type="date"], select, textarea {
+    width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+    border-radius: 10px; font-size: 0.9rem; background: #f8fafc; transition: 0.15s;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--primary); background: #fff;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+  }
+
+  .pointer-box {
+    background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px;
+    padding: 10px 12px; font-size: 0.8rem; color: #115e59; margin-top: 10px; line-height: 1.4;
+  }
+
+  .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    padding: 7px 12px; border: 1.5px solid #cbd5e1; border-radius: 20px;
+    font-size: 0.79rem; background: #ffffff; cursor: pointer; user-select: none;
+    transition: all 0.15s ease; font-weight: 600; color: #334155;
+  }
+  .chip:hover { border-color: var(--primary); background: #f0fdfa; }
+  .chip.selected { background: var(--primary); color: white; border-color: var(--primary); }
+  .chip.mood-pos.selected { background: var(--success); border-color: var(--success); color: white; }
+  .chip.mood-neg.selected { background: var(--danger); border-color: var(--danger); color: white; }
+
+  .ex-grid { display: flex; flex-direction: column; gap: 9px; }
+  .ex-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding: 10px 12px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;
+  }
+  .ex-info strong { display: block; font-size: 0.9rem; color: #0f172a; }
+  .ex-info span { font-size: 0.73rem; color: var(--muted); }
+  .counter-box { display: flex; align-items: center; gap: 5px; }
+  .c-btn {
+    width: 34px; height: 34px; border-radius: 8px; border: 1px solid #cbd5e1;
+    background: white; font-weight: 800; font-size: 0.9rem; cursor: pointer; color: #0f172a;
+  }
+  .c-btn:hover { background: #e2e8f0; }
+  .c-input { width: 60px !important; text-align: center; padding: 6px !important; font-weight: 800; font-size: 0.95rem !important; background: white !important; }
+
+  .stopwatch-box {
+    background: linear-gradient(135deg, #0f172a, #1e293b); color: #38bdf8;
+    border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between;
+    align-items: center; margin-top: 10px; flex-wrap: wrap; gap: 8px;
+  }
+  .sw-time { font-size: 1.55rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .sw-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sw-btns button { padding: 7px 11px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.76rem; cursor: pointer; }
+
+  .rescue-step {
+    border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; background: #f8fafc;
+  }
+  .rescue-step.active-step { border-color: var(--primary); background: #f0fdfa; }
+  .rescue-title { font-size: 0.88rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+  .filler-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 8px; }
+  .filler-pill {
+    background: white; border: 1px solid #cbd5e1; border-radius: 9px; padding: 8px 10px;
+    font-size: 0.78rem; font-weight: 600;
+  }
+
+  .junk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 8px; }
+  .junk-item-card {
+    background: #fff1f2; border: 1px solid #fecdd3; border-radius: 11px; padding: 10px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .junk-item-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: #881337; }
+  .junk-item-top span { font-weight: 600; color: #be123c; font-size: 0.7rem; }
+
+  .btn-main {
+    width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white; border: none; border-radius: 12px; font-size: 0.96rem; font-weight: 800;
+    cursor: pointer; margin-top: 12px; box-shadow: 0 4px 14px rgba(13, 148, 136, 0.28);
+  }
+  .btn-sec {
+    padding: 8px 12px; background: #e2e8f0; color: #1e293b; border: none;
+    border-radius: 8px; font-weight: 700; font-size: 0.78rem; cursor: pointer;
+  }
+  .btn-sec:hover { background: #cbd5e1; }
+  .btn-copy {
+    background: #e0e7ff; color: #3730a3; border: 1px solid #c7d2fe; padding: 5px 10px;
+    border-radius: 8px; font-size: 0.73rem; font-weight: 700; cursor: pointer;
+  }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .stat-box {
+    background: linear-gradient(180deg, #ffffff, #f8fafc); border: 1px solid #e2e8f0;
+    border-radius: 12px; padding: 12px 14px; position: relative; overflow: hidden;
+  }
+  .stat-box::before { content: ""; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--primary); }
+  .stat-box .val { font-size: 1.3rem; font-weight: 800; color: #0f172a; }
+  .stat-box .lbl { font-size: 0.73rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+  canvas { width: 100%; height: 190px; background: #f8fafc; border-radius: 10px; border: 1px solid #e2e8f0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th, td { padding: 9px 7px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #f8fafc; color: #475569; font-weight: 700; }
+
+  .insight-item {
+    background: #f0fdfa; border-left: 4px solid var(--primary); padding: 11px 13px;
+    border-radius: 8px; margin-bottom: 9px; font-size: 0.84rem; line-height: 1.45;
+  }
+  .insight-item.alert { background: #fff1f2; border-left-color: var(--danger); }
+  .insight-item.warn { background: #fffbeb; border-left-color: var(--warn); }
+
+  #toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: white; padding: 11px 20px; border-radius: 30px;
+    font-size: 0.84rem; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    display: none; z-index: 100;
+  }
+  @media (max-width: 520px) {
+    .junk-grid, .filler-grid { grid-template-columns: 1fr; }
+    .deficit-strip { grid-template-columns: 1fr; text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>5-Month Body & Regimen Lab</h1>
+      <p>Kenyan Meals • Tempo Workouts • Craving Rescue • Stall Advisor</p>
+    </div>
+    <div class="streak-pill" id="header-streak">0 Days Logged</div>
+  </div>
+</header>
+
+<div class="nav-wrap">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('daily', this)">Daily Log</button>
+    <button class="tab-btn" onclick="switchTab('rescue', this)">Rescue Ladder</button>
+    <button class="tab-btn" onclick="switchTab('milestone', this)">Day 1 & Monthly</button>
+    <button class="tab-btn" onclick="switchTab('analytics', this)">5-Month Lab</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- TAB 1: DAILY LOG -->
+  <div id="tab-daily" class="section-view active">
+
+    <!-- 1. DAILY INSPIRATION & MINDSET BANNER -->
+    <div class="quote-banner">
+      <div class="quote-meta">
+        <span class="quote-tag" id="quote-tag">Daily Inspiration</span>
+        <span style="font-size:0.72rem; color:#cbd5e1;" id="quote-counter">155+ Offline Quotes</span>
+      </div>
+      <div class="quote-text" id="quote-text">"Trust the process, respect the portion, own the day."</div>
+      <div class="quote-actions">
+        <button class="q-btn" onclick="shuffleQuote()">Shuffle Quote</button>
+        <button class="q-btn" onclick="toggleWhyForm()">+ Add Personal Why</button>
+      </div>
+      <div class="why-form" id="why-form">
+        <input type="text" id="custom-why-input" placeholder="Write your own Personal Why reminder...">
+        <button class="q-btn" style="background:#10b981; border:none;" onclick="savePersonalWhy()">Save</button>
+      </div>
+    </div>
+
+    <!-- LIVE CALORIE DEFICIT METER -->
+    <div class="deficit-strip">
+      <div class="def-item">
+        <strong id="meter-burn">0 kcal</strong>
+        <span>Workout Burn (TUT)</span>
+      </div>
+      <div class="def-item">
+        <strong id="meter-junk">0 kcal</strong>
+        <span>Extra Junk / Treats</span>
+      </div>
+      <div class="def-item">
+        <strong id="meter-net" class="def-good">On Track</strong>
+        <span>Live Deficit Meter</span>
+      </div>
+    </div>
+
+    <!-- DATE & STRATEGY -->
+    <div class="card">
+      <div class="card-header">
+        <h2>1. Date & Regimen Strategy</h2>
+        <span class="badge saved" id="autosave-badge">Auto-Save Active</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label" style="margin-top:0;">Log Date</label>
+          <input type="date" id="log-date" onchange="loadDayIntoForm(this.value)">
+        </div>
+        <div>
+          <label class="field-label" style="margin-top:0;">Day Type</label>
+          <select id="day-type" onchange="autoSaveCurrentDay()">
+            <option value="Active Workout Day">Active Workout Day</option>
+            <option value="Active Rest / Walking">Active Rest / Walking</option>
+            <option value="Full Rest Day">Full Rest Day</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label">Primary Food Reduction Strategy Today</label>
+      <div class="chip-group" data-single="food-strategy">
+        <div class="chip selected" data-val="Portion Control (Smaller Fists/Slices)">Portion Control</div>
+        <div class="chip" data-val="16:8 Intermittent Fasting">16:8 Fasting</div>
+        <div class="chip" data-val="Zero Sugar & Zero Bread">Zero Sugar/Bread</div>
+        <div class="chip" data-val="Light/Early Supper">Light/Early Supper</div>
+        <div class="chip" data-val="Off-Plan / Normal Eating">Off-Plan / Normal</div>
+      </div>
+      <div class="pointer-box" id="strategy-pointer"></div>
+    </div>
+
+    <!-- 2A. BREAKFAST CARD (SAVE-AS-YOU-GO) -->
+    <div class="card">
+      <div class="card-header">
+        <h2>2. Breakfast (Save-As-You-Go)</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-copy" onclick="copyYesterdayMeal('bf')">Copy Yesterday</button>
+          <span class="badge" id="bf-status">Morning</span>
+        </div>
+      </div>
+
+      <label class="field-label" style="margin-top:0;">Breakfast Item</label>
+      <div class="chip-group" data-single="bf-item">
+        <div class="chip selected" data-val="Bread">Bread</div>
+        <div class="chip" data-val="Mandazi">Mandazi</div>
+        <div class="chip" data-val="Chapati">Chapati</div>
+        <div class="chip" data-val="Sweet Potatoes / Nduma">Sweet Potatoes / Nduma</div>
+        <div class="chip" data-val="Boiled Eggs">Boiled Eggs</div>
+        <div class="chip" data-val="Uji / Tea Only">Uji / Tea Only</div>
+        <div class="chip" data-val="Skipped (Fasted)">Skipped (Fasted)</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Quantity (Slices / Pieces)</label>
+          <input type="number" id="bf-qty" value="2" min="0" step="0.5" onchange="autoSaveCurrentDay()">
+        </div>
+        <div>
+          <label class="field-label">Tea/Coffee Sugar (tsp)</label>
+          <input type="number" id="bf-sugar" value="1" min="0" step="0.5" onchange="autoSaveCurrentDay()">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Spread (if Bread)</label>
+          <select id="bf-spread" onchange="autoSaveCurrentDay()">
+            <option value="None">None</option>
+            <option value="Blue Band">Blue Band</option>
+            <option value="Peanut Butter">Peanut Butter</option>
+            <option value="Jam / Honey">Jam / Honey</option>
+            <option value="Mixed Spreads">Mixed</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Spread (tsp / slice)</label>
+          <input type="number" id="bf-spread-spoons" value="0" min="0" step="0.5" onchange="autoSaveCurrentDay()">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Hours Kept Full (Satiety)</label>
+          <input type="number" id="bf-satiety" value="3" min="0" max="12" step="0.5" onchange="autoSaveCurrentDay()">
+        </div>
+        <div>
+          <label class="field-label">Post-Meal Feeling</label>
+          <select id="bf-feeling" onchange="autoSaveCurrentDay()">
+            <option value="Full & Energized">Full & Energized</option>
+            <option value="Neutral / Fine">Neutral / Fine</option>
+            <option value="Heavy / Sleepy">Heavy / Sleepy</option>
+            <option value="Hungry Soon">Hungry Soon</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2B. LUNCH CARD (SAVE-AS-YOU-GO) -->
+    <div class="card">
+      <div class="card-header">
+        <h2>3. Lunch (Save-As-You-Go)</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-copy" onclick="copyYesterdayMeal('lunch')">Copy Yesterday</button>
+          <span class="badge">Midday</span>
+        </div>
+      </div>
+
+      <label class="field-label" style="margin-top:0;">Lunch Combination</label>
+      <div class="chip-group" data-single="lunch-combo">
+        <div class="chip selected" data-val="Ugali + Mboga">Ugali + Mboga</div>
+        <div class="chip" data-val="Ugali + Mboga + Meat/Fish/Eggs">Ugali + Mboga + Protein</div>
+        <div class="chip" data-val="Rice + Beans">Rice + Beans</div>
+        <div class="chip" data-val="Rice + Dengu">Rice + Dengu</div>
+        <div class="chip" data-val="Chapati + Dengu/Beans">Chapati + Dengu/Beans</div>
+        <div class="chip" data-val="Mandazi + Dengu/Beans">Mandazi + Dengu/Beans</div>
+        <div class="chip" data-val="Githeri / Mukimo">Githeri / Mukimo</div>
+        <div class="chip" data-val="Skipped / Light Fruit">Skipped / Light</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Starch Size</label>
+          <select id="lunch-size" onchange="autoSaveCurrentDay()">
+            <option value="None (0)">None (0)</option>
+            <option value="Small (1 Fist / 1 Chapati)">Small (1 Fist / 1 Chapati)</option>
+            <option value="Medium (2 Fists / 2 Chapatis)" selected>Medium (2 Fists / 2 Chapatis)</option>
+            <option value="Large (3+ Fists / 3+ Chapatis)">Large (3+ Fists / 3+ Chapatis)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Meat / Egg Pieces</label>
+          <input type="number" id="lunch-meat" value="0" min="0" onchange="autoSaveCurrentDay()">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Vegetable Handfuls</label>
+          <select id="lunch-veg" onchange="autoSaveCurrentDay()">
+            <option value="0 (None)">0 (None)</option>
+            <option value="Quarter Handful">Quarter Handful</option>
+            <option value="1 Full Handful" selected>1 Full Handful</option>
+            <option value="2 Full Handfuls">2 Full Handfuls</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Cooking Method / Oil</label>
+          <select id="lunch-oil" onchange="autoSaveCurrentDay()">
+            <option value="Boiled (0 tsp)">Boiled (0 tsp)</option>
+            <option value="Lightly Fried (1 tsp)" selected>Lightly Fried (1 tsp)</option>
+            <option value="Standard Fried (1 tbsp)">Standard Fried (1 tbsp)</option>
+            <option value="Deep-Fried (2+ tbsp)">Deep-Fried (2+ tbsp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Hours Kept Full (Satiety)</label>
+          <input type="number" id="lunch-satiety" value="4" min="0" max="12" step="0.5" onchange="autoSaveCurrentDay()">
+        </div>
+        <div>
+          <label class="field-label">Post-Meal Feeling</label>
+          <select id="lunch-feeling" onchange="autoSaveCurrentDay()">
+            <option value="Full & Energized">Full & Energized</option>
+            <option value="Neutral / Fine">Neutral / Fine</option>
+            <option value="Heavy / Sleepy">Heavy / Sleepy</option>
+            <option value="Hungry Soon">Hungry Soon</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2C. SUPPER CARD (SAVE-AS-YOU-GO) -->
+    <div class="card">
+      <div class="card-header">
+        <h2>4. Supper (Save-As-You-Go)</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-copy" onclick="copyYesterdayMeal('supper')">Copy Yesterday</button>
+          <span class="badge">Evening</span>
+        </div>
+      </div>
+
+      <label class="field-label" style="margin-top:0;">Supper Combination</label>
+      <div class="chip-group" data-single="supper-combo">
+        <div class="chip selected" data-val="Ugali + Mboga">Ugali + Mboga</div>
+        <div class="chip" data-val="Ugali + Mboga + Meat/Fish/Eggs">Ugali + Mboga + Protein</div>
+        <div class="chip" data-val="Rice + Beans">Rice + Beans</div>
+        <div class="chip" data-val="Rice + Dengu">Rice + Dengu</div>
+        <div class="chip" data-val="Chapati + Dengu/Beans">Chapati + Dengu/Beans</div>
+        <div class="chip" data-val="Mandazi + Dengu/Beans">Mandazi + Dengu/Beans</div>
+        <div class="chip" data-val="Githeri / Mukimo">Githeri / Mukimo</div>
+        <div class="chip" data-val="Skipped / Light Fruit">Skipped / Light</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Starch Size</label>
+          <select id="supper-size" onchange="autoSaveCurrentDay()">
+            <option value="None (0)">None (0)</option>
+            <option value="Small (1 Fist / 1 Chapati)" selected>Small (1 Fist / 1 Chapati)</option>
+            <option value="Medium (2 Fists / 2 Chapatis)">Medium (2 Fists / 2 Chapatis)</option>
+            <option value="Large (3+ Fists / 3+ Chapatis)">Large (3+ Fists / 3+ Chapatis)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Meat / Egg Pieces</label>
+          <input type="number" id="supper-meat" value="0" min="0" onchange="autoSaveCurrentDay()">
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label">Vegetable Handfuls</label>
+          <select id="supper-veg" onchange="autoSaveCurrentDay()">
+            <option value="0 (None)">0 (None)</option>
+            <option value="Quarter Handful">Quarter Handful</option>
+            <option value="1 Full Handful" selected>1 Full Handful</option>
+            <option value="2 Full Handfuls">2 Full Handfuls</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Cooking Method / Oil</label>
+          <select id="supper-oil" onchange="autoSaveCurrentDay()">
+            <option value="Boiled (0 tsp)">Boiled (0 tsp)</option>
+            <option value="Lightly Fried (1 tsp)" selected>Lightly Fried (1 tsp)</option>
+            <option value="Standard Fried (1 tbsp)">Standard Fried (1 tbsp)</option>
+            <option value="Deep-Fried (2+ tbsp)">Deep-Fried (2+ tbsp)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div>
+          <label class="field-label">Supper Time</label>
+          <select id="supper-time" onchange="autoSaveCurrentDay()">
+            <option value="Before 7:30 PM">Before 7:30 PM</option>
+            <option value="7:30 PM - 9:00 PM" selected>7:30 - 9:00 PM</option>
+            <option value="After 9:00 PM">After 9:00 PM</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Hours Full</label>
+          <input type="number" id="supper-satiety" value="4" min="0" max="12" step="0.5" onchange="autoSaveCurrentDay()">
+        </div>
+        <div>
+          <label class="field-label">Feeling</label>
+          <select id="supper-feeling" onchange="autoSaveCurrentDay()">
+            <option value="Full & Energized">Full & Light</option>
+            <option value="Neutral / Fine">Neutral</option>
+            <option value="Heavy / Sleepy">Heavy / Bloated</option>
+            <option value="Hungry Soon">Hungry Soon</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. TEMPO WORKOUT & PROGRESSIVE OVERLOAD COACH -->
+    <div class="card">
+      <div class="card-header">
+        <h2>5. Tempo Workout & Overload Coach</h2>
+        <span class="badge indigo" id="tut-badge">0s TUT</span>
+      </div>
+
+      <label class="field-label" style="margin-top:0;">Exercise Tempo Selector (Time Under Tension)</label>
+      <select id="ex-tempo" onchange="recalcWorkout(); autoSaveCurrentDay();">
+        <option value="1.5">Fast (1.5s per rep)</option>
+        <option value="3" selected>Controlled (2s down / 1s up = 3s)</option>
+        <option value="5">Slow Burn (5s per rep)</option>
+      </select>
+
+      <div class="pointer-box" id="overload-coach-box" style="margin-bottom:12px;">
+        Log sleep and post-workout mood to unlock personalized progressive overload advice.
+      </div>
+
+      <div class="ex-grid">
+        <div class="ex-row">
+          <div class="ex-info"><strong>Squats</strong><span>Controlled bodyweight reps</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adj('ex-squats', -5)">-5</button>
+            <input type="number" id="ex-squats" class="c-input" value="0" min="0" oninput="recalcWorkout(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adj('ex-squats', 5)">+5</button>
+          </div>
+        </div>
+
+        <div class="ex-row">
+          <div class="ex-info"><strong>Slow-Eccentric Pushups</strong><span>Tempo lowering phase</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adj('ex-pushups', -2)">-2</button>
+            <input type="number" id="ex-pushups" class="c-input" value="0" min="0" oninput="recalcWorkout(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adj('ex-pushups', 2)">+2</button>
+          </div>
+        </div>
+
+        <div class="ex-row">
+          <div class="ex-info"><strong>Leg Raises</strong><span>Lower abs & core control</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adj('ex-legraises', -5)">-5</button>
+            <input type="number" id="ex-legraises" class="c-input" value="0" min="0" oninput="recalcWorkout(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adj('ex-legraises', 5)">+5</button>
+          </div>
+        </div>
+
+        <div class="ex-row">
+          <div class="ex-info"><strong>Sit-Ups</strong><span>Full range controlled reps</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adj('ex-situps', -5)">-5</button>
+            <input type="number" id="ex-situps" class="c-input" value="0" min="0" oninput="recalcWorkout(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adj('ex-situps', 5)">+5</button>
+          </div>
+        </div>
+
+        <div class="ex-row">
+          <div class="ex-info"><strong>Plank Hold (Seconds)</strong><span>Total seconds held across sets</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adj('ex-plank', -10)">-10</button>
+            <input type="number" id="ex-plank" class="c-input" value="0" min="0" oninput="recalcWorkout(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adj('ex-plank', 10)">+10</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stopwatch-box">
+        <div>
+          <div style="font-size:0.66rem; color:#94a3b8; font-weight:700; letter-spacing:0.6px;">PLANK STOPWATCH</div>
+          <div class="sw-time" id="sw-display">00:00</div>
+        </div>
+        <div class="sw-btns">
+          <button style="background:#10b981; color:white;" onclick="startSW()">Start</button>
+          <button style="background:#f59e0b; color:white;" onclick="pauseSW()">Pause</button>
+          <button style="background:#0284c7; color:white;" onclick="addSWToPlank()">+ Add Sec</button>
+          <button style="background:#475569; color:white;" onclick="resetSW()">Reset</button>
+        </div>
+      </div>
+
+      <label class="field-label">Post-Workout Feeling & Mental State</label>
+      <div class="chip-group" data-multi="post-mood">
+        <div class="chip mood-pos" data-val="Energized">Energized</div>
+        <div class="chip mood-pos" data-val="Calm / Accomplished">Calm / Accomplished</div>
+        <div class="chip mood-neg" data-val="Exhausted / Drained">Exhausted / Drained</div>
+        <div class="chip mood-neg" data-val="Anxious / Restless">Anxious / Restless</div>
+        <div class="chip mood-neg" data-val="Depressed / Low">Depressed / Low</div>
+        <div class="chip" data-val="Muscle Soreness">Muscle Soreness</div>
+      </div>
+    </div>
+
+    <!-- 6. PER-ITEM JUNK & FAST FOOD COUNTERS -->
+    <div class="card">
+      <div class="card-header">
+        <h2>6. Per-Item Junk & Fast Food Counters</h2>
+        <span class="badge danger" id="junk-kcal-badge">0 extra kcal</span>
+      </div>
+      <span class="hint">Log exact Kenyan units instead of guessing servings. Leave at 0 for a clean day!</span>
+
+      <div class="junk-grid">
+        <div class="junk-item-card">
+          <div class="junk-item-top">Sambusa <span>~180 kcal / piece</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adjJunk('jk-sambusa', -1)">-</button>
+            <input type="number" id="jk-sambusa" class="c-input" value="0" min="0" oninput="recalcJunk(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adjJunk('jk-sambusa', 1)">+</button>
+          </div>
+        </div>
+        <div class="junk-item-card">
+          <div class="junk-item-top">Cake <span>~280 kcal / slice</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adjJunk('jk-cake', -1)">-</button>
+            <input type="number" id="jk-cake" class="c-input" value="0" min="0" oninput="recalcJunk(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adjJunk('jk-cake', 1)">+</button>
+          </div>
+        </div>
+        <div class="junk-item-card">
+          <div class="junk-item-top">Chips (Fries) <span>~420 kcal / plate</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adjJunk('jk-chips', -0.5)">-</button>
+            <input type="number" id="jk-chips" class="c-input" value="0" min="0" step="0.5" oninput="recalcJunk(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adjJunk('jk-chips', 0.5)">+</button>
+          </div>
+        </div>
+        <div class="junk-item-card">
+          <div class="junk-item-top">Crisps <span>~200 kcal / packet</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adjJunk('jk-crisps', -1)">-</button>
+            <input type="number" id="jk-crisps" class="c-input" value="0" min="0" oninput="recalcJunk(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adjJunk('jk-crisps', 1)">+</button>
+          </div>
+        </div>
+        <div class="junk-item-card">
+          <div class="junk-item-top">Biscuits <span>~65 kcal / piece</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adjJunk('jk-biscuits', -1)">-</button>
+            <input type="number" id="jk-biscuits" class="c-input" value="0" min="0" oninput="recalcJunk(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adjJunk('jk-biscuits', 1)">+</button>
+          </div>
+        </div>
+        <div class="junk-item-card">
+          <div class="junk-item-top">Soda / Juice <span>~150 kcal / bottle</span></div>
+          <div class="counter-box">
+            <button class="c-btn" onclick="adjJunk('jk-soda', -1)">-</button>
+            <input type="number" id="jk-soda" class="c-input" value="0" min="0" oninput="recalcJunk(); autoSaveCurrentDay();">
+            <button class="c-btn" onclick="adjJunk('jk-soda', 1)">+</button>
+          </div>
+        </div>
+      </div>
+
+      <label class="field-label">What Triggered Any Treats? (If &gt; 0)</label>
+      <select id="junk-trigger" onchange="autoSaveCurrentDay()">
+        <option value="None">None (Clean Day)</option>
+        <option value="Craving / Extreme Hunger">Craving / Extreme Hunger</option>
+        <option value="Stress / Anxious / Low Mood">Stress / Anxious / Low Mood</option>
+        <option value="Social / Outing / Gift">Social / Outing / Gift</option>
+        <option value="Boredom / Habit">Boredom / Habit</option>
+        <option value="Skipped Earlier Meal">Skipped Earlier Meal</option>
+      </select>
+    </div>
+
+    <!-- 7. SLEEP, HYDRATION, MINDSET & EVENING LOCK IN -->
+    <div class="card">
+      <div class="card-header">
+        <h2>7. Sleep, Hydration & Mindset Check</h2>
+        <span class="badge warn">Recovery</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div>
+          <label class="field-label" style="margin-top:0;">Sleep Hours Last Night</label>
+          <input type="number" id="sleep-hrs" value="7" min="0" max="16" step="0.5" oninput="recalcWorkout(); autoSaveCurrentDay();">
+        </div>
+        <div>
+          <label class="field-label" style="margin-top:0;">Water Drank (Cups / 250ml)</label>
+          <input type="number" id="water-cups" value="6" min="0" max="25" onchange="autoSaveCurrentDay()">
+        </div>
+      </div>
+
+      <label class="field-label">Appetite & Craving Intensity (1–5)</label>
+      <div class="chip-group" data-single="appetite">
+        <div class="chip" data-val="1">1 (Very Low)</div>
+        <div class="chip selected" data-val="2">2 (Controlled)</div>
+        <div class="chip" data-val="3">3 (Moderate)</div>
+        <div class="chip" data-val="4">4 (High)</div>
+        <div class="chip" data-val="5">5 (Extreme)</div>
+      </div>
+
+      <label class="field-label">Digestion / Bloating Status</label>
+      <div class="chip-group" data-single="digestion">
+        <div class="chip selected" data-val="Normal">Normal</div>
+        <div class="chip" data-val="Bloated / Gassy">Bloated / Gassy</div>
+        <div class="chip" data-val="Constipated">Constipated</div>
+      </div>
+
+      <label class="field-label">Mindset & Fear of Rebound Check</label>
+      <div class="chip-group" data-multi="mindset">
+        <div class="chip mood-pos selected" data-val="Trusting the 5-Month Process">Trusting 5-Month Process</div>
+        <div class="chip mood-neg" data-val="Wanting Faster Daily Results">Impatient</div>
+        <div class="chip mood-neg" data-val="Fear of Rebound">Fear of Rebound</div>
+        <div class="chip mood-neg" data-val="Tempted to Quit / Binge">Tempted to Quit / Binge</div>
+      </div>
+
+      <label class="field-label">Daily Reflection Note</label>
+      <textarea id="daily-note" rows="2" placeholder="Notes on energy, cravings, or wins today..." onchange="autoSaveCurrentDay()"></textarea>
+
+      <button class="btn-main" onclick="lockInAndScoreToday()">Evening: Lock In & Score Today</button>
+    </div>
+  </div>
+
+  <!-- TAB 2: INTERACTIVE 3-STEP RESCUE LADDER -->
+  <div id="tab-rescue" class="section-view">
+    <div class="card">
+      <div class="card-header">
+        <h2>Are You Hungry Right Now?</h2>
+        <span class="badge danger">3-Step Rescue Ladder</span>
+      </div>
+      <span class="hint">Follow these 3 calm steps in order before reaching for cake, chips, crisps, biscuits, or soda.</span>
+
+      <div class="rescue-step active-step">
+        <div class="rescue-title">Step 1: 10-Minute Thirst & Craving Pause</div>
+        <p style="font-size:0.82rem; color:#334155; margin:4px 0 8px;">Drink <strong>1–2 glasses of plain water</strong> right now, then start the 10-minute pause timer. Most sudden cravings fade within 10 minutes.</p>
+        <div class="stopwatch-box">
+          <div>
+            <div style="font-size:0.66rem; color:#94a3b8; font-weight:700;">CRAVING PAUSE TIMER</div>
+            <div class="sw-time" id="rescue-timer-display">10:00</div>
+          </div>
+          <div class="sw-btns">
+            <button style="background:#10b981; color:white;" onclick="startRescueTimer()">Start 10 Min</button>
+            <button style="background:#f59e0b; color:white;" onclick="pauseRescueTimer()">Pause</button>
+            <button style="background:#475569; color:white;" onclick="resetRescueTimer()">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rescue-step">
+        <div class="rescue-title">Step 2: Cheap, Readily Available Kenyan Fillers</div>
+        <p style="font-size:0.82rem; color:#334155; margin:4px 0 6px;">Still hungry after 10 minutes? Pick <strong>one</strong> low-calorie, high-satiety local filler:</p>
+        <div class="filler-grid">
+          <div class="filler-pill">Ripe Banana (1 medium)</div>
+          <div class="filler-pill">Pawpaw Slice (1 bowl)</div>
+          <div class="filler-pill">Watermelon Wedge</div>
+          <div class="filler-pill">Carrots / Cucumber Sticks</div>
+          <div class="filler-pill">1 Boiled Egg</div>
+          <div class="filler-pill">Small Handful Roasted Njugu</div>
+        </div>
+      </div>
+
+      <div class="rescue-step">
+        <div class="rescue-title">Step 3: Still Hungry After That? (Real Food Fallback)</div>
+        <p style="font-size:0.82rem; color:#334155; margin:4px 0 6px;">If genuine hunger persists, nourish yourself calmly instead of bingeing on junk:</p>
+        <ul style="margin:6px 0 0; padding-left:18px; font-size:0.82rem; color:#334155; line-height:1.6;">
+          <li><strong>Warm unsweetened lemon/ginger tea</strong> (calms the stomach)</li>
+          <li><strong>Extra sukuma wiki / cabbage bowl</strong> (high volume, almost zero calories)</li>
+          <li><strong>Small bowl of githeri or dengu</strong> (slow-digesting fiber & protein)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: DAY 1 BASELINE & MONTHLY CHECK-IN -->
+  <div id="tab-milestone" class="section-view">
+    <div class="card">
+      <div class="card-header">
+        <h2>Body Measurement Check-In</h2>
+        <span class="badge">5-Month Protocol</span>
+      </div>
+      <span class="hint">Measure everything on <strong>Day 1</strong> (weight is used silently for tempo calorie burn). Months 1–2 are Waist-Only. Months 3–5 unlock Waist + Weight.</span>
+
+      <label class="field-label">Select Check-In Milestone</label>
+      <select id="ms-stage" onchange="toggleMilestoneFields()">
+        <option value="Day 1 Baseline">Day 1 Baseline (All Measurements)</option>
+        <option value="Month 1">Month 1 Check-In (Waist Only)</option>
+        <option value="Month 2">Month 2 Check-In (Waist Only)</option>
+        <option value="Month 3">Month 3 Check-In (Waist + Weight)</option>
+        <option value="Month 4">Month 4 Check-In (Waist + Weight)</option>
+        <option value="Month 5 Final">Month 5 Final Check-In (Waist + Weight)</option>
+      </select>
+
+      <label class="field-label">Measurement Date</label>
+      <input type="date" id="ms-date">
+
+      <label class="field-label">Waist Circumference (cm)</label>
+      <input type="number" id="ms-waist" placeholder="e.g. 92.5" step="0.1">
+
+      <div id="weight-gate">
+        <label class="field-label">Body Weight (kg)</label>
+        <input type="number" id="ms-weight" placeholder="e.g. 78.4" step="0.1">
+      </div>
+
+      <div id="baseline-fitness-gate">
+        <label class="field-label">Day 1 Max Fitness Benchmark</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="number" id="base-squats" placeholder="Max Squats">
+          <input type="number" id="base-pushups" placeholder="Max Slow Pushups">
+          <input type="number" id="base-plank" placeholder="Max Plank (sec)">
+          <input type="number" id="base-situps" placeholder="Max Sit-Ups">
+        </div>
+      </div>
+
+      <button class="btn-main" onclick="saveMilestone()">Save Milestone Measurement</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>30-Day Monthly Diagnostic & Stall Advisor</h2>
+        <span class="badge warn">Months 1–5</span>
+      </div>
+      <div id="monthly-advisor-box">
+        <div class="insight-item">Save a milestone measurement above and log daily entries to generate your 30-day diagnostic.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Recorded Milestones</h2>
+        <span class="badge indigo">Timeline</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="ms-table">
+          <thead><tr><th>Milestone</th><th>Date</th><th>Waist (cm)</th><th>Weight (kg)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: 5-MONTH ANALYTICS, SATIETY LEADERBOARD & HISTORY -->
+  <div id="tab-analytics" class="section-view">
+    <div class="card">
+      <div class="card-header">
+        <h2>5-Month Quantified Dashboard</h2>
+        <span class="badge">Live Stats</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="val" id="stat-waist">--</div><div class="lbl">Net Waist Change (cm)</div></div>
+        <div class="stat-box"><div class="val" id="stat-weight">--</div><div class="lbl">Net Weight Change (kg)</div></div>
+        <div class="stat-box"><div class="val" id="stat-clean">0%</div><div class="lbl">Junk-Free Clean Days</div></div>
+        <div class="stat-box"><div class="val" id="stat-sleep-water">--</div><div class="lbl">Avg Sleep / Avg Water</div></div>
+      </div>
+      <label class="field-label">Waist Trajectory Across Milestones (cm)</label>
+      <canvas id="waist-chart" width="620" height="190"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Kenyan Meal Satiety Leaderboard</h2>
+        <span class="badge saved">Highest Fullness</span>
+      </div>
+      <div id="satiety-leaderboard">
+        <span class="hint">Log meals with "Hours Kept Full" to rank your most filling Kenyan combinations.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Automatic Stall & Regimen Insights</h2>
+        <span class="badge warn">Pattern Detector</span>
+      </div>
+      <div id="insights-box">
+        <div class="insight-item">Log at least 2 days to uncover patterns affecting your waist and energy.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Past-Log History Viewer / Editor</h2>
+        <span class="badge indigo">Edit Any Day</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Date</th><th>Score</th><th>Junk kcal</th><th>Workout Burn</th><th>Action</th></tr></thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Exercise Volume Totals</h2>
+        <span class="badge indigo">Strength</span>
+      </div>
+      <table>
+        <thead><tr><th>Exercise</th><th>Total</th><th>Avg/Day</th><th>Best Day</th></tr></thead>
+        <tbody id="ex-summary-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Export, Restore & Backup</h2>
+        <span class="badge">Data Safety</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-sec" onclick="exportCSV()">Download CSV</button>
+        <button class="btn-sec" onclick="exportJSON()">Backup JSON</button>
+        <button class="btn-sec" onclick="document.getElementById('restore-file').click()">Restore JSON</button>
+        <input type="file" id="restore-file" accept=".json" style="display:none;" onchange="restoreJSON(event)">
+        <button class="btn-sec" style="color:var(--danger);" onclick="clearAllData()">Reset All</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast">Saved!</div>
+
+<script>
+  const BUILT_IN_QUOTES = [{"text": "Slow progress is still progress; rushing is what causes rebound.", "tag": "5-Month Mindset", "type": "patience"}, {"text": "You didn't gain it in a week, and you won't lose it in a week—trust the curve.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "Daily scale swings are water and digestion, never fat rebound.", "tag": "Physiology Rule", "type": "patience"}, {"text": "A calm deficit you can keep for 5 months beats a crash diet you quit in 5 days.", "tag": "Sustainable Fat Loss", "type": "patience"}, {"text": "Patience turns small daily habits into permanent body composition.", "tag": "Long-Term Focus", "type": "patience"}, {"text": "If you feel impatient today, look at your 30-day trend, not this morning.", "tag": "Trend Over Noise", "type": "patience"}, {"text": "Rebound happens when discipline is replaced by panic. Stay steady.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "Your waist measurement is the truth-teller; ignore daily anxiety.", "tag": "Monthly Gate Rule", "type": "patience"}, {"text": "Consistency at 80% for 150 days destroys perfection at 100% for 4 days.", "tag": "Consistency Law", "type": "patience"}, {"text": "Every calm meal today lowers your hunger hormones tomorrow.", "tag": "Metabolic Patience", "type": "patience"}, {"text": "You are not behind. You are building a body that stays lean.", "tag": "Mindset Anchor", "type": "patience"}, {"text": "Never punish yourself for a slow week—just return to your next meal.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "Fat loss is quiet and invisible for weeks, then suddenly obvious in your clothes.", "tag": "Whoosh Effect", "type": "patience"}, {"text": "Hunger passes faster when you stop fighting the clock.", "tag": "Patience Practice", "type": "patience"}, {"text": "The goal isn't to suffer faster; the goal is to never start over again.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "One high-sodium or bloated day hides fat loss; it does not erase it.", "tag": "Water Retention Fact", "type": "patience"}, {"text": "Slow eccentric reps build strength quietly while protecting your joints.", "tag": "Training Patience", "type": "patience"}, {"text": "Respect the plateau—your body is just recalibrating to a lower set point.", "tag": "Set-Point Theory", "type": "patience"}, {"text": "Don't trade 5 months of progress for 5 minutes of panic-binging.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "Steady walkers finish the race that sprinters abandon.", "tag": "5-Month Mindset", "type": "patience"}, {"text": "Your future self at Month 5 is grateful you didn't rush Month 1.", "tag": "Future Self", "type": "patience"}, {"text": "Impatience whispers 'try something extreme.' Wisdom whispers 'keep going.'", "tag": "Mindset Anchor", "type": "patience"}, {"text": "Real change feels boring on a Tuesday. That means it's working.", "tag": "Daily Process", "type": "patience"}, {"text": "Keep your portions honest and your expectations patient.", "tag": "Golden Rule", "type": "patience"}, {"text": "Water weight fluctuates up to 2kg in a day; true fat moves slowly and permanently.", "tag": "Science Check", "type": "patience"}, {"text": "Every time you resist the urge to quit, you weaken the rebound cycle.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "You don't need a new extreme plan; you need more days on this one.", "tag": "Consistency Law", "type": "patience"}, {"text": "A maintenance day is not a failure—it is practice for keeping the weight off.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "Let time do the heavy lifting while you simply show up.", "tag": "Patience Practice", "type": "patience"}, {"text": "Trust the math of 150 steady days.", "tag": "5-Month Mindset", "type": "patience"}, {"text": "Calm consistency creates results that don't rebound when life gets busy.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "If you're tempted to skip meals to speed up, remember: extreme hunger triggers binges.", "tag": "Hunger Wisdom", "type": "patience"}, {"text": "Celebrate holding steady during stressful weeks—that's anti-rebound mastery.", "tag": "Anti-Rebound Principle", "type": "patience"}, {"text": "Your waist shrinks in millimeters daily, even when your eyes can't see it yet.", "tag": "Visual Patience", "type": "patience"}, {"text": "Stop checking the mirror for miracles; check your log for consistency.", "tag": "Process Focus", "type": "patience"}, {"text": "Drink a glass of water before deciding you're hungry.", "tag": "Hydration Habit", "type": "general"}, {"text": "Control the environment, and willpower becomes easy.", "tag": "Habit Design", "type": "general"}, {"text": "Ugali is fuel, not the enemy—let your fist size guide the portion.", "tag": "Kenyan Plate", "type": "general"}, {"text": "More sukuma wiki and cabbage means more fullness for fewer calories.", "tag": "Volume Eating", "type": "general"}, {"text": "A 10-minute pause beats a 500-calorie impulse.", "tag": "Craving Control", "type": "general"}, {"text": "Sleep is the cheapest fat-loss supplement you own.", "tag": "Recovery Rule", "type": "general"}, {"text": "Every squat you do today supports your metabolism tomorrow.", "tag": "Strength Habit", "type": "general"}, {"text": "Cook with a teaspoon, not a free pour—liquid oil adds up silently.", "tag": "Kitchen Precision", "type": "general"}, {"text": "Protein and fiber are your two best friends for staying full.", "tag": "Satiety Science", "type": "general"}, {"text": "Small plates and slower chewing give your brain time to feel full.", "tag": "Mindful Eating", "type": "general"}, {"text": "You don't have to be perfect; you just have to log it honestly.", "tag": "Honest Tracking", "type": "general"}, {"text": "What gets measured gets managed—even a single sambusa.", "tag": "Awareness Rule", "type": "general"}, {"text": "Cravings are waves: they peak, then they fade if you don't feed them.", "tag": "Craving Surfing", "type": "general"}, {"text": "A boiled egg beats a packet of crisps every single time.", "tag": "Smart Swap", "type": "general"}, {"text": "Early supper gives your digestion a head start while you sleep.", "tag": "Evening Rhythm", "type": "general"}, {"text": "Show up for your squats even on low-energy days—momentum matters.", "tag": "Momentum Law", "type": "general"}, {"text": "Replace 'I can't eat that' with 'I'm choosing what moves me forward.'", "tag": "Mindset Shift", "type": "general"}, {"text": "Progress is built in the boring moments when nobody is watching.", "tag": "Discipline", "type": "general"}, {"text": "One off-plan meal doesn't ruin a month—just like one salad doesn't build abs.", "tag": "Perspective", "type": "general"}, {"text": "Log your meal right after eating while the portion is still fresh.", "tag": "Save-As-You-Go", "type": "general"}, {"text": "Your stomach prefers routine; feed it real food at steady times.", "tag": "Routine Power", "type": "general"}, {"text": "Stress cravings want comfort, not calories—take a breath first.", "tag": "Emotional Awareness", "type": "general"}, {"text": "Roasted njugu in small portions beat biscuits for steady energy.", "tag": "Kenyan Snack", "type": "general"}, {"text": "Two handfuls of greens before starch naturally trims your plate.", "tag": "Plate Strategy", "type": "general"}, {"text": "Slow down the lowering phase of every pushup—feel the tension.", "tag": "Tempo Training", "type": "general"}, {"text": "7 to 8 hours of sleep quiets the hunger hormone ghrelin.", "tag": "Sleep Science", "type": "general"}, {"text": "When you're bored, move your body or drink warm tea—don't raid the kitchen.", "tag": "Boredom Check", "type": "general"}, {"text": "A ripe banana is a planned bridge; a cake slice is a calorie spike.", "tag": "Smart Swap", "type": "general"}, {"text": "Respect your rest days; that's when muscles repair and tighten.", "tag": "Recovery Rule", "type": "general"}, {"text": "Every liter of water flushes sodium and keeps your waist flat.", "tag": "Hydration Habit", "type": "general"}, {"text": "Don't drink your calories—soda and sweet juice vanish without filling you.", "tag": "Liquid Calories", "type": "general"}, {"text": "Githeri and dengu keep you full longer than white bread and jam.", "tag": "Satiety Leaderboard", "type": "general"}, {"text": "Half a teaspoon less sugar in tea saves thousands of calories over 5 months.", "tag": "Micro Habit", "type": "general"}, {"text": "Your mood is data too—notice which foods leave you energized vs drained.", "tag": "Self-Experiment", "type": "general"}, {"text": "When tempted by chips, ask: will I be glad I ate this in 2 hours?", "tag": "Two-Hour Rule", "type": "general"}, {"text": "A calm evening routine prevents late-night kitchen visits.", "tag": "Evening Habit", "type": "general"}, {"text": "Strength isn't just reps—it's keeping your form crisp when tired.", "tag": "Quality Reps", "type": "general"}, {"text": "Add 2 extra reps only when your body is rested and ready.", "tag": "Progressive Overload", "type": "general"}, {"text": "Real food grows; junk food is engineered to make you overeat.", "tag": "Nutrition Truth", "type": "general"}, {"text": "Keep your phone out of reach during meals and actually taste your food.", "tag": "Mindful Eating", "type": "general"}, {"text": "Notice how full you feel 20 minutes after finishing your plate.", "tag": "Satiety Signal", "type": "general"}, {"text": "One bottle of soda equals nearly a full workout's calorie burn.", "tag": "Energy Math", "type": "general"}, {"text": "Small wins compound faster than anyone expects.", "tag": "Compound Effect", "type": "general"}, {"text": "Protect your mornings—a protein-rich start reduces evening cravings.", "tag": "Morning Anchor", "type": "general"}, {"text": "You are stronger than a temporary craving.", "tag": "Self-Belief", "type": "general"}, {"text": "Honesty in your log is the fastest shortcut to breaking a stall.", "tag": "Data Clarity", "type": "general"}, {"text": "Deep-fried food hides oil you can't see—choose boiled or lightly fried.", "tag": "Cooking Method", "type": "general"}, {"text": "Warm lemon-ginger tea calms the stomach and resets your palate.", "tag": "Rescue Tool", "type": "general"}, {"text": "Focus on winning today's three meals, not worrying about next month.", "tag": "Daily Win", "type": "general"}, {"text": "Your body responds to patterns, not isolated events.", "tag": "Trend Thinking", "type": "general"}, {"text": "A short walk after supper aids digestion and flattens glucose spikes.", "tag": "Post-Meal Walk", "type": "general"}, {"text": "Track your energy: energized workouts mean your strategy fits you.", "tag": "Biofeedback", "type": "general"}, {"text": "Never let a missed workout turn into a missed week.", "tag": "Never Miss Twice", "type": "general"}, {"text": "Simple Kenyan staples—beans, dengu, sukuma, eggs—are elite fat-loss foods.", "tag": "Local Advantage", "type": "general"}, {"text": "Every honest entry in your tracker is a vote for the person you're becoming.", "tag": "Identity Shift", "type": "general"}, {"text": "Feel the plank in your core, breathe steadily, and beat yesterday by 5 seconds.", "tag": "Core Focus", "type": "general"}, {"text": "Cheap fillers like carrots and cucumber crunch away cravings.", "tag": "Smart Filler", "type": "general"}, {"text": "High satiety meals make dieting feel effortless.", "tag": "Satiety First", "type": "general"}, {"text": "Check your oil spoon: 1 tablespoon is about 120 calories.", "tag": "Calorie Literacy", "type": "general"}, {"text": "Stop aiming for fast—aim for unstoppable.", "tag": "5-Month Mindset", "type": "general"}, {"text": "Drink water first, wait 10 minutes, then decide.", "tag": "Step 1 Rescue", "type": "general"}, {"text": "The best workout is the one you actually finish today.", "tag": "Action Rule", "type": "general"}, {"text": "Less bread spread means more room for real, filling food.", "tag": "Spread Audit", "type": "general"}, {"text": "Your waistline reflects your average habits over the last 30 days.", "tag": "30-Day Mirror", "type": "general"}, {"text": "Discipline is choosing between what you want now and what you want most.", "tag": "Core Truth", "type": "general"}, {"text": "Build meals around veggies and protein, then add starch as the side.", "tag": "Plate Order", "type": "general"}, {"text": "A single good night's sleep can reset a week of high appetite.", "tag": "Recovery Magic", "type": "general"}, {"text": "You don't need fancy imported foods to transform your body.", "tag": "Kenyan Staples", "type": "general"}, {"text": "Be curious about your stalls, never frustrated.", "tag": "Scientist Mindset", "type": "general"}, {"text": "Every piece of sambusa logged is data that helps you win next month.", "tag": "No-Guilt Tracking", "type": "general"}, {"text": "Consistency is quietly beating every fad diet on earth.", "tag": "Long Game", "type": "general"}, {"text": "When hunger feels urgent, check if you're actually thirsty or stressed.", "tag": "HALT Check", "type": "general"}, {"text": "Keep your core tight on leg raises—slow beats sloppy.", "tag": "Form Check", "type": "general"}, {"text": "Small starch at supper helps you wake up lighter and less bloated.", "tag": "Evening Strategy", "type": "general"}, {"text": "Celebrate non-scale victories: looser waistbands, deeper sleep, better mood.", "tag": "NSV Focus", "type": "general"}, {"text": "Don't borrow tomorrow's stress; handle today's lunch.", "tag": "Present Focus", "type": "general"}, {"text": "A handful of extra cabbage adds volume for almost zero calories.", "tag": "Volume Hack", "type": "general"}, {"text": "You are training both your body and your appetite.", "tag": "Dual Training", "type": "general"}, {"text": "Swap sweet biscuits for a glass of water and a few minutes of movement.", "tag": "Craving Breaker", "type": "general"}, {"text": "Slow tempo workouts turn basic bodyweight moves into muscle builders.", "tag": "TUT Principle", "type": "general"}, {"text": "Every clean day builds confidence for the next one.", "tag": "Confidence Loop", "type": "general"}, {"text": "Notice which breakfast keeps you full the longest and repeat it.", "tag": "Repeat Winners", "type": "general"}, {"text": "Eating slowly is a free superpower for portion control.", "tag": "Pace Rule", "type": "general"}, {"text": "Your past logs are a treasure map showing what works for you.", "tag": "Personal Data", "type": "general"}, {"text": "If you slip, log it calmly and make the next meal clean.", "tag": "Zero-Shame Reset", "type": "general"}, {"text": "One less teaspoon of oil per meal saves over 15,000 calories in 5 months.", "tag": "Oil Math", "type": "general"}, {"text": "Respect your baseline—you'll be amazed looking back at Day 1.", "tag": "Journey Pride", "type": "general"}, {"text": "Hunger is normal before meals; panic-eating is optional.", "tag": "Calm Appetite", "type": "general"}, {"text": "Watermelon and pawpaw satisfy sweet cravings for minimal calories.", "tag": "Fruit Rescue", "type": "general"}, {"text": "Focus on progress you can measure, not perfection you can't sustain.", "tag": "Realism", "type": "general"}, {"text": "Good posture and steady breathing make every rep count more.", "tag": "Mind-Muscle", "type": "general"}, {"text": "A calm mind makes better food decisions than a stressed one.", "tag": "Stress Management", "type": "general"}, {"text": "Today's discipline is tomorrow's ease.", "tag": "Momentum", "type": "general"}, {"text": "Keep the tracker open and celebrate checking off each meal.", "tag": "Micro Wins", "type": "general"}, {"text": "You are only 150 days away from a completely different baseline.", "tag": "5-Month Horizon", "type": "general"}, {"text": "Eat to fuel your next workout, not to numb today's stress.", "tag": "Fuel Mindset", "type": "general"}, {"text": "Strong legs and a strong core make everyday life feel lighter.", "tag": "Functional Health", "type": "general"}, {"text": "Check your water count before reaching for an afternoon snack.", "tag": "Hydration First", "type": "general"}, {"text": "Consistency turns effort into autopilot.", "tag": "Habit Mastery", "type": "general"}, {"text": "Trust the process, respect the portion, own the day.", "tag": "Daily Mantra", "type": "general"}, {"text": "Your future self doesn't need perfection—just persistence.", "tag": "Keep Going", "type": "general"}, {"text": "Make healthy choices the easiest choice in your kitchen.", "tag": "Friction Control", "type": "general"}, {"text": "Log today's win, sleep well, and let tomorrow handle itself.", "tag": "Evening Close", "type": "general"}, {"text": "Every vegetable handful counts toward a leaner, healthier gut.", "tag": "Fiber Power", "type": "general"}, {"text": "Measure your progress by your habits first and your waist second.", "tag": "Leading Indicators", "type": "general"}, {"text": "Treat junk food as an occasional conscious choice, never a hidden habit.", "tag": "Mindful Treats", "type": "general"}, {"text": "Slow down, chew well, put the fork down between bites.", "tag": "Eating Pace", "type": "general"}, {"text": "Strength training at home builds real resilience with zero equipment.", "tag": "Home Lab", "type": "general"}, {"text": "Stay hydrated—mild dehydration mimics exact hunger signals.", "tag": "Body Signal", "type": "general"}, {"text": "A balanced plate beats a restrictive rule every time.", "tag": "Balance Rule", "type": "general"}, {"text": "Keep your eyes on Month 5; the daily noise fades away.", "tag": "Big Picture", "type": "general"}, {"text": "Every clean meal lowers cravings for the next.", "tag": "Taste Reset", "type": "general"}, {"text": "You have everything you need right here to succeed.", "tag": "Self-Trust", "type": "general"}, {"text": "Small daily corrections prevent big monthly stalls.", "tag": "Course Correct", "type": "general"}, {"text": "Respect your body enough to nourish it and rest it.", "tag": "Self-Respect", "type": "general"}, {"text": "When in doubt, drink water, eat greens, and go for a walk.", "tag": "Simple Reset", "type": "general"}, {"text": "Your streak is proof of your commitment—protect it gently.", "tag": "Streak Care", "type": "general"}, {"text": "Progress loves patience.", "tag": "Core Truth", "type": "general"}, {"text": "Show up, log honestly, keep moving forward.", "tag": "Lab Motto", "type": "general"}, {"text": "The 10-minute pause has saved more goals than any supplement.", "tag": "Timer Power", "type": "general"}];
+  const STRATEGY_POINTERS = {
+    "Portion Control (Smaller Fists/Slices)": "Kenyan Pointer: Aim for 1 fist ugali (or 1 chapati) at supper, 2 full handfuls of sukuma wiki/cabbage, and 1 tsp cooking oil.",
+    "16:8 Intermittent Fasting": "Kenyan Pointer: Skip breakfast or keep it black unsweetened tea/water. Break fast at midday with protein (eggs/beans/dengu) + greens first.",
+    "Zero Sugar & Zero Bread": "Kenyan Pointer: Swap bread for boiled sweet potato/nduma or 2 boiled eggs. Keep tea unsweetened or warm lemon-ginger tea.",
+    "Light/Early Supper": "Kenyan Pointer: Finish supper before 7:30 PM with small starch (0–1 fist) and extra greens so you sleep light.",
+    "Off-Plan / Normal Eating": "Kenyan Pointer: Enjoy normally without guilt—just log honest portions and junk counters so your monthly stall advisor stays accurate."
+  };
+
+  const JUNK_KCAL = { sambusa: 180, cake: 280, chips: 420, crisps: 200, biscuits: 65, soda: 150 };
+
+  const todayStr = new Date().toISOString().split('T')[0];
+  document.getElementById('log-date').value = todayStr;
+  document.getElementById('ms-date').value = todayStr;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.innerText = msg;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2600);
+  }
+
+  function getLogs() { return JSON.parse(localStorage.getItem('regimen_daily_logs') || '[]'); }
+  function getMilestones() { return JSON.parse(localStorage.getItem('regimen_milestones') || '[]'); }
+  function getCustomQuotes() { return JSON.parse(localStorage.getItem('regimen_custom_quotes') || '[]'); }
+
+  function getAllQuotes() { return [...getCustomQuotes(), ...BUILT_IN_QUOTES]; }
+  function displayQuote(qObj) {
+    document.getElementById('quote-text').innerText = `"${qObj.text}"`;
+    document.getElementById('quote-tag').innerText = qObj.tag;
+    document.getElementById('quote-counter').innerText = `${getAllQuotes().length} Offline Quotes`;
+  }
+  function loadDailyQuote() {
+    const logs = getLogs();
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yStr = yesterday.toISOString().split('T')[0];
+    const yLog = logs.find(l => l.date === yStr);
+    const needsPatience = yLog && /Impatient|Faster|Rebound|Quit/i.test(yLog.mindset || '');
+    const pool = needsPatience ? BUILT_IN_QUOTES.filter(q => q.type === 'patience') : getAllQuotes();
+    const dayIndex = Math.floor(Date.now() / 86400000);
+    const chosen = pool[dayIndex % pool.length];
+    displayQuote(needsPatience ? { text: chosen.text, tag: "Priority: Patience & Anti-Rebound" } : chosen);
+  }
+  function shuffleQuote() {
+    const all = getAllQuotes();
+    displayQuote(all[Math.floor(Math.random() * all.length)]);
+  }
+  function toggleWhyForm() {
+    const f = document.getElementById('why-form');
+    f.style.display = f.style.display === 'flex' ? 'none' : 'flex';
+  }
+  function savePersonalWhy() {
+    const val = document.getElementById('custom-why-input').value.trim();
+    if (!val) return;
+    const customs = getCustomQuotes();
+    customs.unshift({ text: val, tag: "My Personal Why", type: "patience" });
+    localStorage.setItem('regimen_custom_quotes', JSON.stringify(customs));
+    document.getElementById('custom-why-input').value = '';
+    document.getElementById('why-form').style.display = 'none';
+    displayQuote(customs[0]);
+    showToast("Personal Why added!");
+  }
+
+  document.querySelectorAll('.chip-group').forEach(group => {
+    const isSingle = group.hasAttribute('data-single');
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (isSingle) {
+          group.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+          chip.classList.add('selected');
+        } else {
+          chip.classList.toggle('selected');
+        }
+        if (group.dataset.single === 'food-strategy') updateStrategyPointer();
+        recalcWorkout();
+        autoSaveCurrentDay();
+      });
+    });
+  });
+
+  function getSelectedChips(attrName) {
+    const group = document.querySelector(`[data-single="${attrName}"], [data-multi="${attrName}"]`);
+    if (!group) return "";
+    return Array.from(group.querySelectorAll('.chip.selected')).map(c => c.dataset.val).join('; ');
+  }
+
+  function setSelectedChips(attrName, valStr) {
+    const group = document.querySelector(`[data-single="${attrName}"], [data-multi="${attrName}"]`);
+    if (!group) return;
+    const vals = (valStr || '').split(';').map(s => s.trim());
+    group.querySelectorAll('.chip').forEach(c => {
+      c.classList.toggle('selected', vals.includes(c.dataset.val));
+    });
+  }
+
+  function updateStrategyPointer() {
+    const s = getSelectedChips('food-strategy');
+    document.getElementById('strategy-pointer').innerText = STRATEGY_POINTERS[s] || STRATEGY_POINTERS["Portion Control (Smaller Fists/Slices)"];
+  }
+
+  function adj(id, delta) {
+    const el = document.getElementById(id);
+    el.value = Math.max(0, (parseInt(el.value) || 0) + delta);
+    recalcWorkout();
+    autoSaveCurrentDay();
+  }
+  function adjJunk(id, delta) {
+    const el = document.getElementById(id);
+    el.value = Math.max(0, Math.round(((parseFloat(el.value) || 0) + delta) * 10) / 10);
+    recalcJunk();
+    autoSaveCurrentDay();
+  }
+
+  function getDay1Weight() {
+    const base = getMilestones().find(m => m.stage === 'Day 1 Baseline');
+    return (base && base.weight) ? parseFloat(base.weight) : 75;
+  }
+
+  function recalcWorkout() {
+    const tempo = parseFloat(document.getElementById('ex-tempo').value) || 3;
+    const squats = parseInt(document.getElementById('ex-squats').value) || 0;
+    const pushups = parseInt(document.getElementById('ex-pushups').value) || 0;
+    const legRaises = parseInt(document.getElementById('ex-legraises').value) || 0;
+    const sitUps = parseInt(document.getElementById('ex-situps').value) || 0;
+    const plankSec = parseInt(document.getElementById('ex-plank').value) || 0;
+
+    const totalReps = squats + pushups + legRaises + sitUps;
+    const tutSec = Math.round(totalReps * tempo + plankSec);
+    const weight = getDay1Weight();
+    const burnKcal = Math.round((tutSec / 60) * ((5.5 * 3.5 * weight) / 200));
+
+    document.getElementById('tut-badge').innerText = `${tutSec}s TUT • ${burnKcal} kcal`;
+    document.getElementById('meter-burn').innerText = `${burnKcal} kcal`;
+
+    const sleep = parseFloat(document.getElementById('sleep-hrs').value) || 0;
+    const mood = getSelectedChips('post-mood');
+    const badMood = /Exhausted|Anxious|Depressed/.test(mood);
+    const coachBox = document.getElementById('overload-coach-box');
+
+    if (sleep >= 7 && !badMood) {
+      coachBox.innerHTML = `<strong>Progressive Overload Coach:</strong> Sleep (${sleep}h) & mood look solid. Tomorrow, add <strong>+2 to +3 reps</strong> on your main sets OR slow your tempo by <strong>+1s</strong>.`;
+    } else if (sleep < 6.5 || badMood) {
+      coachBox.innerHTML = `<strong>Progressive Overload Coach:</strong> Hold steady today (recovery first). Skip adding reps until sleep is 7+ hrs and mood feels rested.`;
+    } else {
+      coachBox.innerHTML = `<strong>Progressive Overload Coach:</strong> Maintain your current reps with crisp controlled form.`;
+    }
+    updateDeficitMeter(burnKcal, getJunkKcal());
+    return { tutSec, burnKcal };
+  }
+
+  function getJunkKcal() {
+    return Math.round(
+      (parseFloat(document.getElementById('jk-sambusa').value) || 0) * JUNK_KCAL.sambusa +
+      (parseFloat(document.getElementById('jk-cake').value) || 0) * JUNK_KCAL.cake +
+      (parseFloat(document.getElementById('jk-chips').value) || 0) * JUNK_KCAL.chips +
+      (parseFloat(document.getElementById('jk-crisps').value) || 0) * JUNK_KCAL.crisps +
+      (parseFloat(document.getElementById('jk-biscuits').value) || 0) * JUNK_KCAL.biscuits +
+      (parseFloat(document.getElementById('jk-soda').value) || 0) * JUNK_KCAL.soda
+    );
+  }
+
+  function recalcJunk() {
+    const kcal = getJunkKcal();
+    document.getElementById('junk-kcal-badge').innerText = `${kcal} extra kcal`;
+    document.getElementById('meter-junk').innerText = `${kcal} kcal`;
+    const w = recalcWorkout();
+    updateDeficitMeter(w.burnKcal, kcal);
+    return kcal;
+  }
+
+  function updateDeficitMeter(burn, junk) {
+    const netEl = document.getElementById('meter-net');
+    const diff = burn - junk;
+    if (junk === 0) {
+      netEl.innerText = `+${burn} kcal Edge`;
+      netEl.className = 'def-good';
+    } else if (diff >= 0) {
+      netEl.innerText = `Offset (+${diff})`;
+      netEl.className = 'def-warn';
+    } else {
+      netEl.innerText = `${diff} kcal Surplus`;
+      netEl.className = 'def-bad';
+    }
+  }
+
+  function computeDailyScore(entry) {
+    let score = 100;
+    if (entry.junkKcal > 0) score -= Math.min(35, Math.round(entry.junkKcal / 18));
+    if (entry.sleepHrs < 6.5) score -= 12;
+    if (entry.waterCups < 6) score -= 10;
+    if (entry.tutSec === 0 && entry.dayType === 'Active Workout Day') score -= 15;
+    if (/2 Full Handfuls/.test(entry.lunchVeg || '') || /2 Full Handfuls/.test(entry.supperVeg || '')) score += 5;
+    return Math.max(20, Math.min(100, score));
+  }
+
+  function collectFormEntry() {
+    const { tutSec, burnKcal } = recalcWorkout();
+    const junkKcal = getJunkKcal();
+    const entry = {
+      date: document.getElementById('log-date').value || todayStr,
+      dayType: document.getElementById('day-type').value,
+      strategy: getSelectedChips('food-strategy'),
+      bfItem: getSelectedChips('bf-item'),
+      bfQty: parseFloat(document.getElementById('bf-qty').value) || 0,
+      bfSugar: parseFloat(document.getElementById('bf-sugar').value) || 0,
+      bfSpread: document.getElementById('bf-spread').value,
+      bfSpreadSpoons: parseFloat(document.getElementById('bf-spread-spoons').value) || 0,
+      bfSatiety: parseFloat(document.getElementById('bf-satiety').value) || 0,
+      bfFeeling: document.getElementById('bf-feeling').value,
+      lunchCombo: getSelectedChips('lunch-combo'),
+      lunchSize: document.getElementById('lunch-size').value,
+      lunchMeat: parseInt(document.getElementById('lunch-meat').value) || 0,
+      lunchVeg: document.getElementById('lunch-veg').value,
+      lunchOil: document.getElementById('lunch-oil').value,
+      lunchSatiety: parseFloat(document.getElementById('lunch-satiety').value) || 0,
+      lunchFeeling: document.getElementById('lunch-feeling').value,
+      supperCombo: getSelectedChips('supper-combo'),
+      supperSize: document.getElementById('supper-size').value,
+      supperMeat: parseInt(document.getElementById('supper-meat').value) || 0,
+      supperVeg: document.getElementById('supper-veg').value,
+      supperOil: document.getElementById('supper-oil').value,
+      supperTime: document.getElementById('supper-time').value,
+      supperSatiety: parseFloat(document.getElementById('supper-satiety').value) || 0,
+      supperFeeling: document.getElementById('supper-feeling').value,
+      tempo: parseFloat(document.getElementById('ex-tempo').value) || 3,
+      squats: parseInt(document.getElementById('ex-squats').value) || 0,
+      pushups: parseInt(document.getElementById('ex-pushups').value) || 0,
+      legRaises: parseInt(document.getElementById('ex-legraises').value) || 0,
+      sitUps: parseInt(document.getElementById('ex-situps').value) || 0,
+      plankSec: parseInt(document.getElementById('ex-plank').value) || 0,
+      tutSec: tutSec,
+      burnKcal: burnKcal,
+      postMood: getSelectedChips('post-mood'),
+      jkSambusa: parseFloat(document.getElementById('jk-sambusa').value) || 0,
+      jkCake: parseFloat(document.getElementById('jk-cake').value) || 0,
+      jkChips: parseFloat(document.getElementById('jk-chips').value) || 0,
+      jkCrisps: parseFloat(document.getElementById('jk-crisps').value) || 0,
+      jkBiscuits: parseFloat(document.getElementById('jk-biscuits').value) || 0,
+      jkSoda: parseFloat(document.getElementById('jk-soda').value) || 0,
+      junkKcal: junkKcal,
+      junkTrigger: junkKcal === 0 ? 'None' : document.getElementById('junk-trigger').value,
+      sleepHrs: parseFloat(document.getElementById('sleep-hrs').value) || 0,
+      waterCups: parseInt(document.getElementById('water-cups').value) || 0,
+      appetite: parseInt(getSelectedChips('appetite')) || 2,
+      digestion: getSelectedChips('digestion'),
+      mindset: getSelectedChips('mindset'),
+      note: document.getElementById('daily-note').value.trim()
+    };
+    entry.score = computeDailyScore(entry);
+    return entry;
+  }
+
+  function autoSaveCurrentDay() {
+    const entry = collectFormEntry();
+    const logs = getLogs().filter(l => l.date !== entry.date);
+    logs.push(entry);
+    logs.sort((a, b) => a.date.localeCompare(b.date));
+    localStorage.setItem('regimen_daily_logs', JSON.stringify(logs));
+    document.getElementById('autosave-badge').innerText = `Saved ${entry.date.slice(5)}`;
+    renderAnalytics();
+  }
+
+  function lockInAndScoreToday() {
+    autoSaveCurrentDay();
+    const entry = collectFormEntry();
+    showToast(`Locked in! Today's Score: ${entry.score}/100`);
+  }
+
+  function loadDayIntoForm(dateStr) {
+    const log = getLogs().find(l => l.date === dateStr);
+    if (!log) return;
+    document.getElementById('log-date').value = log.date;
+    document.getElementById('day-type').value = log.dayType || 'Active Workout Day';
+    setSelectedChips('food-strategy', log.strategy);
+    setSelectedChips('bf-item', log.bfItem);
+    document.getElementById('bf-qty').value = log.bfQty ?? 2;
+    document.getElementById('bf-sugar').value = log.bfSugar ?? 1;
+    document.getElementById('bf-spread').value = log.bfSpread || 'None';
+    document.getElementById('bf-spread-spoons').value = log.bfSpreadSpoons ?? 0;
+    document.getElementById('bf-satiety').value = log.bfSatiety ?? 3;
+    document.getElementById('bf-feeling').value = log.bfFeeling || 'Full & Energized';
+
+    setSelectedChips('lunch-combo', log.lunchCombo);
+    document.getElementById('lunch-size').value = log.lunchSize || 'Medium (2 Fists / 2 Chapatis)';
+    document.getElementById('lunch-meat').value = log.lunchMeat ?? 0;
+    document.getElementById('lunch-veg').value = log.lunchVeg || '1 Full Handful';
+    document.getElementById('lunch-oil').value = log.lunchOil || 'Lightly Fried (1 tsp)';
+    document.getElementById('lunch-satiety').value = log.lunchSatiety ?? 4;
+    document.getElementById('lunch-feeling').value = log.lunchFeeling || 'Full & Energized';
+
+    setSelectedChips('supper-combo', log.supperCombo);
+    document.getElementById('supper-size').value = log.supperSize || 'Small (1 Fist / 1 Chapati)';
+    document.getElementById('supper-meat').value = log.supperMeat ?? 0;
+    document.getElementById('supper-veg').value = log.supperVeg || '1 Full Handful';
+    document.getElementById('supper-oil').value = log.supperOil || 'Lightly Fried (1 tsp)';
+    document.getElementById('supper-time').value = log.supperTime || '7:30 PM - 9:00 PM';
+    document.getElementById('supper-satiety').value = log.supperSatiety ?? 4;
+    document.getElementById('supper-feeling').value = log.supperFeeling || 'Full & Energized';
+
+    document.getElementById('ex-tempo').value = log.tempo || 3;
+    document.getElementById('ex-squats').value = log.squats ?? 0;
+    document.getElementById('ex-pushups').value = log.pushups ?? 0;
+    document.getElementById('ex-legraises').value = log.legRaises ?? 0;
+    document.getElementById('ex-situps').value = log.sitUps ?? 0;
+    document.getElementById('ex-plank').value = log.plankSec ?? 0;
+    setSelectedChips('post-mood', log.postMood);
+
+    document.getElementById('jk-sambusa').value = log.jkSambusa ?? 0;
+    document.getElementById('jk-cake').value = log.jkCake ?? 0;
+    document.getElementById('jk-chips').value = log.jkChips ?? 0;
+    document.getElementById('jk-crisps').value = log.jkCrisps ?? 0;
+    document.getElementById('jk-biscuits').value = log.jkBiscuits ?? 0;
+    document.getElementById('jk-soda').value = log.jkSoda ?? 0;
+    document.getElementById('junk-trigger').value = log.junkTrigger || 'None';
+
+    document.getElementById('sleep-hrs').value = log.sleepHrs ?? 7;
+    document.getElementById('water-cups').value = log.waterCups ?? 6;
+    setSelectedChips('appetite', String(log.appetite ?? 2));
+    setSelectedChips('digestion', log.digestion || 'Normal');
+    setSelectedChips('mindset', log.mindset || 'Trusting the 5-Month Process');
+    document.getElementById('daily-note').value = log.note || '';
+
+    updateStrategyPointer();
+    recalcJunk();
+  }
+
+  function copyYesterdayMeal(meal) {
+    const curDate = document.getElementById('log-date').value || todayStr;
+    const logs = getLogs().filter(l => l.date < curDate);
+    if (!logs.length) { showToast("No previous day log found yet!"); return; }
+    const prev = logs[logs.length - 1];
+    if (meal === 'bf') {
+      setSelectedChips('bf-item', prev.bfItem);
+      document.getElementById('bf-qty').value = prev.bfQty ?? 2;
+      document.getElementById('bf-sugar').value = prev.bfSugar ?? 1;
+      document.getElementById('bf-spread').value = prev.bfSpread || 'None';
+      document.getElementById('bf-spread-spoons').value = prev.bfSpreadSpoons ?? 0;
+    } else if (meal === 'lunch') {
+      setSelectedChips('lunch-combo', prev.lunchCombo);
+      document.getElementById('lunch-size').value = prev.lunchSize;
+      document.getElementById('lunch-meat').value = prev.lunchMeat ?? 0;
+      document.getElementById('lunch-veg').value = prev.lunchVeg || '1 Full Handful';
+      document.getElementById('lunch-oil').value = prev.lunchOil || 'Lightly Fried (1 tsp)';
+    } else if (meal === 'supper') {
+      setSelectedChips('supper-combo', prev.supperCombo);
+      document.getElementById('supper-size').value = prev.supperSize;
+      document.getElementById('supper-meat').value = prev.supperMeat ?? 0;
+      document.getElementById('supper-veg').value = prev.supperVeg || '1 Full Handful';
+      document.getElementById('supper-oil').value = prev.supperOil || 'Lightly Fried (1 tsp)';
+    }
+    autoSaveCurrentDay();
+    showToast(`Copied ${meal.toUpperCase()} from ${prev.date}!`);
+  }
+
+  let swSeconds = 0, swTimer = null;
+  function updateSWDisplay() {
+    document.getElementById('sw-display').innerText = `${String(Math.floor(swSeconds / 60)).padStart(2, '0')}:${String(swSeconds % 60).padStart(2, '0')}`;
+  }
+  function startSW() { if (swTimer) return; swTimer = setInterval(() => { swSeconds++; updateSWDisplay(); }, 1000); }
+  function pauseSW() { clearInterval(swTimer); swTimer = null; }
+  function resetSW() { pauseSW(); swSeconds = 0; updateSWDisplay(); }
+  function addSWToPlank() { pauseSW(); adj('ex-plank', swSeconds); showToast(`Added ${swSeconds}s to Plank!`); swSeconds = 0; updateSWDisplay(); }
+
+  let rSec = 600, rTimer = null;
+  function updateRescueDisplay() {
+    document.getElementById('rescue-timer-display').innerText = `${String(Math.floor(rSec / 60)).padStart(2, '0')}:${String(rSec % 60).padStart(2, '0')}`;
+  }
+  function startRescueTimer() {
+    if (rTimer) return;
+    rTimer = setInterval(() => {
+      if (rSec > 0) { rSec--; updateRescueDisplay(); }
+      else { pauseRescueTimer(); showToast("10 minutes complete! Check if you're truly hungry."); }
+    }, 1000);
+  }
+  function pauseRescueTimer() { clearInterval(rTimer); rTimer = null; }
+  function resetRescueTimer() { pauseRescueTimer(); rSec = 600; updateRescueDisplay(); }
+
+  function toggleMilestoneFields() {
+    const stage = document.getElementById('ms-stage').value;
+    document.getElementById('weight-gate').style.display = (stage === 'Month 1' || stage === 'Month 2') ? 'none' : 'block';
+    document.getElementById('baseline-fitness-gate').style.display = stage === 'Day 1 Baseline' ? 'block' : 'none';
+  }
+  toggleMilestoneFields();
+
+  function saveMilestone() {
+    const stage = document.getElementById('ms-stage').value;
+    const waist = parseFloat(document.getElementById('ms-waist').value);
+    if (!waist) { alert("Please enter waist in cm."); return; }
+    const isWaistOnly = (stage === 'Month 1' || stage === 'Month 2');
+    const weight = isWaistOnly ? null : (parseFloat(document.getElementById('ms-weight').value) || null);
+    const list = getMilestones().filter(m => m.stage !== stage);
+    list.push({ stage, date: document.getElementById('ms-date').value, waist, weight });
+    const order = ["Day 1 Baseline", "Month 1", "Month 2", "Month 3", "Month 4", "Month 5 Final"];
+    list.sort((a, b) => order.indexOf(a.stage) - order.indexOf(b.stage));
+    localStorage.setItem('regimen_milestones', JSON.stringify(list));
+    showToast(`${stage} saved!`);
+    renderMilestones();
+    renderAnalytics();
+    recalcWorkout();
+  }
+
+  function renderMilestones() {
+    const ms = getMilestones();
+    document.querySelector('#ms-table tbody').innerHTML = ms.map(m =>
+      `<tr><td><strong>${m.stage}</strong></td><td>${m.date}</td><td>${m.waist} cm</td><td>${m.weight ? m.weight + ' kg' : 'Waist-only'}</td></tr>`
+    ).join('');
+
+    const adv = document.getElementById('monthly-advisor-box');
+    const logs = getLogs().slice(-30);
+    if (ms.length < 2) {
+      adv.innerHTML = `<div class="insight-item">Record Day 1 Baseline and Month 1 to unlock the 30-Day Stall Advisor.</div>`;
+      return;
+    }
+    const prev = ms[ms.length - 2];
+    const curr = ms[ms.length - 1];
+    const diff = (curr.waist - prev.waist).toFixed(1);
+    const junkTotal = logs.reduce((s, l) => s + (l.junkKcal || 0), 0);
+    const avgSleep = logs.length ? (logs.reduce((s, l) => s + (l.sleepHrs || 0), 0) / logs.length).toFixed(1) : '--';
+    const heavyOil = logs.filter(l => /Standard|Deep/.test((l.lunchOil || '') + (l.supperOil || ''))).length;
+
+    let html = `<div class="insight-item ${diff < 0 ? '' : 'warn'}"><strong>${curr.stage} Waist Change:</strong> ${diff > 0 ? '+' : ''}${diff} cm vs ${prev.stage}.</div>`;
+    if (diff >= -0.3) {
+      html += `<div class="insight-item alert"><strong>30-Day Stall Diagnosis:</strong> Your waist slowed down. Last 30 logs show <strong>${junkTotal} kcal</strong> in extra junk food, <strong>${heavyOil}</strong> heavy-oil meal days, and <strong>${avgSleep}h</strong> avg sleep. Trim oil to 1 tsp and hit 8+ cups water daily.</div>`;
+    } else {
+      html += `<div class="insight-item"><strong>Momentum Confirmed:</strong> You're losing waist steadily! Keep your current tempo workout and Kenyan plate portions.</div>`;
+    }
+    adv.innerHTML = html;
+  }
+
+  function renderAnalytics() {
+    const logs = getLogs();
+    const ms = getMilestones();
+    document.getElementById('header-streak').innerText = `${logs.length} Day${logs.length === 1 ? '' : 's'} Logged`;
+
+    if (logs.length > 0) {
+      const avgSleep = (logs.reduce((s, l) => s + (l.sleepHrs || 0), 0) / logs.length).toFixed(1);
+      const avgWater = (logs.reduce((s, l) => s + (l.waterCups || 0), 0) / logs.length).toFixed(1);
+      document.getElementById('stat-sleep-water').innerText = `${avgSleep}h / ${avgWater}c`;
+      const cleanCount = logs.filter(l => (l.junkKcal || 0) === 0).length;
+      document.getElementById('stat-clean').innerText = `${Math.round((cleanCount / logs.length) * 100)}%`;
+    }
+
+    const base = ms.find(m => m.stage === 'Day 1 Baseline');
+    if (base && ms.length > 1) {
+      const wDiff = (ms[ms.length - 1].waist - base.waist).toFixed(1);
+      document.getElementById('stat-waist').innerText = `${wDiff > 0 ? '+' : ''}${wDiff} cm`;
+      const wr = ms.filter(m => m.weight !== null);
+      if (wr.length > 1) {
+        const kgDiff = (wr[wr.length - 1].weight - base.weight).toFixed(1);
+        document.getElementById('stat-weight').innerText = `${kgDiff > 0 ? '+' : ''}${kgDiff} kg`;
+      }
+    }
+
+    const satMap = {};
+    logs.forEach(l => {
+      [['lunchCombo', 'lunchSatiety'], ['supperCombo', 'supperSatiety']].forEach(([ck, sk]) => {
+        const name = l[ck]; const hrs = parseFloat(l[sk]) || 0;
+        if (name && hrs > 0 && !/Skipped/.test(name)) {
+          if (!satMap[name]) satMap[name] = [];
+          satMap[name].push(hrs);
+        }
+      });
+    });
+    const ranked = Object.entries(satMap).map(([n, arr]) => ({ name: n, avg: (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1), count: arr.length }))
+      .sort((a, b) => b.avg - a.avg);
+    document.getElementById('satiety-leaderboard').innerHTML = ranked.length
+      ? `<table><thead><tr><th>Rank</th><th>Kenyan Meal</th><th>Avg Hours Full</th><th>Logs</th></tr></thead><tbody>` +
+        ranked.slice(0, 6).map((r, i) => `<tr><td><strong>#${i+1}</strong></td><td>${r.name}</td><td><strong>${r.avg} hrs</strong></td><td>${r.count}</td></tr>`).join('') + `</tbody></table>`
+      : `<span class="hint">Log meals with "Hours Kept Full" to rank your highest-satiety Kenyan meals.</span>`;
+
+    document.getElementById('history-body').innerHTML = logs.slice().reverse().slice(0, 30).map(l =>
+      `<tr><td><strong>${l.date}</strong></td><td>${l.score || '--'}/100</td><td>${l.junkKcal || 0} kcal</td><td>${l.burnKcal || 0} kcal</td><td><button class="btn-copy" onclick="editLog('${l.date}')">Edit</button></td></tr>`
+    ).join('');
+
+    const metrics = [
+      { name: "Squats", key: "squats" }, { name: "Slow Pushups", key: "pushups" },
+      { name: "Leg Raises", key: "legRaises" }, { name: "Sit-Ups", key: "sitUps" }, { name: "Plank (sec)", key: "plankSec" }
+    ];
+    document.getElementById('ex-summary-body').innerHTML = metrics.map(m => {
+      const total = logs.reduce((s, l) => s + (l[m.key] || 0), 0);
+      const avg = logs.length ? Math.round(total / logs.length) : 0;
+      const best = logs.length ? Math.max(...logs.map(l => l[m.key] || 0)) : 0;
+      return `<tr><td>${m.name}</td><td><strong>${total}</strong></td><td>${avg}</td><td>${best}</td></tr>`;
+    }).join('');
+
+    const box = document.getElementById('insights-box');
+    if (logs.length >= 2) {
+      const totalJunk = logs.reduce((s, l) => s + (l.junkKcal || 0), 0);
+      box.innerHTML = `<div class="insight-item ${totalJunk > 0 ? 'alert' : ''}"><strong>Total Logged Junk Calories:</strong> ${totalJunk} kcal across ${logs.length} day(s).</div>`;
+      const lowSleep = logs.filter(l => l.sleepHrs < 6.5).length;
+      if (lowSleep > 0) box.innerHTML += `<div class="insight-item warn"><strong>Sleep Check:</strong> ${lowSleep} day(s) under 6.5h sleep. Protect 7–8h to calm cravings.</div>`;
+    }
+    drawWaistChart(ms);
+  }
+
+  function editLog(dateStr) {
+    loadDayIntoForm(dateStr);
+    switchTab('daily', document.querySelectorAll('.tab-btn')[0]);
+    showToast(`Editing log for ${dateStr}`);
+  }
+
+  function drawWaistChart(ms) {
+    const canvas = document.getElementById('waist-chart');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!ms.length) {
+      ctx.fillStyle = "#64748b"; ctx.font = "14px sans-serif";
+      ctx.fillText("Record Day 1 Baseline in Day 1 & Monthly tab to plot your waist curve.", 24, 95);
+      return;
+    }
+    const pad = 38, w = canvas.width - pad * 2, h = canvas.height - pad * 2;
+    const vals = ms.map(m => m.waist);
+    const minV = Math.min(...vals) - 2, maxV = Math.max(...vals) + 2;
+    ctx.strokeStyle = "#0d9488"; ctx.lineWidth = 3.5; ctx.beginPath();
+    ms.forEach((m, i) => {
+      const x = pad + (ms.length === 1 ? w / 2 : (i / (ms.length - 1)) * w);
+      const y = canvas.height - pad - ((m.waist - minV) / (maxV - minV || 1)) * h;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ms.forEach((m, i) => {
+      const x = pad + (ms.length === 1 ? w / 2 : (i / (ms.length - 1)) * w);
+      const y = canvas.height - pad - ((m.waist - minV) / (maxV - minV || 1)) * h;
+      ctx.fillStyle = "#0d9488"; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 11px sans-serif"; ctx.fillText(`${m.waist}cm`, x - 18, y - 10);
+      ctx.fillStyle = "#64748b"; ctx.font = "10px sans-serif"; ctx.fillText(m.stage.replace(" Baseline", ""), x - 18, canvas.height - 12);
+    });
+  }
+
+  function switchTab(tabName, btn) {
+    document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    btn.classList.add('active');
+    if (tabName === 'milestone') renderMilestones();
+    if (tabName === 'analytics') renderAnalytics();
+  }
+
+  function exportCSV() {
+    const logs = getLogs();
+    if (!logs.length) { alert("No logs to export yet."); return; }
+    const headers = Object.keys(logs[0]);
+    const rows = [headers.join(",")].concat(logs.map(r => headers.map(h => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(",")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join("\n")], { type: "text/csv" }));
+    a.download = `5Month_Fitness_Food_Log_${todayStr}.csv`;
+    a.click();
+  }
+  function exportJSON() {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ milestones: getMilestones(), dailyLogs: getLogs(), customQuotes: getCustomQuotes() }, null, 2)], { type: "application/json" }));
+    a.download = `5Month_Tracker_Backup_${todayStr}.json`;
+    a.click();
+  }
+  function restoreJSON(e) {
+    const file = e.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.dailyLogs) localStorage.setItem('regimen_daily_logs', JSON.stringify(data.dailyLogs));
+        if (data.milestones) localStorage.setItem('regimen_milestones', JSON.stringify(data.milestones));
+        if (data.customQuotes) localStorage.setItem('regimen_custom_quotes', JSON.stringify(data.customQuotes));
+        renderMilestones(); renderAnalytics(); showToast("Backup restored!");
+      } catch { alert("Invalid backup JSON file."); }
+    };
+    reader.readAsText(file);
+  }
+  function clearAllData() {
+    if (confirm("Delete all saved logs, milestones, and custom quotes?")) {
+      localStorage.removeItem('regimen_daily_logs');
+      localStorage.removeItem('regimen_milestones');
+      localStorage.removeItem('regimen_custom_quotes');
+      renderMilestones(); renderAnalytics(); showToast("All data cleared.");
+    }
+  }
+
+  loadDailyQuote();
+  updateStrategyPointer();
+  loadDayIntoForm(todayStr);
+  renderMilestones();
+  renderAnalytics();
+</script>
+</body>
+</html>
