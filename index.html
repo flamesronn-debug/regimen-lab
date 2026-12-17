@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="manifest.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5-Month Body & Regimen Lab — Pro Edition v2</title>
+<title>5-Month Body & Regimen Lab — Pro Edition v3</title>
 <style>
   :root {
     --primary: #0d9488;
@@ -21,11 +20,6 @@
     --success: #10b981;
   }
   * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
   header {
@@ -274,19 +268,23 @@
       </div>
     </div>
 
-    <!-- LIVE CALORIE DEFICIT METER -->
-    <div class="deficit-strip">
+    <!-- LIVE CALORIE DEFICIT METER (v3 Auto-Estimate) -->
+    <div class="deficit-strip" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="def-item">
+        <strong id="meter-food">0 kcal</strong>
+        <span>Food Eaten (Live)</span>
+      </div>
       <div class="def-item">
         <strong id="meter-burn">0 kcal</strong>
         <span>Workout Burn (TUT)</span>
       </div>
       <div class="def-item">
-        <strong id="meter-junk">0 kcal</strong>
-        <span>Extra Junk / Treats</span>
+        <strong id="meter-target">~1,725 kcal</strong>
+        <span id="meter-target-lbl">Auto Target</span>
       </div>
       <div class="def-item">
-        <strong id="meter-net" class="def-good">On Track</strong>
-        <span>Live Deficit Meter</span>
+        <strong id="meter-net" class="def-good">1,725 left</strong>
+        <span>Deficit Status</span>
       </div>
     </div>
 
@@ -328,7 +326,7 @@
         <h2>2. Breakfast (Save-As-You-Go)</h2>
         <div style="display:flex; gap:6px; align-items:center;">
           <button class="btn-copy" onclick="copyYesterdayMeal('bf')">Copy Yesterday</button>
-          <span class="badge" id="bf-status">Morning</span>
+          <span class="badge" id="bf-kcal-badge">0 kcal</span>
         </div>
       </div>
 
@@ -346,18 +344,18 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Quantity (Slices / Pieces)</label>
-          <input type="number" id="bf-qty" value="2" min="0" step="0.5" onchange="autoSaveCurrentDay()">
+          <input type="number" id="bf-qty" oninput="recalcMeals(); autoSaveCurrentDay();" value="2" min="0" step="0.5" onchange="autoSaveCurrentDay()">
         </div>
         <div>
           <label class="field-label">Tea/Coffee Sugar (tsp)</label>
-          <input type="number" id="bf-sugar" value="1" min="0" step="0.5" onchange="autoSaveCurrentDay()">
+          <input type="number" id="bf-sugar" oninput="recalcMeals(); autoSaveCurrentDay();" value="1" min="0" step="0.5" onchange="autoSaveCurrentDay()">
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Spread (if Bread)</label>
-          <select id="bf-spread" onchange="autoSaveCurrentDay()">
+          <select id="bf-spread" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="None">None</option>
             <option value="Blue Band">Blue Band</option>
             <option value="Peanut Butter">Peanut Butter</option>
@@ -367,7 +365,7 @@
         </div>
         <div>
           <label class="field-label">Spread (tsp / slice)</label>
-          <input type="number" id="bf-spread-spoons" value="0" min="0" step="0.5" onchange="autoSaveCurrentDay()">
+          <input type="number" id="bf-spread-spoons" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" step="0.5" onchange="autoSaveCurrentDay()">
         </div>
       </div>
 
@@ -394,7 +392,7 @@
         <h2>3. Lunch (Save-As-You-Go)</h2>
         <div style="display:flex; gap:6px; align-items:center;">
           <button class="btn-copy" onclick="copyYesterdayMeal('lunch')">Copy Yesterday</button>
-          <span class="badge">Midday</span>
+          <span class="badge" id="lunch-kcal-badge">0 kcal</span>
         </div>
       </div>
 
@@ -413,7 +411,7 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Starch Size</label>
-          <select id="lunch-size" onchange="autoSaveCurrentDay()">
+          <select id="lunch-size" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="None (0)">None (0)</option>
             <option value="Small (1 Fist / 1 Chapati)">Small (1 Fist / 1 Chapati)</option>
             <option value="Medium (2 Fists / 2 Chapatis)" selected>Medium (2 Fists / 2 Chapatis)</option>
@@ -422,14 +420,14 @@
         </div>
         <div>
           <label class="field-label">Meat / Egg Pieces</label>
-          <input type="number" id="lunch-meat" value="0" min="0" onchange="autoSaveCurrentDay()">
+          <input type="number" id="lunch-meat" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" onchange="autoSaveCurrentDay()">
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Vegetable Handfuls</label>
-          <select id="lunch-veg" onchange="autoSaveCurrentDay()">
+          <select id="lunch-veg" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="0 (None)">0 (None)</option>
             <option value="Quarter Handful">Quarter Handful</option>
             <option value="1 Full Handful" selected>1 Full Handful</option>
@@ -438,7 +436,7 @@
         </div>
         <div>
           <label class="field-label">Cooking Method / Oil</label>
-          <select id="lunch-oil" onchange="autoSaveCurrentDay()">
+          <select id="lunch-oil" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="Boiled (0 tsp)">Boiled (0 tsp)</option>
             <option value="Lightly Fried (1 tsp)" selected>Lightly Fried (1 tsp)</option>
             <option value="Standard Fried (1 tbsp)">Standard Fried (1 tbsp)</option>
@@ -470,7 +468,7 @@
         <h2>4. Supper (Save-As-You-Go)</h2>
         <div style="display:flex; gap:6px; align-items:center;">
           <button class="btn-copy" onclick="copyYesterdayMeal('supper')">Copy Yesterday</button>
-          <span class="badge">Evening</span>
+          <span class="badge" id="supper-kcal-badge">0 kcal</span>
         </div>
       </div>
 
@@ -489,7 +487,7 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Starch Size</label>
-          <select id="supper-size" onchange="autoSaveCurrentDay()">
+          <select id="supper-size" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="None (0)">None (0)</option>
             <option value="Small (1 Fist / 1 Chapati)" selected>Small (1 Fist / 1 Chapati)</option>
             <option value="Medium (2 Fists / 2 Chapatis)">Medium (2 Fists / 2 Chapatis)</option>
@@ -498,14 +496,14 @@
         </div>
         <div>
           <label class="field-label">Meat / Egg Pieces</label>
-          <input type="number" id="supper-meat" value="0" min="0" onchange="autoSaveCurrentDay()">
+          <input type="number" id="supper-meat" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" onchange="autoSaveCurrentDay()">
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Vegetable Handfuls</label>
-          <select id="supper-veg" onchange="autoSaveCurrentDay()">
+          <select id="supper-veg" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="0 (None)">0 (None)</option>
             <option value="Quarter Handful">Quarter Handful</option>
             <option value="1 Full Handful" selected>1 Full Handful</option>
@@ -514,7 +512,7 @@
         </div>
         <div>
           <label class="field-label">Cooking Method / Oil</label>
-          <select id="supper-oil" onchange="autoSaveCurrentDay()">
+          <select id="supper-oil" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="Boiled (0 tsp)">Boiled (0 tsp)</option>
             <option value="Lightly Fried (1 tsp)" selected>Lightly Fried (1 tsp)</option>
             <option value="Standard Fried (1 tbsp)">Standard Fried (1 tbsp)</option>
@@ -1028,6 +1026,7 @@
           chip.classList.toggle('selected');
         }
         if (group.dataset.single === 'food-strategy') updateStrategyPointer();
+        recalcMeals();
         recalcWorkout();
         autoSaveCurrentDay();
       });
@@ -1065,6 +1064,114 @@
     el.value = Math.max(0, Math.round(((parseFloat(el.value) || 0) + delta) * 10) / 10);
     recalcJunk();
     autoSaveCurrentDay();
+  }
+
+
+  const BF_ITEM_KCAL = {
+    "Bread": 80,
+    "Mandazi": 200,
+    "Chapati": 220,
+    "Sweet Potatoes / Nduma": 120,
+    "Boiled Eggs": 75,
+    "Uji / Tea Only": 90,
+    "Skipped (Fasted)": 0
+  };
+  const SPREAD_KCAL = {
+    "None": 0,
+    "Blue Band": 35,
+    "Peanut Butter": 32,
+    "Jam / Honey": 20,
+    "Mixed Spreads": 30
+  };
+  const COMBO_BASE_KCAL = {
+    "Ugali + Mboga": 0,
+    "Ugali + Mboga + Meat/Fish/Eggs": 0,
+    "Rice + Beans": 160,
+    "Rice + Dengu": 150,
+    "Chapati + Dengu/Beans": 150,
+    "Mandazi + Dengu/Beans": 160,
+    "Githeri / Mukimo": 140,
+    "Skipped / Light Fruit": 60
+  };
+  const STARCH_KCAL = {
+    "None (0)": 0,
+    "Small (1 Fist / 1 Chapati)": 200,
+    "Medium (2 Fists / 2 Chapatis)": 400,
+    "Large (3+ Fists / 3+ Chapatis)": 600
+  };
+  const VEG_KCAL = {
+    "0 (None)": 0,
+    "Quarter Handful": 15,
+    "1 Full Handful": 40,
+    "2 Full Handfuls": 80
+  };
+  const OIL_KCAL = {
+    "Boiled (0 tsp)": 0,
+    "Lightly Fried (1 tsp)": 40,
+    "Standard Fried (1 tbsp)": 120,
+    "Deep-Fried (2+ tbsp)": 240
+  };
+
+  function getAutoTargetKcal() {
+    const w = getDay1Weight();
+    // Auto-estimated daily fat-loss target: maintenance (~29 kcal/kg) minus gentle ~450 kcal deficit
+    return Math.round(Math.max(1300, Math.min(2800, w * 29 - 450)));
+  }
+
+  function calcBreakfastKcal() {
+    const item = getSelectedChips('bf-item') || 'Bread';
+    const qty = parseFloat(document.getElementById('bf-qty').value) || 0;
+    const sugar = parseFloat(document.getElementById('bf-sugar').value) || 0;
+    const spread = document.getElementById('bf-spread').value || 'None';
+    const spoons = parseFloat(document.getElementById('bf-spread-spoons').value) || 0;
+    if (item === 'Skipped (Fasted)') return 0;
+    const base = (BF_ITEM_KCAL[item] || 80) * qty;
+    const spreadTotal = (spread !== 'None' && item === 'Bread') ? (SPREAD_KCAL[spread] || 0) * spoons * qty : 0;
+    return Math.round(base + sugar * 16 + spreadTotal);
+  }
+
+  function calcMainMealKcal(prefix) {
+    const combo = getSelectedChips(prefix + '-combo') || 'Ugali + Mboga';
+    const size = document.getElementById(prefix + '-size').value;
+    const meat = parseInt(document.getElementById(prefix + '-meat').value) || 0;
+    const veg = document.getElementById(prefix + '-veg').value;
+    const oil = document.getElementById(prefix + '-oil').value;
+    if (combo === 'Skipped / Light Fruit') return 60;
+    return Math.round(
+      (COMBO_BASE_KCAL[combo] || 0) +
+      (STARCH_KCAL[size] || 0) +
+      meat * 100 +
+      (VEG_KCAL[veg] || 0) +
+      (OIL_KCAL[oil] || 0)
+    );
+  }
+
+  function recalcMeals() {
+    const bf = calcBreakfastKcal();
+    const lunch = calcMainMealKcal('lunch');
+    const supper = calcMainMealKcal('supper');
+    const junk = getJunkKcal();
+    const totalFood = bf + lunch + supper + junk;
+
+    const bfB = document.getElementById('bf-kcal-badge');
+    const luB = document.getElementById('lunch-kcal-badge');
+    const suB = document.getElementById('supper-kcal-badge');
+    if (bfB) bfB.innerText = `~${bf} kcal`;
+    if (luB) luB.innerText = `~${lunch} kcal`;
+    if (suB) suB.innerText = `~${supper} kcal`;
+
+    const mf = document.getElementById('meter-food');
+    if (mf) mf.innerText = `${totalFood.toLocaleString()} kcal`;
+
+    const target = getAutoTargetKcal();
+    const mt = document.getElementById('meter-target');
+    const mtl = document.getElementById('meter-target-lbl');
+    if (mt) mt.innerText = `~${target.toLocaleString()} kcal`;
+    if (mtl) mtl.innerText = `Auto (${getDay1Weight()}kg)`;
+
+    const w = recalcWorkout();
+    updateDeficitMeter(w.burnKcal, totalFood, target);
+    return { bf, lunch, supper, junk, totalFood };
   }
 
   function getDay1Weight() {
@@ -1119,22 +1226,24 @@
     const kcal = getJunkKcal();
     document.getElementById('junk-kcal-badge').innerText = `${kcal} extra kcal`;
     document.getElementById('meter-junk').innerText = `${kcal} kcal`;
-    const w = recalcWorkout();
-    updateDeficitMeter(w.burnKcal, kcal);
+    recalcMeals();
     return kcal;
   }
 
-  function updateDeficitMeter(burn, junk) {
+  function updateDeficitMeter(burn, totalFood, target) {
     const netEl = document.getElementById('meter-net');
-    const diff = burn - junk;
-    if (junk === 0) {
-      netEl.innerText = `+${burn} kcal Edge`;
-      netEl.className = 'def-good';
-    } else if (diff >= 0) {
-      netEl.innerText = `Offset (+${diff})`;
-      netEl.className = 'def-warn';
+    if (!netEl) return;
+    if (typeof target === 'undefined') target = getAutoTargetKcal();
+    if (typeof totalFood === 'undefined') {
+      totalFood = calcBreakfastKcal() + calcMainMealKcal('lunch') + calcMainMealKcal('supper') + getJunkKcal();
+    }
+    const net = totalFood - burn;
+    const remaining = target - net;
+    if (remaining >= 0) {
+      netEl.innerText = `${remaining.toLocaleString()} left`;
+      netEl.className = remaining > 200 ? 'def-good' : 'def-warn';
     } else {
-      netEl.innerText = `${diff} kcal Surplus`;
+      netEl.innerText = `+${Math.abs(remaining).toLocaleString()} over`;
       netEl.className = 'def-bad';
     }
   }
@@ -1534,6 +1643,7 @@
   loadDailyQuote();
   updateStrategyPointer();
   loadDayIntoForm(todayStr);
+  recalcMeals();
   renderMilestones();
   renderAnalytics();
 </script>
