@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="manifest.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5-Month Body & Regimen Lab — Pro Edition v4</title>
+<title>5-Month Body & Regimen Lab — Pro Edition v6</title>
 <style>
   :root {
     --primary: #0d9488;
@@ -21,11 +20,6 @@
     --success: #10b981;
   }
   * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
   header {
@@ -375,6 +369,29 @@
         </div>
       </div>
 
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
+        <div>
+          <label class="field-label">Fruit Eaten</label>
+          <select id="bf-fruit" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="None">None</option>
+            <option value="Mango">Mango</option>
+            <option value="Banana">Banana</option>
+            <option value="Avocado">Avocado</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Fruit Qty</label>
+          <select id="bf-fruit-qty" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="0">0</option>
+            <option value="0.5">0.5</option>
+            <option value="1">1</option>
+            <option value="1.5">1.5</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Hours Kept Full (Satiety)</label>
@@ -419,14 +436,25 @@
           <label class="field-label">Starch Size</label>
           <select id="lunch-size" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
             <option value="None (0)">None (0)</option>
-            <option value="Small (1 Fist / 1 Chapati)">Small (1 Fist / 1 Chapati)</option>
-            <option value="Medium (2 Fists / 2 Chapatis)" selected>Medium (2 Fists / 2 Chapatis)</option>
-            <option value="Large (3+ Fists / 3+ Chapatis)">Large (3+ Fists / 3+ Chapatis)</option>
+            <option value="Small (1 Fist / 1 Chapati)">1 Fist Ugali / 1 Chapati</option>
+            <option value="Medium (2 Fists / 2 Chapatis)" selected>2 Fists Ugali / 2 Chapatis</option>
+            <option value="Large (3+ Fists / 3+ Chapatis)">3 Fists Ugali / 3 Chapatis</option>
+            <option value="Extra Large (4+ Fists / 4+ Chapatis)">4+ Fists / 4+ Chapatis</option>
           </select>
         </div>
         <div>
           <label class="field-label">Meat / Egg Pieces</label>
           <input type="number" id="lunch-meat" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" onchange="autoSaveCurrentDay()">
+        </div>
+        <div>
+          <label class="field-label">Beans / Dengu / Githeri (Serving Spoons)</label>
+          <select id="lunch-spoons" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="0">0 Spoons (None)</option>
+            <option value="1">1 Serving Spoon</option>
+            <option value="2">2 Serving Spoons</option>
+            <option value="3">3 Serving Spoons</option>
+            <option value="4">4+ Spoons (Full Bowl)</option>
+          </select>
         </div>
       </div>
 
@@ -451,6 +479,29 @@
         </div>
       </div>
 
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
+        <div>
+          <label class="field-label">Fruit Eaten</label>
+          <select id="lunch-fruit" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="None">None</option>
+            <option value="Mango">Mango</option>
+            <option value="Banana">Banana</option>
+            <option value="Avocado">Avocado</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Fruit Qty</label>
+          <select id="lunch-fruit-qty" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="0">0</option>
+            <option value="0.5">0.5</option>
+            <option value="1">1</option>
+            <option value="1.5">1.5</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Hours Kept Full (Satiety)</label>
@@ -504,6 +555,16 @@
           <label class="field-label">Meat / Egg Pieces</label>
           <input type="number" id="supper-meat" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" onchange="autoSaveCurrentDay()">
         </div>
+        <div>
+          <label class="field-label">Beans / Dengu / Githeri (Serving Spoons)</label>
+          <select id="supper-spoons" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="0">0 Spoons (None)</option>
+            <option value="1">1 Serving Spoon</option>
+            <option value="2">2 Serving Spoons</option>
+            <option value="3">3 Serving Spoons</option>
+            <option value="4">4+ Spoons (Full Bowl)</option>
+          </select>
+        </div>
       </div>
 
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -527,6 +588,29 @@
         </div>
       </div>
 
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
+        <div>
+          <label class="field-label">Fruit Eaten</label>
+          <select id="supper-fruit" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="None">None</option>
+            <option value="Mango">Mango</option>
+            <option value="Banana">Banana</option>
+            <option value="Avocado">Avocado</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Fruit Qty</label>
+          <select id="supper-fruit-qty" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
+            <option value="0">0</option>
+            <option value="0.5">0.5</option>
+            <option value="1">1</option>
+            <option value="1.5">1.5</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      </div>
       <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
         <div>
           <label class="field-label">Supper Time</label>
@@ -1103,8 +1187,23 @@
     "None (0)": 0,
     "Small (1 Fist / 1 Chapati)": 200,
     "Medium (2 Fists / 2 Chapatis)": 400,
-    "Large (3+ Fists / 3+ Chapatis)": 600
+    "Large (3+ Fists / 3+ Chapatis)": 600,
+    "Extra Large (4+ Fists / 4+ Chapatis)": 800
   };
+  const FRUIT_KCAL = {
+    "None": 0,
+    "Mango": 150,
+    "Banana": 105,
+    "Avocado": 240
+  };
+  function calcFruitKcal(prefix) {
+    const fEl = document.getElementById(prefix + '-fruit');
+    const qEl = document.getElementById(prefix + '-fruit-qty');
+    if (!fEl || !qEl) return 0;
+    const type = fEl.value || 'None';
+    const qty = parseFloat(qEl.value) || 0;
+    return Math.round((FRUIT_KCAL[type] || 0) * qty);
+  }
   const VEG_KCAL = {
     "0 (None)": 0,
     "Quarter Handful": 15,
@@ -1133,7 +1232,7 @@
     if (item === 'Skipped (Fasted)') return 0;
     const base = (BF_ITEM_KCAL[item] || 80) * qty;
     const spreadTotal = (spread !== 'None' && item === 'Bread') ? (SPREAD_KCAL[spread] || 0) * spoons * qty : 0;
-    return Math.round(base + sugar * 16 + spreadTotal);
+    return Math.round(base + sugar * 16 + spreadTotal + calcFruitKcal('bf'));
   }
 
   function calcMainMealKcal(prefix) {
@@ -1143,12 +1242,16 @@
     const veg = document.getElementById(prefix + '-veg').value;
     const oil = document.getElementById(prefix + '-oil').value;
     if (combo === 'Skipped / Light Fruit') return 60;
+    const spoonsEl = document.getElementById(prefix + '-spoons');
+    const spoons = spoonsEl ? (parseInt(spoonsEl.value) || 0) : 0;
     return Math.round(
       (COMBO_BASE_KCAL[combo] || 0) +
       (STARCH_KCAL[size] || 0) +
       meat * 100 +
+      spoons * 90 +
       (VEG_KCAL[veg] || 0) +
-      (OIL_KCAL[oil] || 0)
+      (OIL_KCAL[oil] || 0) +
+      calcFruitKcal(prefix)
     );
   }
 
@@ -1232,7 +1335,6 @@
   function recalcJunk() {
     const kcal = getJunkKcal();
     document.getElementById('junk-kcal-badge').innerText = `${kcal} extra kcal`;
-    document.getElementById('meter-junk').innerText = `${kcal} kcal`;
     recalcMeals();
     return kcal;
   }
@@ -1277,11 +1379,16 @@
       bfSugar: parseFloat(document.getElementById('bf-sugar').value) || 0,
       bfSpread: document.getElementById('bf-spread').value,
       bfSpreadSpoons: parseFloat(document.getElementById('bf-spread-spoons').value) || 0,
+      bfFruit: (document.getElementById('bf-fruit') || {}).value || 'None',
+      bfFruitQty: parseFloat((document.getElementById('bf-fruit-qty') || {}).value) || 0,
       bfSatiety: parseFloat(document.getElementById('bf-satiety').value) || 0,
       bfFeeling: document.getElementById('bf-feeling').value,
       lunchCombo: getSelectedChips('lunch-combo'),
       lunchSize: document.getElementById('lunch-size').value,
       lunchMeat: parseInt(document.getElementById('lunch-meat').value) || 0,
+      lunchSpoons: parseInt((document.getElementById('lunch-spoons') || {}).value) || 0,
+      lunchFruit: (document.getElementById('lunch-fruit') || {}).value || 'None',
+      lunchFruitQty: parseFloat((document.getElementById('lunch-fruit-qty') || {}).value) || 0,
       lunchVeg: document.getElementById('lunch-veg').value,
       lunchOil: document.getElementById('lunch-oil').value,
       lunchSatiety: parseFloat(document.getElementById('lunch-satiety').value) || 0,
@@ -1289,6 +1396,9 @@
       supperCombo: getSelectedChips('supper-combo'),
       supperSize: document.getElementById('supper-size').value,
       supperMeat: parseInt(document.getElementById('supper-meat').value) || 0,
+      supperSpoons: parseInt((document.getElementById('supper-spoons') || {}).value) || 0,
+      supperFruit: (document.getElementById('supper-fruit') || {}).value || 'None',
+      supperFruitQty: parseFloat((document.getElementById('supper-fruit-qty') || {}).value) || 0,
       supperVeg: document.getElementById('supper-veg').value,
       supperOil: document.getElementById('supper-oil').value,
       supperTime: document.getElementById('supper-time').value,
@@ -1352,12 +1462,17 @@
     document.getElementById('bf-sugar').value = log.bfSugar ?? 1;
     document.getElementById('bf-spread').value = log.bfSpread || 'None';
     document.getElementById('bf-spread-spoons').value = log.bfSpreadSpoons ?? 0;
+    if (document.getElementById('bf-fruit')) document.getElementById('bf-fruit').value = log.bfFruit || 'None';
+    if (document.getElementById('bf-fruit-qty')) document.getElementById('bf-fruit-qty').value = log.bfFruitQty ?? 0;
     document.getElementById('bf-satiety').value = log.bfSatiety ?? 3;
     document.getElementById('bf-feeling').value = log.bfFeeling || 'Full & Energized';
 
     setSelectedChips('lunch-combo', log.lunchCombo);
     document.getElementById('lunch-size').value = log.lunchSize || 'Medium (2 Fists / 2 Chapatis)';
     document.getElementById('lunch-meat').value = log.lunchMeat ?? 0;
+    if (document.getElementById('lunch-spoons')) document.getElementById('lunch-spoons').value = log.lunchSpoons ?? 0;
+    if (document.getElementById('lunch-fruit')) document.getElementById('lunch-fruit').value = log.lunchFruit || 'None';
+    if (document.getElementById('lunch-fruit-qty')) document.getElementById('lunch-fruit-qty').value = log.lunchFruitQty ?? 0;
     document.getElementById('lunch-veg').value = log.lunchVeg || '1 Full Handful';
     document.getElementById('lunch-oil').value = log.lunchOil || 'Lightly Fried (1 tsp)';
     document.getElementById('lunch-satiety').value = log.lunchSatiety ?? 4;
@@ -1366,6 +1481,9 @@
     setSelectedChips('supper-combo', log.supperCombo);
     document.getElementById('supper-size').value = log.supperSize || 'Small (1 Fist / 1 Chapati)';
     document.getElementById('supper-meat').value = log.supperMeat ?? 0;
+    if (document.getElementById('supper-spoons')) document.getElementById('supper-spoons').value = log.supperSpoons ?? 0;
+    if (document.getElementById('supper-fruit')) document.getElementById('supper-fruit').value = log.supperFruit || 'None';
+    if (document.getElementById('supper-fruit-qty')) document.getElementById('supper-fruit-qty').value = log.supperFruitQty ?? 0;
     document.getElementById('supper-veg').value = log.supperVeg || '1 Full Handful';
     document.getElementById('supper-oil').value = log.supperOil || 'Lightly Fried (1 tsp)';
     document.getElementById('supper-time').value = log.supperTime || '7:30 PM - 9:00 PM';
@@ -1452,8 +1570,13 @@
 
   function toggleMilestoneFields() {
     const stage = document.getElementById('ms-stage').value;
+    localStorage.setItem('regimen_active_ms_stage', stage);
     document.getElementById('weight-gate').style.display = (stage === 'Month 1' || stage === 'Month 2') ? 'none' : 'block';
     document.getElementById('baseline-fitness-gate').style.display = stage === 'Day 1 Baseline' ? 'block' : 'none';
+  }
+  const savedStage = localStorage.getItem('regimen_active_ms_stage');
+  if (savedStage && document.querySelector(`#ms-stage option[value="${savedStage}"]`)) {
+    document.getElementById('ms-stage').value = savedStage;
   }
   toggleMilestoneFields();
 
@@ -1603,10 +1726,11 @@
   }
 
   function switchTab(tabName, btn) {
+    localStorage.setItem('regimen_active_tab', tabName);
     document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('tab-' + tabName).classList.add('active');
-    btn.classList.add('active');
+    if (btn) btn.classList.add('active');
     if (tabName === 'milestone') renderMilestones();
     if (tabName === 'analytics') renderAnalytics();
   }
@@ -1677,6 +1801,37 @@
     }
   });
 
+  const savedTab = localStorage.getItem('regimen_active_tab');
+  if (savedTab && document.getElementById('tab-' + savedTab)) {
+    const idx = ['daily', 'rescue', 'milestone', 'analytics'].indexOf(savedTab);
+    const btn = idx >= 0 ? document.querySelectorAll('.tab-btn')[idx] : null;
+    switchTab(savedTab, btn);
+  }
+
+  function saveMilestoneDraft() {
+    try {
+      localStorage.setItem('regimen_ms_draft', JSON.stringify({
+        date: document.getElementById('ms-date').value,
+        waist: document.getElementById('ms-waist').value,
+        weight: document.getElementById('ms-weight').value
+      }));
+    } catch (e) {}
+  }
+  function loadMilestoneDraft() {
+    try {
+      const d = JSON.parse(localStorage.getItem('regimen_ms_draft') || 'null');
+      if (!d) return;
+      if (d.date) document.getElementById('ms-date').value = d.date;
+      if (d.waist) document.getElementById('ms-waist').value = d.waist;
+      if (d.weight) document.getElementById('ms-weight').value = d.weight;
+    } catch (e) {}
+  }
+  ['ms-date', 'ms-waist', 'ms-weight'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', saveMilestoneDraft);
+  });
+
+  loadMilestoneDraft();
   loadDailyQuote();
   updateStrategyPointer();
   loadDayIntoForm(todayStr);
