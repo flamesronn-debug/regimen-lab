@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="manifest.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5-Month Body & Regimen Lab — Pro Edition v6</title>
+<title>5-Month Body & Regimen Lab — Pro Edition v7</title>
 <style>
   :root {
     --primary: #0d9488;
@@ -21,11 +20,6 @@
     --success: #10b981;
   }
   * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
   header {
@@ -274,23 +268,27 @@
       </div>
     </div>
 
-    <!-- LIVE CALORIE DEFICIT METER (v3 Auto-Estimate) -->
-    <div class="deficit-strip" style="grid-template-columns: repeat(4, 1fr);">
+    <!-- LIVE CALORIE DEFICIT METER (v7 with Calm Grams Translation) -->
+    <div class="deficit-strip" style="grid-template-columns: repeat(5, 1fr);">
       <div class="def-item">
         <strong id="meter-food">0 kcal</strong>
-        <span>Food Eaten (Live)</span>
+        <span>Food Eaten</span>
       </div>
       <div class="def-item">
         <strong id="meter-burn">0 kcal</strong>
-        <span>Workout Burn (TUT)</span>
+        <span>Workout Burn</span>
       </div>
       <div class="def-item">
         <strong id="meter-target">~1,725 kcal</strong>
         <span id="meter-target-lbl">Auto Target</span>
       </div>
       <div class="def-item">
-        <strong id="meter-net" class="def-good">1,725 left</strong>
+        <strong id="meter-net" class="def-good">0 left</strong>
         <span>Deficit Status</span>
+      </div>
+      <div class="def-item">
+        <strong id="meter-grams" class="def-good">~0 g fat</strong>
+        <span id="meter-grams-lbl">Calm Est.</span>
       </div>
     </div>
 
@@ -971,6 +969,28 @@
   <div id="tab-analytics" class="section-view">
     <div class="card">
       <div class="card-header">
+        <h2>Realistic 5-Month Goal (Waist-First)</h2>
+        <span class="badge saved">Anti-Rebound Pace</span>
+      </div>
+      <div id="goal-planner-box">
+        <div class="insight-item">Enter your <strong>Day 1 Baseline weight</strong> in the <em>Day 1 &amp; Monthly</em> tab to calculate your realistic 5-month target and daily deficit.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Daily, Weekly &amp; Monthly Summary Reports</h2>
+        <span class="badge indigo">Estimated Fat Loss</span>
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:12px;">
+        <button class="btn-sec" id="sum-btn-daily" style="background:var(--primary); color:white;" onclick="switchSummaryView('daily')">Daily (Today)</button>
+        <button class="btn-sec" id="sum-btn-weekly" onclick="switchSummaryView('weekly')">Weekly (7 Days)</button>
+        <button class="btn-sec" id="sum-btn-monthly" onclick="switchSummaryView('monthly')">Monthly (30 Days)</button>
+      </div>
+      <div id="summary-report-box"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
         <h2>5-Month Quantified Dashboard</h2>
         <span class="badge">Live Stats</span>
       </div>
@@ -1361,6 +1381,22 @@
       netEl.innerText = `+${Math.abs(remaining).toLocaleString()} over`;
       netEl.className = 'def-bad';
     }
+    const gramsEl = document.getElementById('meter-grams');
+    const gramsLbl = document.getElementById('meter-grams-lbl');
+    if (gramsEl && gramsLbl) {
+      const maintEst = getDay1Weight() * 29;
+      const deficitVsMaint = Math.round(maintEst - net);
+      const estGrams = Math.round(Math.abs(deficitVsMaint) / 7.7);
+      if (deficitVsMaint >= 0) {
+        gramsEl.innerText = `~${estGrams} g fat`;
+        gramsEl.className = estGrams <= 100 ? 'def-good' : 'def-warn';
+        gramsLbl.innerText = estGrams <= 30 ? 'Very gentle' : (estGrams <= 80 ? 'Steady pace' : 'High deficit');
+      } else {
+        gramsEl.innerText = `+${estGrams} g`;
+        gramsEl.className = 'def-bad';
+        gramsLbl.innerText = 'Above maint.';
+      }
+    }
   }
 
   function computeDailyScore(entry) {
@@ -1631,6 +1667,102 @@
     adv.innerHTML = html;
   }
 
+
+  let activeSummaryView = 'daily';
+  function switchSummaryView(view) {
+    activeSummaryView = view;
+    ['daily', 'weekly', 'monthly'].forEach(v => {
+      const b = document.getElementById('sum-btn-' + v);
+      if (b) {
+        b.style.background = (v === view) ? 'var(--primary)' : '#e2e8f0';
+        b.style.color = (v === view) ? 'white' : '#1e293b';
+      }
+    });
+    renderSummaryReports();
+  }
+
+  function renderGoalPlanner() {
+    const box = document.getElementById('goal-planner-box');
+    if (!box) return;
+    const ms = getMilestones();
+    const base = ms.find(m => m.stage === 'Day 1 Baseline');
+    const startW = base && base.weight ? parseFloat(base.weight) : getDay1Weight();
+    // Safe, anti-rebound pace: ~0.6% of body weight per week over ~21.7 weeks (5 months)
+    const weeklyLossKg = Math.max(0.3, Math.min(0.8, startW * 0.006));
+    const fiveMonthLossKg = +(weeklyLossKg * 21.7).toFixed(1);
+    const goalWeight = +(startW - fiveMonthLossKg).toFixed(1);
+    const dailyDeficitKcal = Math.round((weeklyLossKg * 7700) / 7);
+    const dailyGrams = Math.round(dailyDeficitKcal / 7.7);
+    const maintKcal = Math.round(startW * 29);
+    const targetEat = Math.max(1300, maintKcal - dailyDeficitKcal);
+
+    box.innerHTML = `
+      <div class="stat-grid" style="margin-bottom:8px;">
+        <div class="stat-box"><div class="val">-${fiveMonthLossKg} kg</div><div class="lbl">Realistic 5-Month Target (${startW} → ${goalWeight} kg)</div></div>
+        <div class="stat-box"><div class="val">${dailyDeficitKcal} kcal/day</div><div class="lbl">Daily Deficit (~${dailyGrams} g fat/day)</div></div>
+      </div>
+      <div class="insight-item">
+        <strong>How to use this calmly:</strong> Aim for roughly <strong>${targetEat.toLocaleString()} kcal/day</strong> (steady maintenance ~${maintKcal.toLocaleString()} kcal minus ${dailyDeficitKcal} kcal).
+        Because you're building lean muscle with tempo squats, pushups, and planks, <strong>the scale may pause even when fat is dropping</strong>—trust your <strong>waist size (cm)</strong> as the real proof of progress.
+      </div>
+    `;
+  }
+
+  function renderSummaryReports() {
+    const box = document.getElementById('summary-report-box');
+    if (!box) return;
+    const logs = getLogs();
+    if (!logs.length) {
+      box.innerHTML = `<div class="insight-item">Log your first day in the <strong>Daily Log</strong> tab to unlock Daily, Weekly, and Monthly summaries.</div>`;
+      return;
+    }
+    const maintKcal = Math.round(getDay1Weight() * 29);
+    let sliceLogs = [];
+    let label = '';
+    if (activeSummaryView === 'daily') {
+      sliceLogs = logs.slice(-1);
+      label = `Daily Report (${sliceLogs[0].date})`;
+    } else if (activeSummaryView === 'weekly') {
+      sliceLogs = logs.slice(-7);
+      label = `Weekly Summary (Last ${sliceLogs.length} Logged Day${sliceLogs.length === 1 ? '' : 's'})`;
+    } else {
+      sliceLogs = logs.slice(-30);
+      label = `Monthly Summary (Last ${sliceLogs.length} Logged Day${sliceLogs.length === 1 ? '' : 's'})`;
+    }
+
+    const totalFood = sliceLogs.reduce((s, l) => s + (l.totalFood || 0), 0);
+    const totalBurn = sliceLogs.reduce((s, l) => s + (l.burnKcal || 0), 0);
+    const totalNet = totalFood - totalBurn;
+    const totalDeficit = Math.round(maintKcal * sliceLogs.length - totalNet);
+    const avgDeficit = Math.round(totalDeficit / sliceLogs.length);
+    const estGrams = Math.round(totalDeficit / 7.7);
+    const estKg = (totalDeficit / 7700).toFixed(2);
+    const cleanDays = sliceLogs.filter(l => (l.junkKcal || 0) === 0).length;
+    const avgSleep = (sliceLogs.reduce((s, l) => s + (l.sleepHrs || 0), 0) / sliceLogs.length).toFixed(1);
+    const avgWater = (sliceLogs.reduce((s, l) => s + (l.waterCups || 0), 0) / sliceLogs.length).toFixed(1);
+
+    const ms = getMilestones();
+    let waistText = '';
+    if (activeSummaryView === 'monthly' && ms.length >= 2) {
+      const wDiff = (ms[ms.length - 1].waist - ms[ms.length - 2].waist).toFixed(1);
+      waistText = `<br><strong>Actual Waist Change:</strong> ${wDiff > 0 ? '+' : ''}${wDiff} cm (${ms[ms.length - 2].stage} → ${ms[ms.length - 1].stage})`;
+    }
+
+    const lossStr = Math.abs(estGrams) >= 1000
+      ? `${totalDeficit >= 0 ? '~' : '+'}${Math.abs(estKg)} kg (${Math.abs(estGrams).toLocaleString()} g)`
+      : `${totalDeficit >= 0 ? '~' : '+'}${Math.abs(estGrams)} g`;
+
+    box.innerHTML = `
+      <div class="insight-item ${totalDeficit >= 0 ? '' : 'warn'}" style="margin-bottom:0;">
+        <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px;">${label}</div>
+        <strong>Food Eaten:</strong> ${totalFood.toLocaleString()} kcal &nbsp;|&nbsp; <strong>Workout Burn:</strong> ${totalBurn.toLocaleString()} kcal<br>
+        <strong>${totalDeficit >= 0 ? 'Total Deficit' : 'Surplus Above Maint.'}:</strong> ${Math.abs(totalDeficit).toLocaleString()} kcal (avg ${avgDeficit.toLocaleString()} kcal/day)<br>
+        <strong>Estimated Fat ${totalDeficit >= 0 ? 'Loss' : 'Gain'}:</strong> ${lossStr}<br>
+        <strong>Clean Days:</strong> ${cleanDays}/${sliceLogs.length} &nbsp;|&nbsp; <strong>Avg Sleep / Water:</strong> ${avgSleep}h / ${avgWater} cups${waistText}
+      </div>
+    `;
+  }
+
   function renderAnalytics() {
     const logs = getLogs();
     const ms = getMilestones();
@@ -1695,6 +1827,8 @@
       if (lowSleep > 0) box.innerHTML += `<div class="insight-item warn"><strong>Sleep Check:</strong> ${lowSleep} day(s) under 6.5h sleep. Protect 7–8h to calm cravings.</div>`;
     }
     drawWaistChart(ms);
+    renderGoalPlanner();
+    renderSummaryReports();
   }
 
   function editLog(dateStr) {
