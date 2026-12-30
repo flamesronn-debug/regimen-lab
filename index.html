@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-  <link rel="manifest" href="manifest.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5-Month Body & Regimen Lab — Pro Edition v7</title>
+<title>5-Month Body & Regimen Lab — Pro Edition v7 (Build-Your-Plate Lunch & Supper)</title>
 <style>
   :root {
     --primary: #0d9488;
@@ -21,11 +20,6 @@
     --success: #10b981;
   }
   * { box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js');
-  }
-</script>
   body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 90px; }
 
   header {
@@ -229,6 +223,110 @@
     .junk-grid, .filler-grid { grid-template-columns: 1fr; }
     .deficit-strip { grid-template-columns: 1fr; text-align: left; }
   }
+
+  /* Missed Days & Weekly Report Styles (v6) */
+  .missed-bar {
+    background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 16px;
+  }
+  .missed-bar-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .missed-bar-head strong { font-size: 0.86rem; color: #92400e; }
+  .missed-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .missed-pill {
+    background: white; border: 1px solid #f59e0b; color: #b45309;
+    padding: 5px 10px; border-radius: 16px; font-size: 0.74rem; font-weight: 700;
+    cursor: pointer; transition: 0.15s;
+  }
+  .missed-pill:hover { background: #fef3c7; }
+  .backfill-banner {
+    display: none; background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e;
+    border-radius: 10px; padding: 8px 12px; font-size: 0.8rem; font-weight: 700;
+    margin-top: 10px; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .week-nav {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+  }
+  .week-nav select { flex: 1; font-weight: 700; }
+  .week-strip {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px;
+  }
+  .w-day {
+    border: 1.5px solid #e2e8f0; border-radius: 11px; padding: 8px 4px;
+    text-align: center; cursor: pointer; background: #f8fafc; transition: 0.15s;
+  }
+  .w-day:hover { border-color: var(--primary); transform: translateY(-1px); }
+  .w-day .wd-name { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .w-day .wd-num { font-size: 0.92rem; font-weight: 800; color: #0f172a; margin: 2px 0; }
+  .w-day .wd-stat { font-size: 0.64rem; font-weight: 700; }
+  .w-day.wd-clean { background: #dcfce7; border-color: #86efac; }
+  .w-day.wd-clean .wd-stat { color: #166534; }
+  .w-day.wd-warn { background: #fef3c7; border-color: #fcd34d; }
+  .w-day.wd-warn .wd-stat { color: #92400e; }
+  .w-day.wd-missed { background: #fff1f2; border: 1.5px dashed #fb7185; }
+  .w-day.wd-missed .wd-stat { color: #be123c; }
+  .w-day.wd-future { background: #f1f5f9; border-color: #e2e8f0; opacity: 0.6; cursor: default; }
+  .w-day.wd-future .wd-stat { color: #64748b; }
+  .wk-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 12px; }
+  .wk-box {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 11px 12px;
+  }
+  .wk-box .val { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
+  .wk-box .lbl { font-size: 0.7rem; color: var(--muted); font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+  .wk-box .sub { font-size: 0.72rem; color: #475569; margin-top: 3px; }
+  @media (max-width: 520px) {
+    .tab-btn { font-size: 0.72rem; padding: 9px 3px; }
+    .week-strip { gap: 4px; }
+    .w-day { padding: 6px 2px; }
+  }
+
+
+  /* Build-Your-Plate Lunch & Supper (v7) */
+  .plate-block {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;
+    padding: 11px 12px; margin-bottom: 10px;
+  }
+  .plate-block-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 6px;
+  }
+  .plate-block-title {
+    font-size: 0.78rem; font-weight: 800; color: #0f172a;
+    text-transform: uppercase; letter-spacing: 0.35px;
+  }
+  .plate-sub-fields {
+    display: none; margin-top: 9px; padding-top: 9px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .plate-sub-fields.open { display: block; }
+  .plate-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .plate-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .unit-hint {
+    font-size: 0.72rem; color: #0f766e; background: #f0fdfa;
+    border: 1px solid #99f6e4; border-radius: 8px; padding: 5px 9px;
+    margin-top: 6px; font-weight: 600;
+  }
+  .meal-summary-bar {
+    background: linear-gradient(135deg, #f0fdfa, #eff6ff);
+    border: 1px solid #99f6e4; border-radius: 10px; padding: 9px 12px;
+    font-size: 0.79rem; color: #0f172a; margin-top: 8px; line-height: 1.45;
+  }
+  .meal-summary-bar strong { color: #0f766e; }
+  .skip-toggle {
+    display: flex; align-items: center; gap: 7px; font-size: 0.8rem;
+    font-weight: 700; color: #475569; margin-bottom: 10px; cursor: pointer;
+  }
+  .skip-toggle input { width: auto; accent-color: var(--primary); }
+  .mini-label {
+    display: block; font-size: 0.72rem; font-weight: 700;
+    color: #475569; margin: 6px 0 4px;
+  }
+  @media (max-width: 520px) {
+    .plate-row-3 { grid-template-columns: 1fr 1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -237,7 +335,7 @@
   <div class="header-top">
     <div>
       <h1>5-Month Body & Regimen Lab</h1>
-      <p>Kenyan Meals • Tempo Workouts • Craving Rescue • Stall Advisor</p>
+      <p>Build-Your-Plate Meals • Weekly Reports • Missed-Day Backfill</p>
     </div>
     <div class="streak-pill" id="header-streak">0 Days Logged</div>
   </div>
@@ -245,10 +343,11 @@
 
 <div class="nav-wrap">
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('daily', this)">Daily Log</button>
-    <button class="tab-btn" onclick="switchTab('rescue', this)">Rescue Ladder</button>
-    <button class="tab-btn" onclick="switchTab('milestone', this)">Day 1 & Monthly</button>
-    <button class="tab-btn" onclick="switchTab('analytics', this)">5-Month Lab</button>
+    <button class="tab-btn active" onclick="switchTab('daily', this)">Daily</button>
+    <button class="tab-btn" onclick="switchTab('weekly', this)">Weekly</button>
+    <button class="tab-btn" onclick="switchTab('rescue', this)">Rescue</button>
+    <button class="tab-btn" onclick="switchTab('milestone', this)">Monthly</button>
+    <button class="tab-btn" onclick="switchTab('analytics', this)">5-Mo Lab</button>
   </div>
 </div>
 
@@ -274,27 +373,23 @@
       </div>
     </div>
 
-    <!-- LIVE CALORIE DEFICIT METER (v7 with Calm Grams Translation) -->
-    <div class="deficit-strip" style="grid-template-columns: repeat(5, 1fr);">
+    <!-- LIVE CALORIE DEFICIT METER (v3 Auto-Estimate) -->
+    <div class="deficit-strip" style="grid-template-columns: repeat(4, 1fr);">
       <div class="def-item">
         <strong id="meter-food">0 kcal</strong>
-        <span>Food Eaten</span>
+        <span>Food Eaten (Live)</span>
       </div>
       <div class="def-item">
         <strong id="meter-burn">0 kcal</strong>
-        <span>Workout Burn</span>
+        <span>Workout Burn (TUT)</span>
       </div>
       <div class="def-item">
         <strong id="meter-target">~1,725 kcal</strong>
         <span id="meter-target-lbl">Auto Target</span>
       </div>
       <div class="def-item">
-        <strong id="meter-net" class="def-good">0 left</strong>
+        <strong id="meter-net" class="def-good">1,725 left</strong>
         <span>Deficit Status</span>
-      </div>
-      <div class="def-item">
-        <strong id="meter-grams" class="def-good">~0 g fat</strong>
-        <span id="meter-grams-lbl">Calm Est.</span>
       </div>
     </div>
 
@@ -328,6 +423,19 @@
         <div class="chip" data-val="Off-Plan / Normal Eating">Off-Plan / Normal</div>
       </div>
       <div class="pointer-box" id="strategy-pointer"></div>
+      <div class="backfill-banner" id="backfill-banner">
+        <span id="backfill-banner-text">Backfilling a missed day</span>
+        <button class="btn-copy" onclick="jumpToDate(todayStr)">Back to Today</button>
+      </div>
+    </div>
+
+    <!-- MISSED DAYS QUICK BACKFILL BAR -->
+    <div class="missed-bar" id="missed-days-bar" style="display:none;">
+      <div class="missed-bar-head">
+        <strong id="missed-days-title">Missed Days to Catch Up</strong>
+        <button class="btn-copy" onclick="switchTab('weekly', document.querySelectorAll('.tab-btn')[1])">Open Weekly Report</button>
+      </div>
+      <div class="missed-pills" id="missed-days-pills"></div>
     </div>
 
     <!-- 2A. BREAKFAST CARD (SAVE-AS-YOU-GO) -->
@@ -379,29 +487,6 @@
         </div>
       </div>
 
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
-        <div>
-          <label class="field-label">Fruit Eaten</label>
-          <select id="bf-fruit" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="None">None</option>
-            <option value="Mango">Mango</option>
-            <option value="Banana">Banana</option>
-            <option value="Avocado">Avocado</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Fruit Qty</label>
-          <select id="bf-fruit-qty" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0">0</option>
-            <option value="0.5">0.5</option>
-            <option value="1">1</option>
-            <option value="1.5">1.5</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-          </select>
-        </div>
-      </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <div>
           <label class="field-label">Hours Kept Full (Satiety)</label>
@@ -419,231 +504,28 @@
       </div>
     </div>
 
-    <!-- 2B. LUNCH CARD (SAVE-AS-YOU-GO) -->
+    <!-- 2B. LUNCH CARD (6-PART BUILD-YOUR-PLATE) -->
     <div class="card">
       <div class="card-header">
-        <h2>3. Lunch (Save-As-You-Go)</h2>
+        <h2>3. Lunch — Build Your Plate</h2>
         <div style="display:flex; gap:6px; align-items:center;">
           <button class="btn-copy" onclick="copyYesterdayMeal('lunch')">Copy Yesterday</button>
           <span class="badge" id="lunch-kcal-badge">0 kcal</span>
         </div>
       </div>
-
-      <label class="field-label" style="margin-top:0;">Lunch Combination</label>
-      <div class="chip-group" data-single="lunch-combo">
-        <div class="chip selected" data-val="Ugali + Mboga">Ugali + Mboga</div>
-        <div class="chip" data-val="Ugali + Mboga + Meat/Fish/Eggs">Ugali + Mboga + Protein</div>
-        <div class="chip" data-val="Rice + Beans">Rice + Beans</div>
-        <div class="chip" data-val="Rice + Dengu">Rice + Dengu</div>
-        <div class="chip" data-val="Chapati + Dengu/Beans">Chapati + Dengu/Beans</div>
-        <div class="chip" data-val="Mandazi + Dengu/Beans">Mandazi + Dengu/Beans</div>
-        <div class="chip" data-val="Githeri / Mukimo">Githeri / Mukimo</div>
-        <div class="chip" data-val="Skipped / Light Fruit">Skipped / Light</div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div>
-          <label class="field-label">Starch Size</label>
-          <select id="lunch-size" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="None (0)">None (0)</option>
-            <option value="Small (1 Fist / 1 Chapati)">1 Fist Ugali / 1 Chapati</option>
-            <option value="Medium (2 Fists / 2 Chapatis)" selected>2 Fists Ugali / 2 Chapatis</option>
-            <option value="Large (3+ Fists / 3+ Chapatis)">3 Fists Ugali / 3 Chapatis</option>
-            <option value="Extra Large (4+ Fists / 4+ Chapatis)">4+ Fists / 4+ Chapatis</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Meat / Egg Pieces</label>
-          <input type="number" id="lunch-meat" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" onchange="autoSaveCurrentDay()">
-        </div>
-        <div>
-          <label class="field-label">Beans / Dengu / Githeri (Serving Spoons)</label>
-          <select id="lunch-spoons" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0">0 Spoons (None)</option>
-            <option value="1">1 Serving Spoon</option>
-            <option value="2">2 Serving Spoons</option>
-            <option value="3">3 Serving Spoons</option>
-            <option value="4">4+ Spoons (Full Bowl)</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div>
-          <label class="field-label">Vegetable Handfuls</label>
-          <select id="lunch-veg" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0 (None)">0 (None)</option>
-            <option value="Quarter Handful">Quarter Handful</option>
-            <option value="1 Full Handful" selected>1 Full Handful</option>
-            <option value="2 Full Handfuls">2 Full Handfuls</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Cooking Method / Oil</label>
-          <select id="lunch-oil" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="Boiled (0 tsp)">Boiled (0 tsp)</option>
-            <option value="Lightly Fried (1 tsp)" selected>Lightly Fried (1 tsp)</option>
-            <option value="Standard Fried (1 tbsp)">Standard Fried (1 tbsp)</option>
-            <option value="Deep-Fried (2+ tbsp)">Deep-Fried (2+ tbsp)</option>
-          </select>
-        </div>
-      </div>
-
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
-        <div>
-          <label class="field-label">Fruit Eaten</label>
-          <select id="lunch-fruit" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="None">None</option>
-            <option value="Mango">Mango</option>
-            <option value="Banana">Banana</option>
-            <option value="Avocado">Avocado</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Fruit Qty</label>
-          <select id="lunch-fruit-qty" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0">0</option>
-            <option value="0.5">0.5</option>
-            <option value="1">1</option>
-            <option value="1.5">1.5</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-          </select>
-        </div>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div>
-          <label class="field-label">Hours Kept Full (Satiety)</label>
-          <input type="number" id="lunch-satiety" value="4" min="0" max="12" step="0.5" onchange="autoSaveCurrentDay()">
-        </div>
-        <div>
-          <label class="field-label">Post-Meal Feeling</label>
-          <select id="lunch-feeling" onchange="autoSaveCurrentDay()">
-            <option value="Full & Energized">Full & Energized</option>
-            <option value="Neutral / Fine">Neutral / Fine</option>
-            <option value="Heavy / Sleepy">Heavy / Sleepy</option>
-            <option value="Hungry Soon">Hungry Soon</option>
-          </select>
-        </div>
-      </div>
+      <div id="lunch-plate-builder"></div>
     </div>
 
-    <!-- 2C. SUPPER CARD (SAVE-AS-YOU-GO) -->
+    <!-- 2C. SUPPER CARD (6-PART BUILD-YOUR-PLATE) -->
     <div class="card">
       <div class="card-header">
-        <h2>4. Supper (Save-As-You-Go)</h2>
+        <h2>4. Supper — Build Your Plate</h2>
         <div style="display:flex; gap:6px; align-items:center;">
           <button class="btn-copy" onclick="copyYesterdayMeal('supper')">Copy Yesterday</button>
           <span class="badge" id="supper-kcal-badge">0 kcal</span>
         </div>
       </div>
-
-      <label class="field-label" style="margin-top:0;">Supper Combination</label>
-      <div class="chip-group" data-single="supper-combo">
-        <div class="chip selected" data-val="Ugali + Mboga">Ugali + Mboga</div>
-        <div class="chip" data-val="Ugali + Mboga + Meat/Fish/Eggs">Ugali + Mboga + Protein</div>
-        <div class="chip" data-val="Rice + Beans">Rice + Beans</div>
-        <div class="chip" data-val="Rice + Dengu">Rice + Dengu</div>
-        <div class="chip" data-val="Chapati + Dengu/Beans">Chapati + Dengu/Beans</div>
-        <div class="chip" data-val="Mandazi + Dengu/Beans">Mandazi + Dengu/Beans</div>
-        <div class="chip" data-val="Githeri / Mukimo">Githeri / Mukimo</div>
-        <div class="chip" data-val="Skipped / Light Fruit">Skipped / Light</div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div>
-          <label class="field-label">Starch Size</label>
-          <select id="supper-size" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="None (0)">None (0)</option>
-            <option value="Small (1 Fist / 1 Chapati)" selected>Small (1 Fist / 1 Chapati)</option>
-            <option value="Medium (2 Fists / 2 Chapatis)">Medium (2 Fists / 2 Chapatis)</option>
-            <option value="Large (3+ Fists / 3+ Chapatis)">Large (3+ Fists / 3+ Chapatis)</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Meat / Egg Pieces</label>
-          <input type="number" id="supper-meat" oninput="recalcMeals(); autoSaveCurrentDay();" value="0" min="0" onchange="autoSaveCurrentDay()">
-        </div>
-        <div>
-          <label class="field-label">Beans / Dengu / Githeri (Serving Spoons)</label>
-          <select id="supper-spoons" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0">0 Spoons (None)</option>
-            <option value="1">1 Serving Spoon</option>
-            <option value="2">2 Serving Spoons</option>
-            <option value="3">3 Serving Spoons</option>
-            <option value="4">4+ Spoons (Full Bowl)</option>
-          </select>
-        </div>
-      </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <div>
-          <label class="field-label">Vegetable Handfuls</label>
-          <select id="supper-veg" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0 (None)">0 (None)</option>
-            <option value="Quarter Handful">Quarter Handful</option>
-            <option value="1 Full Handful" selected>1 Full Handful</option>
-            <option value="2 Full Handfuls">2 Full Handfuls</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Cooking Method / Oil</label>
-          <select id="supper-oil" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="Boiled (0 tsp)">Boiled (0 tsp)</option>
-            <option value="Lightly Fried (1 tsp)" selected>Lightly Fried (1 tsp)</option>
-            <option value="Standard Fried (1 tbsp)">Standard Fried (1 tbsp)</option>
-            <option value="Deep-Fried (2+ tbsp)">Deep-Fried (2+ tbsp)</option>
-          </select>
-        </div>
-      </div>
-
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px;">
-        <div>
-          <label class="field-label">Fruit Eaten</label>
-          <select id="supper-fruit" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="None">None</option>
-            <option value="Mango">Mango</option>
-            <option value="Banana">Banana</option>
-            <option value="Avocado">Avocado</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Fruit Qty</label>
-          <select id="supper-fruit-qty" oninput="recalcMeals(); autoSaveCurrentDay();" onchange="autoSaveCurrentDay()">
-            <option value="0">0</option>
-            <option value="0.5">0.5</option>
-            <option value="1">1</option>
-            <option value="1.5">1.5</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-          </select>
-        </div>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-        <div>
-          <label class="field-label">Supper Time</label>
-          <select id="supper-time" onchange="autoSaveCurrentDay()">
-            <option value="Before 7:30 PM">Before 7:30 PM</option>
-            <option value="7:30 PM - 9:00 PM" selected>7:30 - 9:00 PM</option>
-            <option value="After 9:00 PM">After 9:00 PM</option>
-          </select>
-        </div>
-        <div>
-          <label class="field-label">Hours Full</label>
-          <input type="number" id="supper-satiety" value="4" min="0" max="12" step="0.5" onchange="autoSaveCurrentDay()">
-        </div>
-        <div>
-          <label class="field-label">Feeling</label>
-          <select id="supper-feeling" onchange="autoSaveCurrentDay()">
-            <option value="Full & Energized">Full & Light</option>
-            <option value="Neutral / Fine">Neutral</option>
-            <option value="Heavy / Sleepy">Heavy / Bloated</option>
-            <option value="Hungry Soon">Hungry Soon</option>
-          </select>
-        </div>
-      </div>
+      <div id="supper-plate-builder"></div>
     </div>
 
     <!-- 5. TEMPO WORKOUT & PROGRESSIVE OVERLOAD COACH -->
@@ -854,6 +736,63 @@
     </div>
   </div>
 
+  <!-- TAB: WEEKLY REPORTS -->
+  <div id="tab-weekly" class="section-view">
+    <div class="card">
+      <div class="card-header">
+        <h2>Weekly Report Card</h2>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-copy" onclick="copyWeeklyReport()">Copy Summary</button>
+          <span class="badge indigo" id="wk-range-badge">Mon – Sun</span>
+        </div>
+      </div>
+
+      <div class="week-nav">
+        <button class="btn-sec" onclick="shiftWeek(-1)">&larr; Prev</button>
+        <select id="week-selector" onchange="renderWeeklyReport(this.value)"></select>
+        <button class="btn-sec" onclick="shiftWeek(1)">Next &rarr;</button>
+      </div>
+
+      <span class="hint">Tap any day below to open it in <strong>Daily Log</strong> — including red dashed <strong>Missed</strong> days to fill them in.</span>
+      <div class="week-strip" id="week-strip"></div>
+
+      <div class="wk-grid" id="wk-stats-grid">
+        <div class="wk-box"><div class="val" id="wk-days-val">0 / 7</div><div class="lbl">Days Logged</div><div class="sub" id="wk-days-sub">--</div></div>
+        <div class="wk-box"><div class="val" id="wk-score-val">--</div><div class="lbl">Avg Daily Score</div><div class="sub" id="wk-score-sub">--</div></div>
+        <div class="wk-box"><div class="val" id="wk-food-val">--</div><div class="lbl">Avg Food / Target</div><div class="sub" id="wk-food-sub">--</div></div>
+        <div class="wk-box"><div class="val" id="wk-clean-val">--</div><div class="lbl">Junk-Free Clean Days</div><div class="sub" id="wk-clean-sub">--</div></div>
+        <div class="wk-box"><div class="val" id="wk-burn-val">--</div><div class="lbl">Workout Burn &amp; TUT</div><div class="sub" id="wk-burn-sub">--</div></div>
+        <div class="wk-box"><div class="val" id="wk-sleep-val">--</div><div class="lbl">Avg Sleep / Water</div><div class="sub" id="wk-sleep-sub">--</div></div>
+      </div>
+
+      <div id="wk-insights-box"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Weekly Exercise Totals</h2>
+        <span class="badge">Strength</span>
+      </div>
+      <table>
+        <thead><tr><th>Exercise</th><th>Week Total</th><th>Avg / Logged Day</th><th>Best Day</th></tr></thead>
+        <tbody id="wk-ex-body"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>All Recent Weeks at a Glance</h2>
+        <span class="badge saved">Trend</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Week</th><th>Logged</th><th>Clean</th><th>Avg kcal</th><th>Junk</th><th>Score</th></tr></thead>
+          <tbody id="wk-history-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <!-- TAB 2: INTERACTIVE 3-STEP RESCUE LADDER -->
   <div id="tab-rescue" class="section-view">
     <div class="card">
@@ -975,28 +914,6 @@
   <div id="tab-analytics" class="section-view">
     <div class="card">
       <div class="card-header">
-        <h2>Realistic 5-Month Goal (Waist-First)</h2>
-        <span class="badge saved">Anti-Rebound Pace</span>
-      </div>
-      <div id="goal-planner-box">
-        <div class="insight-item">Enter your <strong>Day 1 Baseline weight</strong> in the <em>Day 1 &amp; Monthly</em> tab to calculate your realistic 5-month target and daily deficit.</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <h2>Daily, Weekly &amp; Monthly Summary Reports</h2>
-        <span class="badge indigo">Estimated Fat Loss</span>
-      </div>
-      <div style="display:flex; gap:6px; margin-bottom:12px;">
-        <button class="btn-sec" id="sum-btn-daily" style="background:var(--primary); color:white;" onclick="switchSummaryView('daily')">Daily (Today)</button>
-        <button class="btn-sec" id="sum-btn-weekly" onclick="switchSummaryView('weekly')">Weekly (7 Days)</button>
-        <button class="btn-sec" id="sum-btn-monthly" onclick="switchSummaryView('monthly')">Monthly (30 Days)</button>
-      </div>
-      <div id="summary-report-box"></div>
-    </div>
-    <div class="card">
-      <div class="card-header">
         <h2>5-Month Quantified Dashboard</h2>
         <span class="badge">Live Stats</span>
       </div>
@@ -1084,7 +1001,35 @@
 
   const JUNK_KCAL = { sambusa: 180, cake: 280, chips: 420, crisps: 200, biscuits: 65, soda: 150 };
 
-  const todayStr = new Date().toISOString().split('T')[0];
+  function toLocalISO(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function parseLocalISO(str) {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function addDaysISO(str, delta) {
+    const d = parseLocalISO(str);
+    d.setDate(d.getDate() + delta);
+    return toLocalISO(d);
+  }
+  function formatShortDate(str) {
+    const d = parseLocalISO(str);
+    return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  }
+  function getWeekStartISO(dateStr) {
+    const d = parseLocalISO(dateStr);
+    const day = d.getDay(); // 0=Sun..6=Sat
+    const diff = day === 0 ? -6 : 1 - day; // Monday start
+    d.setDate(d.getDate() + diff);
+    return toLocalISO(d);
+  }
+  let formDirty = false;
+  let activeWeekStart = null;
+  const todayStr = toLocalISO(new Date());
   document.getElementById('log-date').value = todayStr;
   document.getElementById('ms-date').value = todayStr;
 
@@ -1107,9 +1052,7 @@
   }
   function loadDailyQuote() {
     const logs = getLogs();
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yStr = yesterday.toISOString().split('T')[0];
+    const yStr = addDaysISO(todayStr, -1);
     const yLog = logs.find(l => l.date === yStr);
     const needsPatience = yLog && /Impatient|Faster|Rebound|Quit/i.test(yLog.mindset || '');
     const pool = needsPatience ? BUILT_IN_QUOTES.filter(q => q.type === 'patience') : getAllQuotes();
@@ -1189,6 +1132,570 @@
   }
 
 
+
+  // =========================================================================
+  // 6-PART BUILD-YOUR-PLATE ENGINE FOR LUNCH & SUPPER (v7)
+  // =========================================================================
+  const STARCH_OPTIONS = [
+    { val: "None", label: "None" },
+    { val: "Ugali", label: "Ugali" },
+    { val: "Rice", label: "Rice" },
+    { val: "Chapati", label: "Chapati" },
+    { val: "Mandazi", label: "Mandazi" },
+    { val: "Githeri / Mukimo", label: "Githeri / Mukimo" },
+    { val: "Potatoes / Viazi / Nduma", label: "Potatoes / Nduma" },
+    { val: "Spaghetti / Pasta", label: "Spaghetti / Pasta" }
+  ];
+
+  const MBOGA_OPTIONS = [
+    "Sukuma wiki", "Cabbage", "Spinach",
+    "Managu / Terere / Sageti", "Kunde greens",
+    "Kachumbari (raw)", "Mixed veg (peas/carrots)"
+  ];
+
+  const LEGUME_OPTIONS = [
+    "None", "Dengu / Ndengu", "Beans (maharagwe)",
+    "Kamande (lentils)", "Minji (peas)", "Njahi (black beans)", "Kunde (cowpeas)"
+  ];
+
+  const PROTEIN_OPTIONS = [
+    "None", "Beef", "Mbuzi (goat)", "Chicken", "Fish (tilapia/fillet)",
+    "Omena", "Eggs", "Matumbo", "Pork", "Sausage / Smokie"
+  ];
+
+  const CONDIMENT_OPTIONS = ["Ketchup", "Mayonnaise", "Blue Band", "Heavy Royco gravy"];
+
+  const STARCH_UNIT_CONFIG = {
+    "Ugali": {
+      units: [{ v: "fists", l: "Fists" }, { v: "slices", l: "Slices" }],
+      variants: ["White Maize", "Wimbi / Brown", "Mixed"],
+      kcalPerBase: 195, // per fist
+      defaultQty: 1,
+      defaultUnit: "fists",
+      step: 0.5
+    },
+    "Rice": {
+      units: [{ v: "tbsp", l: "Heaped tbsp" }, { v: "scoops", l: "Serving scoops (mwiko)" }, { v: "plate", l: "Plate fraction" }],
+      variants: ["Plain boiled", "Fried rice", "Pilau", "Biryani"],
+      kcalPerTbsp: 26,
+      defaultQty: 8,
+      defaultUnit: "tbsp",
+      step: 1
+    },
+    "Chapati": {
+      units: [{ v: "pieces", l: "Pieces" }],
+      variants: ["Lightly oiled", "Standard oil", "Heavy oil / layered"],
+      kcalPerBase: 220,
+      defaultQty: 1,
+      defaultUnit: "pieces",
+      step: 0.5
+    },
+    "Mandazi": {
+      units: [{ v: "pieces", l: "Pieces" }],
+      variants: ["Small", "Medium", "Large"],
+      kcalPerBase: 190,
+      defaultQty: 2,
+      defaultUnit: "pieces",
+      step: 1
+    },
+    "Githeri / Mukimo": {
+      units: [{ v: "tbsp", l: "Heaped tbsp" }, { v: "scoops", l: "Serving scoops" }, { v: "plate", l: "Plate fraction" }],
+      variants: ["Boiled (plain)", "Lightly fried", "Standard fried", "Heavy oil"],
+      kcalPerTbsp: 28,
+      defaultQty: 8,
+      defaultUnit: "tbsp",
+      step: 1
+    },
+    "Potatoes / Viazi / Nduma": {
+      units: [{ v: "pieces", l: "Pieces" }, { v: "plate", l: "Plate fraction" }],
+      variants: ["Boiled / Steamed", "Stewed", "Shallow-fried", "Chips (fries)"],
+      kcalPerBase: 95,
+      defaultQty: 2,
+      defaultUnit: "pieces",
+      step: 0.5
+    },
+    "Spaghetti / Pasta": {
+      units: [{ v: "tbsp", l: "Heaped tbsp" }, { v: "scoops", l: "Serving scoops" }, { v: "plate", l: "Plate fraction" }],
+      variants: ["Plain boiled", "Tomato stew", "Fried / oily"],
+      kcalPerTbsp: 27,
+      defaultQty: 8,
+      defaultUnit: "tbsp",
+      step: 1
+    }
+  };
+
+  function defaultPlateState(prefix) {
+    return {
+      skipped: false,
+      starchType: "None",
+      starchUnit: "tbsp",
+      starchQty: 0,
+      starchVariant: "",
+      mbogaTypes: [],
+      mbogaQty: "1 full handful / bowl",
+      mbogaCook: "Lightly sautéed (1 tsp oil)",
+      legumeType: "None",
+      legumeUnit: "tbsp",
+      legumeQty: 0,
+      legumeStyle: "Thick stew (standard ~1 tsp oil)",
+      proteinType: "None",
+      proteinQty: 1,
+      proteinUnit: "pieces",
+      proteinCook: "Stewed (normal oil)",
+      avocado: "None",
+      extraOil: "0 tsp",
+      gravy: "None / Light",
+      sideStarch: "",
+      drink: "Plain water",
+      condiments: [],
+      time: prefix === "lunch" ? "13:00" : "19:30",
+      satiety: 4,
+      feeling: "Full & Energized"
+    };
+  }
+
+  let mealPlates = {
+    lunch: defaultPlateState("lunch"),
+    supper: defaultPlateState("supper")
+  };
+
+  function renderPlateBuilder(prefix) {
+    const wrap = document.getElementById(prefix + "-plate-builder");
+    if (!wrap) return;
+    const p = mealPlates[prefix];
+    const sCfg = STARCH_UNIT_CONFIG[p.starchType] || null;
+    const isPlateFrac = (u) => u === "plate";
+
+    const starchChips = STARCH_OPTIONS.map(o =>
+      `<div class="chip ${p.starchType === o.val ? 'selected' : ''}" onclick="setPlateField('${prefix}','starchType','${o.val}')">${o.label}</div>`
+    ).join("");
+
+    let starchControls = "";
+    if (sCfg) {
+      const unitOpts = sCfg.units.map(u => `<option value="${u.v}" ${p.starchUnit === u.v ? 'selected' : ''}>${u.l}</option>`).join("");
+      const varOpts = sCfg.variants.map(v => `<option value="${v}" ${p.starchVariant === v ? 'selected' : ''}>${v}</option>`).join("");
+      let qtyControl = "";
+      if (isPlateFrac(p.starchUnit)) {
+        qtyControl = `<select onchange="setPlateField('${prefix}','starchQty',parseFloat(this.value))">
+          <option value="0.25" ${p.starchQty == 0.25 ? 'selected' : ''}>¼ plate (~4–5 tbsp)</option>
+          <option value="0.5" ${p.starchQty == 0.5 ? 'selected' : ''}>½ plate (~8–10 tbsp)</option>
+          <option value="0.75" ${p.starchQty == 0.75 ? 'selected' : ''}>¾ plate (~12–15 tbsp)</option>
+          <option value="1" ${p.starchQty == 1 ? 'selected' : ''}>1 full plate (~16–20 tbsp)</option>
+        </select>`;
+      } else {
+        qtyControl = `<input type="number" min="0" step="${sCfg.step}" value="${p.starchQty}" oninput="setPlateFieldSilent('${prefix}','starchQty',parseFloat(this.value)||0)">`;
+      }
+      starchControls = `
+        <div class="plate-sub-fields open">
+          <div class="plate-row-3">
+            <div><span class="mini-label">Unit</span><select onchange="changeStarchUnit('${prefix}',this.value)">${unitOpts}</select></div>
+            <div><span class="mini-label">Quantity</span>${qtyControl}</div>
+            <div><span class="mini-label">Type / Prep</span><select onchange="setPlateField('${prefix}','starchVariant',this.value)">${varOpts}</select></div>
+          </div>
+          <div class="unit-hint" id="${prefix}-starch-hint">${getStarchHint(p)}</div>
+        </div>`;
+    }
+
+    const mbogaChips = MBOGA_OPTIONS.map(m =>
+      `<div class="chip ${p.mbogaTypes.includes(m) ? 'selected' : ''}" onclick="togglePlateArr('${prefix}','mbogaTypes','${m}')">${m}</div>`
+    ).join("");
+    const mbogaSub = p.mbogaTypes.length ? `
+      <div class="plate-sub-fields open">
+        <div class="plate-row-2">
+          <div>
+            <span class="mini-label">Mboga Quantity</span>
+            <select onchange="setPlateField('${prefix}','mbogaQty',this.value)">
+              ${["¼ cup / small side","½ cup / ½ handful","1 full handful / bowl","2+ full handfuls"].map(v => `<option value="${v}" ${p.mbogaQty===v?'selected':''}>${v}</option>`).join("")}
+            </select>
+          </div>
+          <div>
+            <span class="mini-label">How Cooked / Oil</span>
+            <select onchange="setPlateField('${prefix}','mbogaCook',this.value)">
+              ${["Raw / Steamed / Boiled (0 oil)","Lightly sautéed (1 tsp oil)","Standard fried (1 tbsp oil)","Deep-fried / Oily / Creamy (2+ tbsp)"].map(v => `<option value="${v}" ${p.mbogaCook===v?'selected':''}>${v}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>` : "";
+
+    const legChips = LEGUME_OPTIONS.map(l =>
+      `<div class="chip ${p.legumeType === l ? 'selected' : ''}" onclick="setPlateField('${prefix}','legumeType','${l}')">${l}</div>`
+    ).join("");
+    let legSub = "";
+    if (p.legumeType !== "None") {
+      let legQtyControl = "";
+      if (isPlateFrac(p.legumeUnit)) {
+        legQtyControl = `<select onchange="setPlateField('${prefix}','legumeQty',parseFloat(this.value))">
+          <option value="0.25" ${p.legumeQty == 0.25 ? 'selected' : ''}>¼ plate / side (~3–4 tbsp)</option>
+          <option value="0.5" ${p.legumeQty == 0.5 ? 'selected' : ''}>½ plate / ¾–1 cup (~6–8 tbsp)</option>
+          <option value="0.75" ${p.legumeQty == 0.75 ? 'selected' : ''}>¾ plate (~10–12 tbsp)</option>
+          <option value="1" ${p.legumeQty == 1 ? 'selected' : ''}>1 full bowl (~14–16 tbsp)</option>
+        </select>`;
+      } else {
+        legQtyControl = `<input type="number" min="0" step="0.5" value="${p.legumeQty}" oninput="setPlateFieldSilent('${prefix}','legumeQty',parseFloat(this.value)||0)">`;
+      }
+      legSub = `
+        <div class="plate-sub-fields open">
+          <div class="plate-row-3">
+            <div>
+              <span class="mini-label">Unit</span>
+              <select onchange="changeLegumeUnit('${prefix}',this.value)">
+                <option value="tbsp" ${p.legumeUnit==='tbsp'?'selected':''}>Heaped tbsp</option>
+                <option value="scoops" ${p.legumeUnit==='scoops'?'selected':''}>Serving scoops (mwiko)</option>
+                <option value="plate" ${p.legumeUnit==='plate'?'selected':''}>Plate fraction</option>
+              </select>
+            </div>
+            <div><span class="mini-label">Quantity</span>${legQtyControl}</div>
+            <div>
+              <span class="mini-label">Stew Style</span>
+              <select onchange="setPlateField('${prefix}','legumeStyle',this.value)">
+                ${["Dry / Light broth (0–½ tsp oil)","Thick stew (standard ~1 tsp oil)","Heavy oily / Coconut milk / Creamed"].map(v => `<option value="${v}" ${p.legumeStyle===v?'selected':''}>${v}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="unit-hint" id="${prefix}-legume-hint">${getLegumeHint(p)}</div>
+        </div>`;
+    }
+
+    const protChips = PROTEIN_OPTIONS.map(pr =>
+      `<div class="chip ${p.proteinType === pr ? 'selected' : ''}" onclick="setPlateField('${prefix}','proteinType','${pr}')">${pr}</div>`
+    ).join("");
+    let protSub = "";
+    if (p.proteinType !== "None") {
+      const pUnits = getProteinUnits(p.proteinType);
+      protSub = `
+        <div class="plate-sub-fields open">
+          <div class="plate-row-3">
+            <div>
+              <span class="mini-label">Unit</span>
+              <select onchange="setPlateField('${prefix}','proteinUnit',this.value)">
+                ${pUnits.map(u => `<option value="${u}" ${p.proteinUnit===u?'selected':''}>${u}</option>`).join("")}
+              </select>
+            </div>
+            <div><span class="mini-label">Quantity</span><input type="number" min="0" step="0.5" value="${p.proteinQty}" oninput="setPlateFieldSilent('${prefix}','proteinQty',parseFloat(this.value)||0)"></div>
+            <div>
+              <span class="mini-label">Cooking Method</span>
+              <select onchange="setPlateField('${prefix}','proteinCook',this.value)">
+                ${["Boiled / Soup","Grilled / Choma","Stewed (normal oil)","Shallow-fried / Wet-fry","Deep-fried"].map(v => `<option value="${v}" ${p.proteinCook===v?'selected':''}>${v}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    const condChips = CONDIMENT_OPTIONS.map(c =>
+      `<div class="chip ${p.condiments.includes(c) ? 'selected' : ''}" onclick="togglePlateArr('${prefix}','condiments','${c}')">${c}</div>`
+    ).join("");
+
+    wrap.innerHTML = `
+      <label class="skip-toggle">
+        <input type="checkbox" ${p.skipped ? 'checked' : ''} onchange="setPlateField('${prefix}','skipped',this.checked)">
+        Skipped / Light Fruit Only
+      </label>
+
+      <div style="${p.skipped ? 'display:none;' : ''}">
+        <!-- BLOCK 1: STARCH -->
+        <div class="plate-block">
+          <div class="plate-block-head"><span class="plate-block-title">1. Starch / Base</span></div>
+          <div class="chip-group">${starchChips}</div>
+          ${starchControls}
+        </div>
+
+        <!-- BLOCK 2: MBOGA -->
+        <div class="plate-block">
+          <div class="plate-block-head"><span class="plate-block-title">2. Mboga / Greens (pick 1 or more)</span></div>
+          <div class="chip-group">${mbogaChips}</div>
+          ${mbogaSub}
+        </div>
+
+        <!-- BLOCK 3: LEGUMES -->
+        <div class="plate-block">
+          <div class="plate-block-head"><span class="plate-block-title">3. Legumes / Stew (separate from starch)</span></div>
+          <div class="chip-group">${legChips}</div>
+          ${legSub}
+        </div>
+
+        <!-- BLOCK 4: ANIMAL PROTEIN -->
+        <div class="plate-block">
+          <div class="plate-block-head"><span class="plate-block-title">4. Animal Protein</span></div>
+          <div class="chip-group">${protChips}</div>
+          ${protSub}
+        </div>
+
+        <!-- BLOCK 5: EXTRAS & HIDDEN CALORIES -->
+        <div class="plate-block">
+          <div class="plate-block-head"><span class="plate-block-title">5. Extras &amp; Hidden Calories</span></div>
+          <div class="plate-row-3">
+            <div>
+              <span class="mini-label">Avocado</span>
+              <select onchange="setPlateField('${prefix}','avocado',this.value)">
+                ${["None","¼","½","Whole"].map(v => `<option value="${v}" ${p.avocado===v?'selected':''}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <span class="mini-label">Extra Oil / Ghee</span>
+              <select onchange="setPlateField('${prefix}','extraOil',this.value)">
+                ${["0 tsp","½ tsp","1 tsp","1 tbsp","2+ tbsp"].map(v => `<option value="${v}" ${p.extraOil===v?'selected':''}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <span class="mini-label">Soup / Gravy</span>
+              <select onchange="setPlateField('${prefix}','gravy',this.value)">
+                ${["None / Light","Normal","Heavy / Oily"].map(v => `<option value="${v}" ${p.gravy===v?'selected':''}>${v}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="plate-row-2" style="margin-top:6px;">
+            <div>
+              <span class="mini-label">Drink with Meal</span>
+              <select onchange="setPlateField('${prefix}','drink',this.value)">
+                ${["Plain water","Unsweetened tea / lemon","Sweet tea / chai","Juice","Soda","Mursik / Mala"].map(v => `<option value="${v}" ${p.drink===v?'selected':''}>${v}</option>`).join("")}
+              </select>
+            </div>
+            <div>
+              <span class="mini-label">Side Starch (optional)</span>
+              <input type="text" placeholder="e.g. ½ chapati, 1 slice bread" value="${escapeAttr(p.sideStarch)}" oninput="setPlateFieldSilent('${prefix}','sideStarch',this.value)">
+            </div>
+          </div>
+          <span class="mini-label" style="margin-top:8px;">Condiments (optional)</span>
+          <div class="chip-group">${condChips}</div>
+        </div>
+      </div>
+
+      <!-- BLOCK 6: TIMING, FULLNESS & POST-MEAL -->
+      <div class="plate-block">
+        <div class="plate-block-head"><span class="plate-block-title">6. Time, Fullness &amp; Feeling</span></div>
+        <div class="plate-row-3">
+          <div>
+            <span class="mini-label">Time Eaten</span>
+            <input type="time" value="${p.time}" onchange="setPlateFieldSilent('${prefix}','time',this.value)">
+          </div>
+          <div>
+            <span class="mini-label">Hours Full (Satiety)</span>
+            <input type="number" min="0" max="12" step="0.5" value="${p.satiety}" oninput="setPlateFieldSilent('${prefix}','satiety',parseFloat(this.value)||0)">
+          </div>
+          <div>
+            <span class="mini-label">Post-Meal Feeling</span>
+            <select onchange="setPlateFieldSilent('${prefix}','feeling',this.value)">
+              ${["Full & Energized","Neutral / Fine","Heavy / Bloated / Sleepy","Hungry Soon"].map(v => `<option value="${v}" ${p.feeling===v?'selected':''}>${v}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="meal-summary-bar" id="${prefix}-summary-bar">
+        <strong>Plate Summary:</strong> ${buildMealSummary(p)}
+      </div>
+    `;
+  }
+
+  function escapeAttr(s) {
+    return String(s || "").replace(/"/g, "&quot;");
+  }
+
+  function getProteinUnits(type) {
+    if (type === "Eggs") return ["eggs"];
+    if (type === "Fish (tilapia/fillet)") return ["whole", "½ fish", "¼ fish", "fillet pieces"];
+    if (type === "Omena") return ["heaped tbsp", "handful", "small bowl"];
+    if (type === "Chicken" || type === "Sausage / Smokie") return ["pieces"];
+    return ["palm-size / portion", "tbsp / chunks", "½ bowl", "full bowl"];
+  }
+
+  function getStarchHint(p) {
+    if (p.starchType === "Rice" || p.starchType === "Githeri / Mukimo" || p.starchType === "Spaghetti / Pasta") {
+      const tbsp = p.starchUnit === "tbsp" ? p.starchQty : (p.starchUnit === "scoops" ? Math.round(p.starchQty * 3.5 * 10) / 10 : Math.round(p.starchQty * 18));
+      const plate = (tbsp / 18).toFixed(2).replace(/\.00$/, "");
+      return `≈ ${tbsp} heaped tbsp • ~${plate} plate (1 Kenyan serving scoop ≈ 3–4 tbsp)`;
+    }
+    if (p.starchType === "Ugali") {
+      return p.starchUnit === "fists"
+        ? `1 fist ≈ ~150g cooked ugali (~195 kcal). Check white vs wimbi!`
+        : `1 standard slice ≈ ¾ fist ugali (~150 kcal).`;
+    }
+    if (p.starchType === "Chapati") return `1 medium Kenyan chapati ≈ 200–250 kcal depending on oil.`;
+    if (p.starchType === "Mandazi") return `1 medium mandazi ≈ 180–220 kcal.`;
+    return `Specify exact cooked pieces or plate fraction.`;
+  }
+
+  function getLegumeHint(p) {
+    const tbsp = p.legumeUnit === "tbsp" ? p.legumeQty : (p.legumeUnit === "scoops" ? Math.round(p.legumeQty * 3.5 * 10) / 10 : Math.round(p.legumeQty * 15));
+    const cups = (tbsp / 8).toFixed(2).replace(/\.00$/, "");
+    return `≈ ${tbsp} heaped tbsp • ~${cups} cup(s) (½ plate ≈ 6–8 tbsp)`;
+  }
+
+  function setPlateField(prefix, field, val) {
+    const p = mealPlates[prefix];
+    p[field] = val;
+    if (field === "starchType" && val !== "None") {
+      const cfg = STARCH_UNIT_CONFIG[val];
+      p.starchUnit = cfg.defaultUnit;
+      p.starchQty = cfg.defaultQty;
+      p.starchVariant = cfg.variants[0];
+    }
+    if (field === "legumeType" && val !== "None" && p.legumeQty === 0) {
+      p.legumeUnit = "tbsp";
+      p.legumeQty = 6;
+    }
+    if (field === "proteinType" && val !== "None") {
+      p.proteinUnit = getProteinUnits(val)[0];
+      if (!p.proteinQty) p.proteinQty = 1;
+    }
+    renderPlateBuilder(prefix);
+    recalcMeals();
+    autoSaveCurrentDay();
+  }
+
+  function setPlateFieldSilent(prefix, field, val) {
+    const p = mealPlates[prefix];
+    p[field] = val;
+    const sh = document.getElementById(prefix + "-starch-hint");
+    if (sh) sh.innerText = getStarchHint(p);
+    const lh = document.getElementById(prefix + "-legume-hint");
+    if (lh) lh.innerText = getLegumeHint(p);
+    const sb = document.getElementById(prefix + "-summary-bar");
+    if (sb) sb.innerHTML = `<strong>Plate Summary:</strong> ${buildMealSummary(p)}`;
+    recalcMeals();
+    autoSaveCurrentDay();
+  }
+
+  function changeStarchUnit(prefix, newUnit) {
+    const p = mealPlates[prefix];
+    p.starchUnit = newUnit;
+    p.starchQty = newUnit === "plate" ? 0.5 : (newUnit === "scoops" ? 2 : (newUnit === "tbsp" ? 8 : 1));
+    renderPlateBuilder(prefix);
+    recalcMeals();
+    autoSaveCurrentDay();
+  }
+
+  function changeLegumeUnit(prefix, newUnit) {
+    const p = mealPlates[prefix];
+    p.legumeUnit = newUnit;
+    p.legumeQty = newUnit === "plate" ? 0.5 : (newUnit === "scoops" ? 2 : 6);
+    renderPlateBuilder(prefix);
+    recalcMeals();
+    autoSaveCurrentDay();
+  }
+
+  function togglePlateArr(prefix, field, val) {
+    const p = mealPlates[prefix];
+    if (p[field].includes(val)) p[field] = p[field].filter(x => x !== val);
+    else p[field].push(val);
+    renderPlateBuilder(prefix);
+    recalcMeals();
+    autoSaveCurrentDay();
+  }
+
+  function formatPlateQty(qty, unit) {
+    if (unit === "plate") {
+      if (qty == 0.25) return "¼ plate";
+      if (qty == 0.5) return "½ plate";
+      if (qty == 0.75) return "¾ plate";
+      return `${qty} plate`;
+    }
+    return `${qty} ${unit}`;
+  }
+
+  function buildMealSummary(p) {
+    if (p.skipped) return "Skipped / Light fruit only";
+    const parts = [];
+    if (p.starchType !== "None" && p.starchQty > 0) {
+      parts.push(`${p.starchType} ${formatPlateQty(p.starchQty, p.starchUnit)}${p.starchVariant ? ' (' + p.starchVariant + ')' : ''}`);
+    }
+    if (p.mbogaTypes.length) {
+      parts.push(`${p.mbogaTypes.join(' + ')} (${p.mbogaQty.replace(' / bowl','').replace(' / small side','')})`);
+    }
+    if (p.legumeType !== "None" && p.legumeQty > 0) {
+      parts.push(`${p.legumeType} ${formatPlateQty(p.legumeQty, p.legumeUnit)}`);
+    }
+    if (p.proteinType !== "None" && p.proteinQty > 0) {
+      parts.push(`${p.proteinType} ${p.proteinQty} ${p.proteinUnit} (${p.proteinCook.split(' ')[0]})`);
+    }
+    if (p.avocado && p.avocado !== "None") parts.push(`Avocado ${p.avocado}`);
+    if (p.drink && p.drink !== "Plain water") parts.push(p.drink);
+    if (p.sideStarch && p.sideStarch.trim()) parts.push(`Side: ${p.sideStarch.trim()}`);
+    return parts.length ? parts.join(" • ") : "Nothing selected yet";
+  }
+
+  function calcPlateKcal(p) {
+    if (p.skipped) return 60;
+    let total = 0;
+
+    // 1. Starch
+    if (p.starchType !== "None" && p.starchQty > 0) {
+      const cfg = STARCH_UNIT_CONFIG[p.starchType];
+      if (cfg) {
+        if (cfg.kcalPerTbsp) {
+          const tbsp = p.starchUnit === "tbsp" ? p.starchQty : (p.starchUnit === "scoops" ? p.starchQty * 3.5 : p.starchQty * 18);
+          let mult = 1;
+          if (/Pilau|Biryani|Fried/i.test(p.starchVariant)) mult = 1.25;
+          total += tbsp * cfg.kcalPerTbsp * mult;
+        } else {
+          let unitVal = cfg.kcalPerBase;
+          if (p.starchType === "Ugali" && p.starchUnit === "slices") unitVal = 150;
+          if (p.starchType === "Chapati" && /Heavy/.test(p.starchVariant)) unitVal = 280;
+          if (p.starchType === "Chapati" && /Lightly/.test(p.starchVariant)) unitVal = 190;
+          if (p.starchType === "Mandazi" && p.starchVariant === "Small") unitVal = 140;
+          if (p.starchType === "Mandazi" && p.starchVariant === "Large") unitVal = 250;
+          if (p.starchType === "Potatoes / Viazi / Nduma") {
+            const mult = /Chips/.test(p.starchVariant) ? 2.1 : (/Shallow/.test(p.starchVariant) ? 1.45 : (/Stewed/.test(p.starchVariant) ? 1.2 : 1));
+            unitVal = (p.starchUnit === "plate" ? 340 : 95) * mult;
+          }
+          total += p.starchQty * unitVal;
+        }
+      }
+    }
+
+    // 2. Mboga
+    if (p.mbogaTypes.length) {
+      const qtyMap = { "¼ cup / small side": 15, "½ cup / ½ handful": 25, "1 full handful / bowl": 40, "2+ full handfuls": 75 };
+      const cookMap = { "Raw / Steamed / Boiled (0 oil)": 0, "Lightly sautéed (1 tsp oil)": 40, "Standard fried (1 tbsp oil)": 120, "Deep-fried / Oily / Creamy (2+ tbsp)": 240 };
+      total += (qtyMap[p.mbogaQty] || 30) + (cookMap[p.mbogaCook] || 0);
+    }
+
+    // 3. Legumes
+    if (p.legumeType !== "None" && p.legumeQty > 0) {
+      const tbsp = p.legumeUnit === "tbsp" ? p.legumeQty : (p.legumeUnit === "scoops" ? p.legumeQty * 3.5 : p.legumeQty * 15);
+      let kcalPerTbsp = 24;
+      if (/Thick/.test(p.legumeStyle)) kcalPerTbsp = 30;
+      if (/Heavy|Coconut/.test(p.legumeStyle)) kcalPerTbsp = 42;
+      total += tbsp * kcalPerTbsp;
+    }
+
+    // 4. Animal Protein
+    if (p.proteinType !== "None" && p.proteinQty > 0) {
+      const baseMap = {
+        "Eggs": 75, "Beef": 170, "Mbuzi (goat)": 160, "Chicken": 165,
+        "Fish (tilapia/fillet)": 210, "Omena": 55, "Matumbo": 135, "Pork": 210, "Sausage / Smokie": 160
+      };
+      let unitBase = baseMap[p.proteinType] || 150;
+      if (p.proteinType === "Fish (tilapia/fillet)") {
+        unitBase = p.proteinUnit === "whole" ? 260 : (p.proteinUnit === "½ fish" ? 130 : (p.proteinUnit === "¼ fish" ? 70 : 120));
+      } else if (p.proteinType === "Omena") {
+        unitBase = p.proteinUnit === "heaped tbsp" ? 35 : (p.proteinUnit === "handful" ? 90 : 150);
+      } else if (p.proteinUnit === "tbsp / chunks") {
+        unitBase = 45;
+      } else if (p.proteinUnit === "½ bowl") {
+        unitBase = 180;
+      } else if (p.proteinUnit === "full bowl") {
+        unitBase = 340;
+      }
+      let cookMult = 1;
+      if (/Shallow/.test(p.proteinCook)) cookMult = 1.25;
+      if (/Deep/.test(p.proteinCook)) cookMult = 1.5;
+      total += p.proteinQty * unitBase * cookMult;
+    }
+
+    // 5. Extras
+    const avoMap = { "None": 0, "¼": 60, "½": 120, "Whole": 240 };
+    const oilMap = { "0 tsp": 0, "½ tsp": 20, "1 tsp": 40, "1 tbsp": 120, "2+ tbsp": 240 };
+    const gravyMap = { "None / Light": 0, "Normal": 35, "Heavy / Oily": 100 };
+    const drinkMap = { "Plain water": 0, "Unsweetened tea / lemon": 5, "Sweet tea / chai": 90, "Juice": 140, "Soda": 150, "Mursik / Mala": 160 };
+    total += (avoMap[p.avocado] || 0) + (oilMap[p.extraOil] || 0) + (gravyMap[p.gravy] || 0) + (drinkMap[p.drink] || 0);
+    if (p.condiments.length) total += p.condiments.length * 35;
+    if (p.sideStarch && p.sideStarch.trim()) total += 95;
+
+    return Math.round(total);
+  }
+
   const BF_ITEM_KCAL = {
     "Bread": 80,
     "Mandazi": 200,
@@ -1219,23 +1726,8 @@
     "None (0)": 0,
     "Small (1 Fist / 1 Chapati)": 200,
     "Medium (2 Fists / 2 Chapatis)": 400,
-    "Large (3+ Fists / 3+ Chapatis)": 600,
-    "Extra Large (4+ Fists / 4+ Chapatis)": 800
+    "Large (3+ Fists / 3+ Chapatis)": 600
   };
-  const FRUIT_KCAL = {
-    "None": 0,
-    "Mango": 150,
-    "Banana": 105,
-    "Avocado": 240
-  };
-  function calcFruitKcal(prefix) {
-    const fEl = document.getElementById(prefix + '-fruit');
-    const qEl = document.getElementById(prefix + '-fruit-qty');
-    if (!fEl || !qEl) return 0;
-    const type = fEl.value || 'None';
-    const qty = parseFloat(qEl.value) || 0;
-    return Math.round((FRUIT_KCAL[type] || 0) * qty);
-  }
   const VEG_KCAL = {
     "0 (None)": 0,
     "Quarter Handful": 15,
@@ -1264,27 +1756,11 @@
     if (item === 'Skipped (Fasted)') return 0;
     const base = (BF_ITEM_KCAL[item] || 80) * qty;
     const spreadTotal = (spread !== 'None' && item === 'Bread') ? (SPREAD_KCAL[spread] || 0) * spoons * qty : 0;
-    return Math.round(base + sugar * 16 + spreadTotal + calcFruitKcal('bf'));
+    return Math.round(base + sugar * 16 + spreadTotal);
   }
 
   function calcMainMealKcal(prefix) {
-    const combo = getSelectedChips(prefix + '-combo') || 'Ugali + Mboga';
-    const size = document.getElementById(prefix + '-size').value;
-    const meat = parseInt(document.getElementById(prefix + '-meat').value) || 0;
-    const veg = document.getElementById(prefix + '-veg').value;
-    const oil = document.getElementById(prefix + '-oil').value;
-    if (combo === 'Skipped / Light Fruit') return 60;
-    const spoonsEl = document.getElementById(prefix + '-spoons');
-    const spoons = spoonsEl ? (parseInt(spoonsEl.value) || 0) : 0;
-    return Math.round(
-      (COMBO_BASE_KCAL[combo] || 0) +
-      (STARCH_KCAL[size] || 0) +
-      meat * 100 +
-      spoons * 90 +
-      (VEG_KCAL[veg] || 0) +
-      (OIL_KCAL[oil] || 0) +
-      calcFruitKcal(prefix)
-    );
+    return calcPlateKcal(mealPlates[prefix]);
   }
 
   function recalcMeals() {
@@ -1366,7 +1842,10 @@
 
   function recalcJunk() {
     const kcal = getJunkKcal();
-    document.getElementById('junk-kcal-badge').innerText = `${kcal} extra kcal`;
+    const jb = document.getElementById('junk-kcal-badge');
+    if (jb) jb.innerText = `${kcal} extra kcal`;
+    const mj = document.getElementById('meter-junk');
+    if (mj) mj.innerText = `${kcal} kcal`;
     recalcMeals();
     return kcal;
   }
@@ -1387,22 +1866,6 @@
       netEl.innerText = `+${Math.abs(remaining).toLocaleString()} over`;
       netEl.className = 'def-bad';
     }
-    const gramsEl = document.getElementById('meter-grams');
-    const gramsLbl = document.getElementById('meter-grams-lbl');
-    if (gramsEl && gramsLbl) {
-      const maintEst = getDay1Weight() * 29;
-      const deficitVsMaint = Math.round(maintEst - net);
-      const estGrams = Math.round(Math.abs(deficitVsMaint) / 7.7);
-      if (deficitVsMaint >= 0) {
-        gramsEl.innerText = `~${estGrams} g fat`;
-        gramsEl.className = estGrams <= 100 ? 'def-good' : 'def-warn';
-        gramsLbl.innerText = estGrams <= 30 ? 'Very gentle' : (estGrams <= 80 ? 'Steady pace' : 'High deficit');
-      } else {
-        gramsEl.innerText = `+${estGrams} g`;
-        gramsEl.className = 'def-bad';
-        gramsLbl.innerText = 'Above maint.';
-      }
-    }
   }
 
   function computeDailyScore(entry) {
@@ -1411,7 +1874,7 @@
     if (entry.sleepHrs < 6.5) score -= 12;
     if (entry.waterCups < 6) score -= 10;
     if (entry.tutSec === 0 && entry.dayType === 'Active Workout Day') score -= 15;
-    if (/2 Full Handfuls/.test(entry.lunchVeg || '') || /2 Full Handfuls/.test(entry.supperVeg || '')) score += 5;
+    if (/2 Full Handfuls|2\+ full handfuls/i.test(entry.lunchVeg || '') || /2 Full Handfuls|2\+ full handfuls/i.test(entry.supperVeg || '')) score += 5;
     return Math.max(20, Math.min(100, score));
   }
 
@@ -1427,31 +1890,26 @@
       bfSugar: parseFloat(document.getElementById('bf-sugar').value) || 0,
       bfSpread: document.getElementById('bf-spread').value,
       bfSpreadSpoons: parseFloat(document.getElementById('bf-spread-spoons').value) || 0,
-      bfFruit: (document.getElementById('bf-fruit') || {}).value || 'None',
-      bfFruitQty: parseFloat((document.getElementById('bf-fruit-qty') || {}).value) || 0,
       bfSatiety: parseFloat(document.getElementById('bf-satiety').value) || 0,
       bfFeeling: document.getElementById('bf-feeling').value,
-      lunchCombo: getSelectedChips('lunch-combo'),
-      lunchSize: document.getElementById('lunch-size').value,
-      lunchMeat: parseInt(document.getElementById('lunch-meat').value) || 0,
-      lunchSpoons: parseInt((document.getElementById('lunch-spoons') || {}).value) || 0,
-      lunchFruit: (document.getElementById('lunch-fruit') || {}).value || 'None',
-      lunchFruitQty: parseFloat((document.getElementById('lunch-fruit-qty') || {}).value) || 0,
-      lunchVeg: document.getElementById('lunch-veg').value,
-      lunchOil: document.getElementById('lunch-oil').value,
-      lunchSatiety: parseFloat(document.getElementById('lunch-satiety').value) || 0,
-      lunchFeeling: document.getElementById('lunch-feeling').value,
-      supperCombo: getSelectedChips('supper-combo'),
-      supperSize: document.getElementById('supper-size').value,
-      supperMeat: parseInt(document.getElementById('supper-meat').value) || 0,
-      supperSpoons: parseInt((document.getElementById('supper-spoons') || {}).value) || 0,
-      supperFruit: (document.getElementById('supper-fruit') || {}).value || 'None',
-      supperFruitQty: parseFloat((document.getElementById('supper-fruit-qty') || {}).value) || 0,
-      supperVeg: document.getElementById('supper-veg').value,
-      supperOil: document.getElementById('supper-oil').value,
-      supperTime: document.getElementById('supper-time').value,
-      supperSatiety: parseFloat(document.getElementById('supper-satiety').value) || 0,
-      supperFeeling: document.getElementById('supper-feeling').value,
+      lunchPlate: JSON.parse(JSON.stringify(mealPlates.lunch)),
+      lunchCombo: buildMealSummary(mealPlates.lunch),
+      lunchSize: mealPlates.lunch.starchType !== 'None' ? `${mealPlates.lunch.starchType} ${formatPlateQty(mealPlates.lunch.starchQty, mealPlates.lunch.starchUnit)}` : 'None (0)',
+      lunchMeat: mealPlates.lunch.proteinType !== 'None' ? mealPlates.lunch.proteinQty : 0,
+      lunchVeg: mealPlates.lunch.mbogaTypes.length ? mealPlates.lunch.mbogaQty : '0 (None)',
+      lunchOil: mealPlates.lunch.mbogaTypes.length ? mealPlates.lunch.mbogaCook : mealPlates.lunch.extraOil,
+      lunchTime: mealPlates.lunch.time,
+      lunchSatiety: parseFloat(mealPlates.lunch.satiety) || 0,
+      lunchFeeling: mealPlates.lunch.feeling,
+      supperPlate: JSON.parse(JSON.stringify(mealPlates.supper)),
+      supperCombo: buildMealSummary(mealPlates.supper),
+      supperSize: mealPlates.supper.starchType !== 'None' ? `${mealPlates.supper.starchType} ${formatPlateQty(mealPlates.supper.starchQty, mealPlates.supper.starchUnit)}` : 'None (0)',
+      supperMeat: mealPlates.supper.proteinType !== 'None' ? mealPlates.supper.proteinQty : 0,
+      supperVeg: mealPlates.supper.mbogaTypes.length ? mealPlates.supper.mbogaQty : '0 (None)',
+      supperOil: mealPlates.supper.mbogaTypes.length ? mealPlates.supper.mbogaCook : mealPlates.supper.extraOil,
+      supperTime: mealPlates.supper.time,
+      supperSatiety: parseFloat(mealPlates.supper.satiety) || 0,
+      supperFeeling: mealPlates.supper.feeling,
       tempo: parseFloat(document.getElementById('ex-tempo').value) || 3,
       squats: parseInt(document.getElementById('ex-squats').value) || 0,
       pushups: parseInt(document.getElementById('ex-pushups').value) || 0,
@@ -1484,12 +1942,16 @@
   }
 
   function autoSaveCurrentDay() {
+    formDirty = true;
     const entry = collectFormEntry();
     const logs = getLogs().filter(l => l.date !== entry.date);
     logs.push(entry);
     logs.sort((a, b) => a.date.localeCompare(b.date));
     localStorage.setItem('regimen_daily_logs', JSON.stringify(logs));
-    document.getElementById('autosave-badge').innerText = `Saved ${entry.date.slice(5)}`;
+    const badge = document.getElementById('autosave-badge');
+    if (badge) badge.innerText = `Saved ${entry.date.slice(5)}`;
+    updateBackfillBanner(entry.date, true);
+    renderMissedDaysBar();
     renderAnalytics();
   }
 
@@ -1499,9 +1961,90 @@
     showToast(`Locked in! Today's Score: ${entry.score}/100`);
   }
 
+  function resetFormToDefaults(dateStr) {
+    document.getElementById('log-date').value = dateStr;
+    document.getElementById('day-type').value = 'Active Workout Day';
+    setSelectedChips('food-strategy', 'Portion Control (Smaller Fists/Slices)');
+    setSelectedChips('bf-item', 'Bread');
+    document.getElementById('bf-qty').value = 0;
+    document.getElementById('bf-sugar').value = 0;
+    document.getElementById('bf-spread').value = 'None';
+    document.getElementById('bf-spread-spoons').value = 0;
+    document.getElementById('bf-satiety').value = 0;
+    document.getElementById('bf-feeling').value = 'Neutral / Fine';
+
+    mealPlates.lunch = defaultPlateState('lunch');
+    mealPlates.supper = defaultPlateState('supper');
+    renderPlateBuilder('lunch');
+    renderPlateBuilder('supper');
+
+    document.getElementById('ex-tempo').value = 3;
+    document.getElementById('ex-squats').value = 0;
+    document.getElementById('ex-pushups').value = 0;
+    document.getElementById('ex-legraises').value = 0;
+    document.getElementById('ex-situps').value = 0;
+    document.getElementById('ex-plank').value = 0;
+    setSelectedChips('post-mood', '');
+
+    document.getElementById('jk-sambusa').value = 0;
+    document.getElementById('jk-cake').value = 0;
+    document.getElementById('jk-chips').value = 0;
+    document.getElementById('jk-crisps').value = 0;
+    document.getElementById('jk-biscuits').value = 0;
+    document.getElementById('jk-soda').value = 0;
+    document.getElementById('junk-trigger').value = 'None';
+
+    document.getElementById('sleep-hrs').value = 7;
+    document.getElementById('water-cups').value = 0;
+    setSelectedChips('appetite', '2');
+    setSelectedChips('digestion', 'Normal');
+    setSelectedChips('mindset', 'Trusting the 5-Month Process');
+    document.getElementById('daily-note').value = '';
+
+    updateStrategyPointer();
+    recalcJunk();
+  }
+
+  function updateBackfillBanner(dateStr, isSaved) {
+    const banner = document.getElementById('backfill-banner');
+    const txt = document.getElementById('backfill-banner-text');
+    const badge = document.getElementById('autosave-badge');
+    if (!banner || !txt) return;
+    if (dateStr < todayStr) {
+      banner.style.display = 'flex';
+      txt.innerText = isSaved
+        ? `Editing past date: ${formatShortDate(dateStr)} (${dateStr}) — Saved`
+        : `Backfilling missed day: ${formatShortDate(dateStr)} (${dateStr}) — change any field to save`;
+    } else if (dateStr > todayStr) {
+      banner.style.display = 'flex';
+      txt.innerText = `Viewing future date: ${formatShortDate(dateStr)} (${dateStr})`;
+    } else {
+      banner.style.display = 'none';
+    }
+    if (badge) {
+      badge.innerText = isSaved ? `Saved ${dateStr.slice(5)}` : 'New Entry (Unsaved)';
+      badge.className = isSaved ? 'badge saved' : 'badge warn';
+    }
+  }
+
+  function jumpToDate(dateStr) {
+    loadDayIntoForm(dateStr);
+    switchTab('daily', document.querySelectorAll('.tab-btn')[0]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const hasLog = getLogs().some(l => l.date === dateStr);
+    showToast(hasLog ? `Editing ${formatShortDate(dateStr)}` : `Ready to backfill ${formatShortDate(dateStr)}`);
+  }
+
   function loadDayIntoForm(dateStr) {
+    if (!dateStr) return;
+    formDirty = false;
     const log = getLogs().find(l => l.date === dateStr);
-    if (!log) return;
+    if (!log) {
+      resetFormToDefaults(dateStr);
+      updateBackfillBanner(dateStr, false);
+      return;
+    }
+    updateBackfillBanner(dateStr, true);
     document.getElementById('log-date').value = log.date;
     document.getElementById('day-type').value = log.dayType || 'Active Workout Day';
     setSelectedChips('food-strategy', log.strategy);
@@ -1510,33 +2053,32 @@
     document.getElementById('bf-sugar').value = log.bfSugar ?? 1;
     document.getElementById('bf-spread').value = log.bfSpread || 'None';
     document.getElementById('bf-spread-spoons').value = log.bfSpreadSpoons ?? 0;
-    if (document.getElementById('bf-fruit')) document.getElementById('bf-fruit').value = log.bfFruit || 'None';
-    if (document.getElementById('bf-fruit-qty')) document.getElementById('bf-fruit-qty').value = log.bfFruitQty ?? 0;
     document.getElementById('bf-satiety').value = log.bfSatiety ?? 3;
     document.getElementById('bf-feeling').value = log.bfFeeling || 'Full & Energized';
 
-    setSelectedChips('lunch-combo', log.lunchCombo);
-    document.getElementById('lunch-size').value = log.lunchSize || 'Medium (2 Fists / 2 Chapatis)';
-    document.getElementById('lunch-meat').value = log.lunchMeat ?? 0;
-    if (document.getElementById('lunch-spoons')) document.getElementById('lunch-spoons').value = log.lunchSpoons ?? 0;
-    if (document.getElementById('lunch-fruit')) document.getElementById('lunch-fruit').value = log.lunchFruit || 'None';
-    if (document.getElementById('lunch-fruit-qty')) document.getElementById('lunch-fruit-qty').value = log.lunchFruitQty ?? 0;
-    document.getElementById('lunch-veg').value = log.lunchVeg || '1 Full Handful';
-    document.getElementById('lunch-oil').value = log.lunchOil || 'Lightly Fried (1 tsp)';
-    document.getElementById('lunch-satiety').value = log.lunchSatiety ?? 4;
-    document.getElementById('lunch-feeling').value = log.lunchFeeling || 'Full & Energized';
-
-    setSelectedChips('supper-combo', log.supperCombo);
-    document.getElementById('supper-size').value = log.supperSize || 'Small (1 Fist / 1 Chapati)';
-    document.getElementById('supper-meat').value = log.supperMeat ?? 0;
-    if (document.getElementById('supper-spoons')) document.getElementById('supper-spoons').value = log.supperSpoons ?? 0;
-    if (document.getElementById('supper-fruit')) document.getElementById('supper-fruit').value = log.supperFruit || 'None';
-    if (document.getElementById('supper-fruit-qty')) document.getElementById('supper-fruit-qty').value = log.supperFruitQty ?? 0;
-    document.getElementById('supper-veg').value = log.supperVeg || '1 Full Handful';
-    document.getElementById('supper-oil').value = log.supperOil || 'Lightly Fried (1 tsp)';
-    document.getElementById('supper-time').value = log.supperTime || '7:30 PM - 9:00 PM';
-    document.getElementById('supper-satiety').value = log.supperSatiety ?? 4;
-    document.getElementById('supper-feeling').value = log.supperFeeling || 'Full & Energized';
+    function hydratePlateFromLog(prefix) {
+      const saved = log[prefix + 'Plate'];
+      if (saved) return Object.assign(defaultPlateState(prefix), saved);
+      const p = defaultPlateState(prefix);
+      const combo = log[prefix + 'Combo'] || '';
+      if (/Skipped/.test(combo)) p.skipped = true;
+      if (/Ugali/i.test(combo)) { p.starchType = 'Ugali'; p.starchUnit = 'fists'; p.starchQty = 1; p.starchVariant = 'White Maize'; }
+      else if (/Rice/i.test(combo)) { p.starchType = 'Rice'; p.starchUnit = 'tbsp'; p.starchQty = 8; p.starchVariant = 'Plain boiled'; }
+      else if (/Chapati/i.test(combo)) { p.starchType = 'Chapati'; p.starchUnit = 'pieces'; p.starchQty = 2; p.starchVariant = 'Standard oil'; }
+      else if (/Mandazi/i.test(combo)) { p.starchType = 'Mandazi'; p.starchUnit = 'pieces'; p.starchQty = 2; p.starchVariant = 'Medium'; }
+      else if (/Githeri|Mukimo/i.test(combo)) { p.starchType = 'Githeri / Mukimo'; p.starchUnit = 'tbsp'; p.starchQty = 8; p.starchVariant = 'Lightly fried'; }
+      if (/Mboga/i.test(combo)) p.mbogaTypes = ['Sukuma wiki'];
+      if (/Dengu/i.test(combo)) { p.legumeType = 'Dengu / Ndengu'; p.legumeUnit = 'tbsp'; p.legumeQty = 6; }
+      else if (/Beans/i.test(combo)) { p.legumeType = 'Beans (maharagwe)'; p.legumeUnit = 'tbsp'; p.legumeQty = 6; }
+      if ((log[prefix + 'Meat'] || 0) > 0) { p.proteinType = 'Beef'; p.proteinUnit = 'palm-size / portion'; p.proteinQty = 1; }
+      p.satiety = log[prefix + 'Satiety'] ?? 4;
+      p.feeling = log[prefix + 'Feeling'] || 'Full & Energized';
+      return p;
+    }
+    mealPlates.lunch = hydratePlateFromLog('lunch');
+    mealPlates.supper = hydratePlateFromLog('supper');
+    renderPlateBuilder('lunch');
+    renderPlateBuilder('supper');
 
     document.getElementById('ex-tempo').value = log.tempo || 3;
     document.getElementById('ex-squats').value = log.squats ?? 0;
@@ -1576,18 +2118,15 @@
       document.getElementById('bf-sugar').value = prev.bfSugar ?? 1;
       document.getElementById('bf-spread').value = prev.bfSpread || 'None';
       document.getElementById('bf-spread-spoons').value = prev.bfSpreadSpoons ?? 0;
-    } else if (meal === 'lunch') {
-      setSelectedChips('lunch-combo', prev.lunchCombo);
-      document.getElementById('lunch-size').value = prev.lunchSize;
-      document.getElementById('lunch-meat').value = prev.lunchMeat ?? 0;
-      document.getElementById('lunch-veg').value = prev.lunchVeg || '1 Full Handful';
-      document.getElementById('lunch-oil').value = prev.lunchOil || 'Lightly Fried (1 tsp)';
-    } else if (meal === 'supper') {
-      setSelectedChips('supper-combo', prev.supperCombo);
-      document.getElementById('supper-size').value = prev.supperSize;
-      document.getElementById('supper-meat').value = prev.supperMeat ?? 0;
-      document.getElementById('supper-veg').value = prev.supperVeg || '1 Full Handful';
-      document.getElementById('supper-oil').value = prev.supperOil || 'Lightly Fried (1 tsp)';
+    } else if (meal === 'lunch' || meal === 'supper') {
+      if (prev[meal + 'Plate']) {
+        mealPlates[meal] = Object.assign(defaultPlateState(meal), JSON.parse(JSON.stringify(prev[meal + 'Plate'])));
+      } else {
+        showToast(`Previous ${meal} was saved in old format — please build it once.`);
+        return;
+      }
+      renderPlateBuilder(meal);
+      recalcMeals();
     }
     autoSaveCurrentDay();
     showToast(`Copied ${meal.toUpperCase()} from ${prev.date}!`);
@@ -1673,102 +2212,6 @@
     adv.innerHTML = html;
   }
 
-
-  let activeSummaryView = 'daily';
-  function switchSummaryView(view) {
-    activeSummaryView = view;
-    ['daily', 'weekly', 'monthly'].forEach(v => {
-      const b = document.getElementById('sum-btn-' + v);
-      if (b) {
-        b.style.background = (v === view) ? 'var(--primary)' : '#e2e8f0';
-        b.style.color = (v === view) ? 'white' : '#1e293b';
-      }
-    });
-    renderSummaryReports();
-  }
-
-  function renderGoalPlanner() {
-    const box = document.getElementById('goal-planner-box');
-    if (!box) return;
-    const ms = getMilestones();
-    const base = ms.find(m => m.stage === 'Day 1 Baseline');
-    const startW = base && base.weight ? parseFloat(base.weight) : getDay1Weight();
-    // Safe, anti-rebound pace: ~0.6% of body weight per week over ~21.7 weeks (5 months)
-    const weeklyLossKg = Math.max(0.3, Math.min(0.8, startW * 0.006));
-    const fiveMonthLossKg = +(weeklyLossKg * 21.7).toFixed(1);
-    const goalWeight = +(startW - fiveMonthLossKg).toFixed(1);
-    const dailyDeficitKcal = Math.round((weeklyLossKg * 7700) / 7);
-    const dailyGrams = Math.round(dailyDeficitKcal / 7.7);
-    const maintKcal = Math.round(startW * 29);
-    const targetEat = Math.max(1300, maintKcal - dailyDeficitKcal);
-
-    box.innerHTML = `
-      <div class="stat-grid" style="margin-bottom:8px;">
-        <div class="stat-box"><div class="val">-${fiveMonthLossKg} kg</div><div class="lbl">Realistic 5-Month Target (${startW} → ${goalWeight} kg)</div></div>
-        <div class="stat-box"><div class="val">${dailyDeficitKcal} kcal/day</div><div class="lbl">Daily Deficit (~${dailyGrams} g fat/day)</div></div>
-      </div>
-      <div class="insight-item">
-        <strong>How to use this calmly:</strong> Aim for roughly <strong>${targetEat.toLocaleString()} kcal/day</strong> (steady maintenance ~${maintKcal.toLocaleString()} kcal minus ${dailyDeficitKcal} kcal).
-        Because you're building lean muscle with tempo squats, pushups, and planks, <strong>the scale may pause even when fat is dropping</strong>—trust your <strong>waist size (cm)</strong> as the real proof of progress.
-      </div>
-    `;
-  }
-
-  function renderSummaryReports() {
-    const box = document.getElementById('summary-report-box');
-    if (!box) return;
-    const logs = getLogs();
-    if (!logs.length) {
-      box.innerHTML = `<div class="insight-item">Log your first day in the <strong>Daily Log</strong> tab to unlock Daily, Weekly, and Monthly summaries.</div>`;
-      return;
-    }
-    const maintKcal = Math.round(getDay1Weight() * 29);
-    let sliceLogs = [];
-    let label = '';
-    if (activeSummaryView === 'daily') {
-      sliceLogs = logs.slice(-1);
-      label = `Daily Report (${sliceLogs[0].date})`;
-    } else if (activeSummaryView === 'weekly') {
-      sliceLogs = logs.slice(-7);
-      label = `Weekly Summary (Last ${sliceLogs.length} Logged Day${sliceLogs.length === 1 ? '' : 's'})`;
-    } else {
-      sliceLogs = logs.slice(-30);
-      label = `Monthly Summary (Last ${sliceLogs.length} Logged Day${sliceLogs.length === 1 ? '' : 's'})`;
-    }
-
-    const totalFood = sliceLogs.reduce((s, l) => s + (l.totalFood || 0), 0);
-    const totalBurn = sliceLogs.reduce((s, l) => s + (l.burnKcal || 0), 0);
-    const totalNet = totalFood - totalBurn;
-    const totalDeficit = Math.round(maintKcal * sliceLogs.length - totalNet);
-    const avgDeficit = Math.round(totalDeficit / sliceLogs.length);
-    const estGrams = Math.round(totalDeficit / 7.7);
-    const estKg = (totalDeficit / 7700).toFixed(2);
-    const cleanDays = sliceLogs.filter(l => (l.junkKcal || 0) === 0).length;
-    const avgSleep = (sliceLogs.reduce((s, l) => s + (l.sleepHrs || 0), 0) / sliceLogs.length).toFixed(1);
-    const avgWater = (sliceLogs.reduce((s, l) => s + (l.waterCups || 0), 0) / sliceLogs.length).toFixed(1);
-
-    const ms = getMilestones();
-    let waistText = '';
-    if (activeSummaryView === 'monthly' && ms.length >= 2) {
-      const wDiff = (ms[ms.length - 1].waist - ms[ms.length - 2].waist).toFixed(1);
-      waistText = `<br><strong>Actual Waist Change:</strong> ${wDiff > 0 ? '+' : ''}${wDiff} cm (${ms[ms.length - 2].stage} → ${ms[ms.length - 1].stage})`;
-    }
-
-    const lossStr = Math.abs(estGrams) >= 1000
-      ? `${totalDeficit >= 0 ? '~' : '+'}${Math.abs(estKg)} kg (${Math.abs(estGrams).toLocaleString()} g)`
-      : `${totalDeficit >= 0 ? '~' : '+'}${Math.abs(estGrams)} g`;
-
-    box.innerHTML = `
-      <div class="insight-item ${totalDeficit >= 0 ? '' : 'warn'}" style="margin-bottom:0;">
-        <div style="font-weight:800; font-size:0.9rem; margin-bottom:6px;">${label}</div>
-        <strong>Food Eaten:</strong> ${totalFood.toLocaleString()} kcal &nbsp;|&nbsp; <strong>Workout Burn:</strong> ${totalBurn.toLocaleString()} kcal<br>
-        <strong>${totalDeficit >= 0 ? 'Total Deficit' : 'Surplus Above Maint.'}:</strong> ${Math.abs(totalDeficit).toLocaleString()} kcal (avg ${avgDeficit.toLocaleString()} kcal/day)<br>
-        <strong>Estimated Fat ${totalDeficit >= 0 ? 'Loss' : 'Gain'}:</strong> ${lossStr}<br>
-        <strong>Clean Days:</strong> ${cleanDays}/${sliceLogs.length} &nbsp;|&nbsp; <strong>Avg Sleep / Water:</strong> ${avgSleep}h / ${avgWater} cups${waistText}
-      </div>
-    `;
-  }
-
   function renderAnalytics() {
     const logs = getLogs();
     const ms = getMilestones();
@@ -1811,7 +2254,7 @@
       : `<span class="hint">Log meals with "Hours Kept Full" to rank your highest-satiety Kenyan meals.</span>`;
 
     document.getElementById('history-body').innerHTML = logs.slice().reverse().slice(0, 30).map(l =>
-      `<tr><td><strong>${l.date}</strong></td><td>${l.totalFood != null ? l.totalFood.toLocaleString() : '--'} / ${l.autoTarget != null ? l.autoTarget.toLocaleString() : '--'} kcal${l.overTargetKcal > 0 ? ' <span style="color:#e11d48;font-weight:700;">(+'+l.overTargetKcal+' over)</span>' : ''}</td><td>${l.score || '--'}/100</td><td>${l.burnKcal || 0} kcal</td><td><button class="btn-copy" onclick="editLog('${l.date}')">Edit</button></td></tr>`
+      `<tr><td><strong>${l.date}</strong><div style="font-size:0.68rem;color:#64748b;margin-top:2px;">L: ${String(l.lunchCombo||'--').slice(0,42)}${String(l.lunchCombo||'').length>42?'…':''}<br>S: ${String(l.supperCombo||'--').slice(0,42)}${String(l.supperCombo||'').length>42?'…':''}</div></td><td>${l.totalFood != null ? l.totalFood.toLocaleString() : '--'} / ${l.autoTarget != null ? l.autoTarget.toLocaleString() : '--'} kcal${l.overTargetKcal > 0 ? ' <span style="color:#e11d48;font-weight:700;">(+'+l.overTargetKcal+' over)</span>' : ''}</td><td>${l.score || '--'}/100</td><td>${l.burnKcal || 0} kcal</td><td><button class="btn-copy" onclick="editLog('${l.date}')">Edit</button></td></tr>`
     ).join('');
 
     const metrics = [
@@ -1833,14 +2276,274 @@
       if (lowSleep > 0) box.innerHTML += `<div class="insight-item warn"><strong>Sleep Check:</strong> ${lowSleep} day(s) under 6.5h sleep. Protect 7–8h to calm cravings.</div>`;
     }
     drawWaistChart(ms);
-    renderGoalPlanner();
-    renderSummaryReports();
   }
 
   function editLog(dateStr) {
-    loadDayIntoForm(dateStr);
-    switchTab('daily', document.querySelectorAll('.tab-btn')[0]);
-    showToast(`Editing log for ${dateStr}`);
+    jumpToDate(dateStr);
+  }
+
+  function getMissedDates() {
+    const logs = getLogs();
+    const ms = getMilestones();
+    const loggedSet = new Set(logs.map(l => l.date));
+    const candidates = [];
+    if (logs.length) candidates.push(logs[0].date);
+    const base = ms.find(m => m.stage === 'Day 1 Baseline');
+    if (base && base.date) candidates.push(base.date);
+    if (!candidates.length) return [];
+    const startStr = candidates.sort()[0];
+    const yesterdayStr = addDaysISO(todayStr, -1);
+    const missed = [];
+    let cur = startStr;
+    let guard = 0;
+    while (cur <= yesterdayStr && guard < 180) {
+      if (!loggedSet.has(cur)) missed.push(cur);
+      cur = addDaysISO(cur, 1);
+      guard++;
+    }
+    return missed;
+  }
+
+  function renderMissedDaysBar() {
+    const bar = document.getElementById('missed-days-bar');
+    const title = document.getElementById('missed-days-title');
+    const pills = document.getElementById('missed-days-pills');
+    if (!bar || !pills) return;
+    const missed = getMissedDates();
+    if (!missed.length) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'block';
+    const recent = missed.slice(-14).reverse();
+    title.innerText = `${missed.length} Missed Day${missed.length === 1 ? '' : 's'} — Tap to Backfill`;
+    pills.innerHTML = recent.map(d =>
+      `<button class="missed-pill" onclick="jumpToDate('${d}')">+ ${formatShortDate(d)}</button>`
+    ).join('') + (missed.length > 14 ? `<span style="font-size:0.72rem;color:#92400e;align-self:center;">(+${missed.length - 14} older via date picker)</span>` : '');
+  }
+
+  function getAvailableWeekStarts() {
+    const set = new Set();
+    set.add(getWeekStartISO(todayStr));
+    getLogs().forEach(l => set.add(getWeekStartISO(l.date)));
+    const ms = getMilestones();
+    const base = ms.find(m => m.stage === 'Day 1 Baseline');
+    if (base && base.date) set.add(getWeekStartISO(base.date));
+    return Array.from(set).sort().reverse();
+  }
+
+  function populateWeekSelector() {
+    const sel = document.getElementById('week-selector');
+    if (!sel) return;
+    const weeks = getAvailableWeekStarts();
+    const currentW = getWeekStartISO(todayStr);
+    if (!activeWeekStart || !weeks.includes(activeWeekStart)) activeWeekStart = weeks[0];
+    sel.innerHTML = weeks.map(ws => {
+      const we = addDaysISO(ws, 6);
+      const label = ws === currentW ? `This Week (${formatShortDate(ws)} – ${formatShortDate(we)})` : `${formatShortDate(ws)} – ${formatShortDate(we)}`;
+      return `<option value="${ws}" ${ws === activeWeekStart ? 'selected' : ''}>${label}</option>`;
+    }).join('');
+  }
+
+  function shiftWeek(delta) {
+    const sel = document.getElementById('week-selector');
+    if (!sel) return;
+    const current = sel.value || getWeekStartISO(todayStr);
+    const nextW = addDaysISO(current, delta * 7);
+    const exists = Array.from(sel.options).some(o => o.value === nextW);
+    if (!exists) {
+      const opt = document.createElement('option');
+      opt.value = nextW;
+      opt.text = `${formatShortDate(nextW)} – ${formatShortDate(addDaysISO(nextW, 6))}`;
+      sel.appendChild(opt);
+    }
+    sel.value = nextW;
+    renderWeeklyReport(nextW);
+  }
+
+  function computeWeekStats(weekStartStr) {
+    const logs = getLogs();
+    const logMap = {};
+    logs.forEach(l => { logMap[l.date] = l; });
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = addDaysISO(weekStartStr, i);
+      days.push({ date: d, log: logMap[d] || null });
+    }
+    const logged = days.filter(x => x.log).map(x => x.log);
+    const count = logged.length;
+    const cleanDays = logged.filter(l => (l.junkKcal || 0) === 0).length;
+    const avgScore = count ? Math.round(logged.reduce((s, l) => s + (l.score || 0), 0) / count) : null;
+    const avgFood = count ? Math.round(logged.reduce((s, l) => s + (l.totalFood || 0), 0) / count) : null;
+    const avgTarget = count ? Math.round(logged.reduce((s, l) => s + (l.autoTarget || getAutoTargetKcal()), 0) / count) : getAutoTargetKcal();
+    const totalJunk = logged.reduce((s, l) => s + (l.junkKcal || 0), 0);
+    const totalBurn = logged.reduce((s, l) => s + (l.burnKcal || 0), 0);
+    const totalTutMin = Math.round(logged.reduce((s, l) => s + (l.tutSec || 0), 0) / 60);
+    const avgSleep = count ? (logged.reduce((s, l) => s + (l.sleepHrs || 0), 0) / count).toFixed(1) : null;
+    const avgWater = count ? (logged.reduce((s, l) => s + (l.waterCups || 0), 0) / count).toFixed(1) : null;
+    const workoutDays = logged.filter(l => (l.tutSec || 0) > 0).length;
+    const missedPast = days.filter(x => !x.log && x.date < todayStr).length;
+    const totalDeficit = logged.reduce((s, l) => {
+      const tgt = l.autoTarget || getAutoTargetKcal();
+      const net = (l.totalFood || 0) - (l.burnKcal || 0);
+      return s + (tgt - net);
+    }, 0);
+    const triggers = {};
+    logged.forEach(l => {
+      if ((l.junkKcal || 0) > 0 && l.junkTrigger && l.junkTrigger !== 'None') {
+        triggers[l.junkTrigger] = (triggers[l.junkTrigger] || 0) + 1;
+      }
+    });
+    const topTrigger = Object.entries(triggers).sort((a, b) => b[1] - a[1])[0]?.[0] || null;
+    return {
+      weekStartStr,
+      weekEndStr: addDaysISO(weekStartStr, 6),
+      days, logged, count, cleanDays, avgScore, avgFood, avgTarget,
+      totalJunk, totalBurn, totalTutMin, avgSleep, avgWater,
+      workoutDays, missedPast, totalDeficit, topTrigger
+    };
+  }
+
+  function renderWeeklyReport(weekStartStr) {
+    populateWeekSelector();
+    activeWeekStart = weekStartStr || activeWeekStart || getWeekStartISO(todayStr);
+    const sel = document.getElementById('week-selector');
+    if (sel) sel.value = activeWeekStart;
+
+    const st = computeWeekStats(activeWeekStart);
+    const prevSt = computeWeekStats(addDaysISO(activeWeekStart, -7));
+    const badge = document.getElementById('wk-range-badge');
+    if (badge) badge.innerText = `${formatShortDate(st.weekStartStr)} – ${formatShortDate(st.weekEndStr)}`;
+
+    // 7-day strip
+    const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const strip = document.getElementById('week-strip');
+    if (strip) {
+      strip.innerHTML = st.days.map((item, idx) => {
+        const dNum = parseLocalISO(item.date).getDate();
+        if (item.log) {
+          const isClean = (item.log.junkKcal || 0) === 0 && (item.log.overTargetKcal || 0) === 0;
+          const cls = isClean ? 'wd-clean' : 'wd-warn';
+          const statTxt = item.log.score ? `${item.log.score} pt` : 'Logged';
+          return `<div class="w-day ${cls}" onclick="jumpToDate('${item.date}')" title="Click to edit ${item.date}">
+            <div class="wd-name">${dayNames[idx]}</div>
+            <div class="wd-num">${dNum}</div>
+            <div class="wd-stat">${statTxt}</div>
+          </div>`;
+        } else if (item.date <= todayStr) {
+          const isToday = item.date === todayStr;
+          return `<div class="w-day wd-missed" onclick="jumpToDate('${item.date}')" title="Click to log ${item.date}">
+            <div class="wd-name">${dayNames[idx]}</div>
+            <div class="wd-num">${dNum}</div>
+            <div class="wd-stat">${isToday ? 'Log Now' : 'Missed'}</div>
+          </div>`;
+        } else {
+          return `<div class="w-day wd-future">
+            <div class="wd-name">${dayNames[idx]}</div>
+            <div class="wd-num">${dNum}</div>
+            <div class="wd-stat">--</div>
+          </div>`;
+        }
+      }).join('');
+    }
+
+    // KPI grid
+    document.getElementById('wk-days-val').innerText = `${st.count} / 7`;
+    document.getElementById('wk-days-sub').innerText = st.missedPast > 0 ? `${st.missedPast} missed past day(s)` : (st.count === 7 ? 'Full week logged!' : 'Current week in progress');
+    document.getElementById('wk-score-val').innerText = st.avgScore !== null ? `${st.avgScore} / 100` : '--';
+    if (st.avgScore !== null && prevSt.avgScore !== null) {
+      const ds = st.avgScore - prevSt.avgScore;
+      document.getElementById('wk-score-sub').innerText = `${ds >= 0 ? '+' : ''}${ds} pts vs last week`;
+    } else {
+      document.getElementById('wk-score-sub').innerText = st.count ? 'Daily average' : 'No logs this week';
+    }
+    document.getElementById('wk-food-val').innerText = st.avgFood !== null ? `${st.avgFood.toLocaleString()} kcal` : '--';
+    document.getElementById('wk-food-sub').innerText = st.count ? `Target ~${st.avgTarget.toLocaleString()} (${st.totalDeficit >= 0 ? st.totalDeficit.toLocaleString() + ' deficit' : Math.abs(st.totalDeficit).toLocaleString() + ' over'})` : 'Log a day to calculate';
+    document.getElementById('wk-clean-val').innerText = st.count ? `${st.cleanDays} / ${st.count} (${Math.round((st.cleanDays / st.count) * 100)}%)` : '--';
+    document.getElementById('wk-clean-sub').innerText = `${st.totalJunk.toLocaleString()} extra junk kcal` + (st.topTrigger ? ` • Top: ${st.topTrigger}` : '');
+    document.getElementById('wk-burn-val').innerText = `${st.totalBurn.toLocaleString()} kcal`;
+    document.getElementById('wk-burn-sub').innerText = `${st.workoutDays} workout day(s) • ${st.totalTutMin} min TUT`;
+    document.getElementById('wk-sleep-val').innerText = st.count ? `${st.avgSleep}h / ${st.avgWater}c` : '--';
+    document.getElementById('wk-sleep-sub').innerText = st.count ? 'Goal: 7–8h sleep • 8+ cups water' : '--';
+
+    // Smart weekly insights
+    const ibox = document.getElementById('wk-insights-box');
+    if (ibox) {
+      if (!st.count) {
+        ibox.innerHTML = `<div class="insight-item warn"><strong>No logs recorded for this week yet.</strong> Tap any day card above to backfill your meals and workouts.</div>`;
+      } else {
+        let html = '';
+        if (st.missedPast > 0) {
+          html += `<div class="insight-item warn"><strong>Incomplete Week:</strong> You have <strong>${st.missedPast} missed day(s)</strong> above (red dashed). Tap them to fill in your meals so your weekly averages stay honest.</div>`;
+        }
+        if (st.totalDeficit >= 0) {
+          html += `<div class="insight-item"><strong>Deficit Status:</strong> On logged days you stayed <strong>${st.totalDeficit.toLocaleString()} kcal under target</strong> combined — steady fat-loss pace.</div>`;
+        } else {
+          html += `<div class="insight-item alert"><strong>Surplus Alert:</strong> You went <strong>${Math.abs(st.totalDeficit).toLocaleString()} kcal over target</strong> across your logged days this week. Check junk kcal (${st.totalJunk.toLocaleString()}) and oil spoons.</div>`;
+        }
+        if (st.totalJunk > 0) {
+          const trig = st.topTrigger ? ` Most common trigger: <strong>${st.topTrigger}</strong>.` : '';
+          html += `<div class="insight-item alert"><strong>Junk Check:</strong> ${st.totalJunk.toLocaleString()} extra kcal from treats this week.${trig}</div>`;
+        } else {
+          html += `<div class="insight-item"><strong>Zero-Junk Week:</strong> 100% clean across all ${st.count} logged day(s)!</div>`;
+        }
+        if (parseFloat(st.avgSleep) < 6.5) {
+          html += `<div class="insight-item warn"><strong>Recovery Focus:</strong> Average sleep was <strong>${st.avgSleep}h</strong>. Low sleep spikes cravings—aim for 7+ hours next week.</div>`;
+        }
+        ibox.innerHTML = html;
+      }
+    }
+
+    // Exercise totals table
+    const metrics = [
+      { name: "Squats", key: "squats" }, { name: "Slow Pushups", key: "pushups" },
+      { name: "Leg Raises", key: "legRaises" }, { name: "Sit-Ups", key: "sitUps" }, { name: "Plank (sec)", key: "plankSec" }
+    ];
+    document.getElementById('wk-ex-body').innerHTML = metrics.map(m => {
+      const total = st.logged.reduce((s, l) => s + (l[m.key] || 0), 0);
+      const avg = st.count ? Math.round(total / st.count) : 0;
+      const best = st.count ? Math.max(...st.logged.map(l => l[m.key] || 0)) : 0;
+      return `<tr><td>${m.name}</td><td><strong>${total}</strong></td><td>${avg}</td><td>${best}</td></tr>`;
+    }).join('');
+
+    // Recent weeks table
+    const weeks = getAvailableWeekStarts().slice(0, 12);
+    document.getElementById('wk-history-body').innerHTML = weeks.map(ws => {
+      const w = computeWeekStats(ws);
+      return `<tr style="cursor:pointer;${ws === activeWeekStart ? 'background:#f0fdfa;' : ''}" onclick="renderWeeklyReport('${ws}')">
+        <td><strong>${formatShortDate(ws)}</strong></td>
+        <td>${w.count}/7</td>
+        <td>${w.count ? Math.round((w.cleanDays / w.count) * 100) + '%' : '--'}</td>
+        <td>${w.avgFood !== null ? w.avgFood.toLocaleString() : '--'}</td>
+        <td>${w.totalJunk.toLocaleString()}</td>
+        <td><strong>${w.avgScore !== null ? w.avgScore : '--'}</strong></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function copyWeeklyReport() {
+    const ws = activeWeekStart || getWeekStartISO(todayStr);
+    const st = computeWeekStats(ws);
+    const text = [
+      `Weekly Report (${formatShortDate(st.weekStartStr)} – ${formatShortDate(st.weekEndStr)})`,
+      `Days Logged: ${st.count}/7` + (st.missedPast ? ` (${st.missedPast} missed)` : ''),
+      `Avg Score: ${st.avgScore !== null ? st.avgScore + '/100' : '--'}`,
+      `Avg Food / Target: ${st.avgFood !== null ? st.avgFood + ' / ~' + st.avgTarget + ' kcal' : '--'}`,
+      `Clean Days: ${st.cleanDays}/${st.count} | Junk: ${st.totalJunk} kcal`,
+      `Workouts: ${st.workoutDays} days | ${st.totalTutMin} min TUT | ${st.totalBurn} kcal burn`,
+      `Avg Sleep / Water: ${st.avgSleep || '--'}h / ${st.avgWater || '--'} cups`
+    ].join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("Weekly report copied!"));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      showToast("Weekly report copied!");
+    }
   }
 
   function drawWaistChart(ms) {
@@ -1875,8 +2578,10 @@
     localStorage.setItem('regimen_active_tab', tabName);
     document.querySelectorAll('.section-view').forEach(v => v.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('tab-' + tabName).classList.add('active');
+    const view = document.getElementById('tab-' + tabName);
+    if (view) view.classList.add('active');
     if (btn) btn.classList.add('active');
+    if (tabName === 'weekly') renderWeeklyReport(activeWeekStart || getWeekStartISO(todayStr));
     if (tabName === 'milestone') renderMilestones();
     if (tabName === 'analytics') renderAnalytics();
   }
@@ -1906,7 +2611,7 @@
         if (data.dailyLogs) localStorage.setItem('regimen_daily_logs', JSON.stringify(data.dailyLogs));
         if (data.milestones) localStorage.setItem('regimen_milestones', JSON.stringify(data.milestones));
         if (data.customQuotes) localStorage.setItem('regimen_custom_quotes', JSON.stringify(data.customQuotes));
-        renderMilestones(); renderAnalytics(); showToast("Backup restored!");
+        renderMissedDaysBar(); renderWeeklyReport(getWeekStartISO(todayStr)); renderMilestones(); renderAnalytics(); showToast("Backup restored!");
       } catch { alert("Invalid backup JSON file."); }
     };
     reader.readAsText(file);
@@ -1916,7 +2621,7 @@
       localStorage.removeItem('regimen_daily_logs');
       localStorage.removeItem('regimen_milestones');
       localStorage.removeItem('regimen_custom_quotes');
-      renderMilestones(); renderAnalytics(); showToast("All data cleared.");
+      renderMissedDaysBar(); renderWeeklyReport(getWeekStartISO(todayStr)); renderMilestones(); renderAnalytics(); showToast("All data cleared.");
     }
   }
 
@@ -1931,8 +2636,9 @@
     showToast(`All inputs saved (${hh}:${mm})`);
   }
 
-  // Bullet-proof refresh: persist current state before page unload or tab hide
+  // Persist current form only if the user actually edited something (prevents fake logs on missed days)
   window.addEventListener('beforeunload', () => {
+    if (!formDirty) return;
     try {
       const entry = collectFormEntry();
       const logs = getLogs().filter(l => l.date !== entry.date);
@@ -1942,46 +2648,25 @@
     } catch (e) {}
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') {
+    if (document.visibilityState === 'hidden' && formDirty) {
       try { autoSaveCurrentDay(); } catch (e) {}
     }
   });
 
   const savedTab = localStorage.getItem('regimen_active_tab');
   if (savedTab && document.getElementById('tab-' + savedTab)) {
-    const idx = ['daily', 'rescue', 'milestone', 'analytics'].indexOf(savedTab);
+    const idx = ['daily', 'weekly', 'rescue', 'milestone', 'analytics'].indexOf(savedTab);
     const btn = idx >= 0 ? document.querySelectorAll('.tab-btn')[idx] : null;
     switchTab(savedTab, btn);
   }
-
-  function saveMilestoneDraft() {
-    try {
-      localStorage.setItem('regimen_ms_draft', JSON.stringify({
-        date: document.getElementById('ms-date').value,
-        waist: document.getElementById('ms-waist').value,
-        weight: document.getElementById('ms-weight').value
-      }));
-    } catch (e) {}
-  }
-  function loadMilestoneDraft() {
-    try {
-      const d = JSON.parse(localStorage.getItem('regimen_ms_draft') || 'null');
-      if (!d) return;
-      if (d.date) document.getElementById('ms-date').value = d.date;
-      if (d.waist) document.getElementById('ms-waist').value = d.waist;
-      if (d.weight) document.getElementById('ms-weight').value = d.weight;
-    } catch (e) {}
-  }
-  ['ms-date', 'ms-waist', 'ms-weight'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', saveMilestoneDraft);
-  });
-
-  loadMilestoneDraft();
   loadDailyQuote();
   updateStrategyPointer();
+  renderPlateBuilder('lunch');
+  renderPlateBuilder('supper');
   loadDayIntoForm(todayStr);
   recalcMeals();
+  renderMissedDaysBar();
+  renderWeeklyReport(getWeekStartISO(todayStr));
   renderMilestones();
   renderAnalytics();
 </script>
