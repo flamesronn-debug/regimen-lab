@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5-Month Body & Regimen Lab — Pro Edition v7 (Build-Your-Plate Lunch & Supper)</title>
+<title>5-Month Body & Regimen Lab — Pro Edition v8 (Flagship Edition)</title>
 <style>
   :root {
     --primary: #0d9488;
@@ -327,17 +327,192 @@
     .plate-row-3 { grid-template-columns: 1fr 1fr; }
   }
 
+
+  /* ===== PRO EDITION v8 UPGRADES ===== */
+  body.dark-mode {
+    --bg: #0b1120;
+    --card: #111827;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #1f2937;
+  }
+  body.dark-mode .nav-wrap { background: rgba(15,23,42,0.92); border-bottom-color: #1f2937; }
+  body.dark-mode .tabs { background: #1e293b; }
+  body.dark-mode .tab-btn { color: #cbd5e1; }
+  body.dark-mode .tab-btn.active { background: #0f766e; color: #ffffff; }
+  body.dark-mode .card, body.dark-mode .deficit-strip { background: #111827; border-color: #1f2937; }
+  body.dark-mode .card-header { border-bottom-color: #1f2937; }
+  body.dark-mode .card-header h2, body.dark-mode .def-item strong, body.dark-mode .stat-box .val,
+  body.dark-mode .wk-box .val, body.dark-mode .ex-info strong, body.dark-mode .plate-block-title,
+  body.dark-mode .w-day .wd-num { color: #f8fafc; }
+  body.dark-mode input[type="number"], body.dark-mode input[type="text"], body.dark-mode input[type="date"],
+  body.dark-mode input[type="time"], body.dark-mode select, body.dark-mode textarea {
+    background: #1e293b; color: #f8fafc; border-color: #334155;
+  }
+  body.dark-mode .plate-block, body.dark-mode .ex-row, body.dark-mode .stat-box, body.dark-mode .wk-box,
+  body.dark-mode .rescue-step, body.dark-mode .filler-pill, body.dark-mode .chip {
+    background: #1e293b; border-color: #334155; color: #e2e8f0;
+  }
+  body.dark-mode .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  body.dark-mode .pointer-box, body.dark-mode .unit-hint, body.dark-mode .insight-item {
+    background: #0f2a2a; border-color: #115e59; color: #99f6e4;
+  }
+  body.dark-mode .insight-item.warn { background: #2c2008; border-left-color: var(--warn); color: #fde68a; }
+  body.dark-mode .insight-item.alert { background: #2d1219; border-left-color: var(--danger); color: #fecdd3; }
+  body.dark-mode .meal-summary-bar { background: #0f2a2a; border-color: #115e59; color: #e2e8f0; }
+  body.dark-mode .junk-item-card { background: #2d1219; border-color: #881337; }
+  body.dark-mode .junk-item-top { color: #fecdd3; }
+  body.dark-mode th { background: #1e293b; color: #cbd5e1; }
+  body.dark-mode td, body.dark-mode th { border-bottom-color: #1f2937; }
+  body.dark-mode canvas:not(#confetti-canvas) { background: #0f172a; border-color: #334155; }
+  body.dark-mode .missed-bar { background: #2c2008; border-color: #b45309; }
+  body.dark-mode .missed-bar-head strong { color: #fde68a; }
+  body.dark-mode .missed-pill { background: #1e293b; color: #fde68a; border-color: #f59e0b; }
+  body.dark-mode .backfill-banner { background: #2c2008; color: #fde68a; border-color: #f59e0b; }
+  body.dark-mode .btn-sec { background: #1e293b; color: #e2e8f0; }
+  body.dark-mode .c-btn { background: #0f172a; color: #f8fafc; border-color: #334155; }
+  body.dark-mode .c-input { background: #0f172a !important; color: #f8fafc; }
+  body.dark-mode .badge-card { background: #1e293b; border-color: #334155; }
+  body.dark-mode .badge-card.unlocked { background: #0f2a2a; border-color: #0d9488; }
+  body.dark-mode .w-day.wd-clean { background: #064e3b; border-color: #10b981; }
+  body.dark-mode .w-day.wd-clean .wd-stat { color: #a7f3d0; }
+  body.dark-mode .w-day.wd-warn { background: #451a03; border-color: #f59e0b; }
+  body.dark-mode .w-day.wd-warn .wd-stat { color: #fde68a; }
+  body.dark-mode .w-day.wd-missed { background: #4c0519; border-color: #fb7185; }
+  body.dark-mode .w-day.wd-missed .wd-stat { color: #fecdd3; }
+  body.dark-mode .fasting-card { background: linear-gradient(135deg, #0f172a, #1e1b4b); }
+  body.dark-mode .preset-chip { background: #1e293b; border-color: #6366f1; color: #c7d2fe; }
+  body.dark-mode .water-cup { background: #1e293b; border-color: #334155; }
+
+  /* Calorie Ring Strip */
+  .ring-wrap {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .kcal-ring-svg { width: 76px; height: 76px; flex-shrink: 0; transform: rotate(-90deg); }
+  .kcal-ring-bg { fill: none; stroke: #e2e8f0; stroke-width: 8; }
+  body.dark-mode .kcal-ring-bg { stroke: #1e293b; }
+  .kcal-ring-fg {
+    fill: none; stroke: #0d9488; stroke-width: 8; stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;
+  }
+  .kcal-ring-box { position: relative; width: 76px; height: 76px; flex-shrink: 0; }
+  .kcal-ring-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; line-height: 1.1;
+  }
+
+  /* Presets */
+  .preset-bar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;
+  }
+  .preset-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #eef2ff; border: 1px solid #a5b4fc; color: #3730a3;
+    padding: 4px 9px; border-radius: 16px; font-size: 0.73rem; font-weight: 700; cursor: pointer;
+  }
+  .preset-chip .del-x { font-weight: 800; color: #e11d48; margin-left: 2px; cursor: pointer; }
+  .preset-save-btn {
+    background: #0d9488; color: white; border: none; padding: 5px 10px;
+    border-radius: 16px; font-size: 0.73rem; font-weight: 700; cursor: pointer;
+  }
+
+  /* Plate Balance Bar */
+  .plate-bal-wrap { margin-top: 8px; }
+  .plate-bal-bar {
+    display: flex; height: 10px; border-radius: 99px; overflow: hidden;
+    background: #e2e8f0; margin-bottom: 5px;
+  }
+  .pb-seg { height: 100%; transition: width 0.25s ease; }
+  .pb-legend { display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+  .pb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; }
+
+  /* Water Cups */
+  .water-cups-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .water-cup {
+    width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+    background: #f8fafc; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; cursor: pointer; opacity: 0.4; transition: all 0.15s ease; user-select: none;
+  }
+  .water-cup.filled { opacity: 1; background: #e0f2fe; border-color: #0284c7; transform: scale(1.06); }
+
+  /* Fasting Card */
+  .fasting-card {
+    background: linear-gradient(135deg, #1e1b4b, #312e81); color: white;
+    border-radius: 14px; padding: 12px 15px; margin-bottom: 16px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .fasting-card strong { font-size: 1.05rem; color: #fde047; }
+  .fasting-card span { font-size: 0.74rem; color: #c7d2fe; display: block; }
+
+  /* 150-Day Heatmap */
+  .heatmap-grid {
+    display: grid; grid-template-columns: repeat(15, 1fr); gap: 4px; margin-top: 8px;
+  }
+  .hm-cell {
+    aspect-ratio: 1; border-radius: 4px; background: #e2e8f0; cursor: pointer;
+    transition: transform 0.12s ease; border: 1px solid transparent;
+  }
+  .hm-cell:hover { transform: scale(1.22); z-index: 2; }
+  .hm-clean { background: #10b981; }
+  .hm-warn { background: #f59e0b; }
+  .hm-missed { background: #fecdd3; border-color: #f43f5e; }
+  .hm-future { background: #f1f5f9; opacity: 0.4; cursor: default; }
+  body.dark-mode .hm-future { background: #1e293b; }
+  .hm-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.7rem; color: var(--muted); margin-top: 8px; font-weight: 700; }
+
+  /* Chart Switcher */
+  .chart-tabs { display: flex; gap: 5px; flex-wrap: wrap; margin: 10px 0 8px; }
+  .chart-tab {
+    padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 16px;
+    background: #f8fafc; color: #334155; font-size: 0.73rem; font-weight: 700; cursor: pointer;
+  }
+  .chart-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+  body.dark-mode .chart-tab { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+
+  /* Achievement Badges */
+  .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .badge-card {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+    border: 1.5px solid #e2e8f0; border-radius: 12px; background: #f8fafc; opacity: 0.55;
+  }
+  .badge-card.unlocked { opacity: 1; background: #f0fdfa; border-color: #0d9488; }
+  .badge-ico { font-size: 1.4rem; }
+  .badge-meta strong { display: block; font-size: 0.8rem; }
+  .badge-meta span { font-size: 0.7rem; color: var(--muted); }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    background: transparent !important; border: none !important; border-radius: 0 !important;
+    pointer-events: none; z-index: 200; display: none;
+  }
+
+  /* Print / PDF Styling */
+  @media print {
+    header, .nav-wrap, .week-nav, #toast, #confetti-canvas, .btn-copy, .btn-sec { display: none !important; }
+    body { background: white !important; padding: 0 !important; color: #000 !important; }
+    .section-view { display: none !important; }
+    #tab-weekly { display: block !important; }
+    .card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; }
+  }
+  @media (max-width: 520px) {
+    .heatmap-grid { grid-template-columns: repeat(10, 1fr); }
+    .badge-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 </head>
 <body>
+<canvas id="confetti-canvas"></canvas>
 
 <header>
   <div class="header-top">
     <div>
       <h1>5-Month Body & Regimen Lab</h1>
-      <p>Build-Your-Plate Meals • Weekly Reports • Missed-Day Backfill</p>
+      <p>Pro v8 • Presets • Heatmap • Live Ring • Badges • Midnight Mode</p>
     </div>
-    <div class="streak-pill" id="header-streak">0 Days Logged</div>
+    <div style="display:flex;align-items:center;gap:6px;"><button class="q-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark Mode" style="padding:6px 10px;border-radius:20px;">🌙</button><div class="streak-pill" id="header-streak">0 Days Logged</div></div>
   </div>
 </header>
 
@@ -373,23 +548,36 @@
       </div>
     </div>
 
-    <!-- LIVE CALORIE DEFICIT METER (v3 Auto-Estimate) -->
-    <div class="deficit-strip" style="grid-template-columns: repeat(4, 1fr);">
-      <div class="def-item">
-        <strong id="meter-food">0 kcal</strong>
-        <span>Food Eaten (Live)</span>
+    <!-- LIVE CALORIE PROGRESS RING & METER (v8) -->
+    <div class="deficit-strip" style="display:flex;align-items:center;gap:14px;text-align:left;">
+      <div class="kcal-ring-box">
+        <svg class="kcal-ring-svg" viewBox="0 0 80 80">
+          <circle class="kcal-ring-bg" cx="40" cy="40" r="33"></circle>
+          <circle class="kcal-ring-fg" id="kcal-ring-fg" cx="40" cy="40" r="33" stroke-dasharray="207.35" stroke-dashoffset="207.35"></circle>
+        </svg>
+        <div class="kcal-ring-center">
+          <span id="kcal-ring-pct">0%</span>
+          <span style="font-size:0.56rem;color:var(--muted);font-weight:700;">TARGET</span>
+        </div>
       </div>
-      <div class="def-item">
-        <strong id="meter-burn">0 kcal</strong>
-        <span>Workout Burn (TUT)</span>
+      <div style="flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+        <div class="def-item"><strong id="meter-food">0 kcal</strong><span>Food Eaten</span></div>
+        <div class="def-item"><strong id="meter-burn">0 kcal</strong><span>Workout Burn</span></div>
+        <div class="def-item"><strong id="meter-target">~1,725 kcal</strong><span id="meter-target-lbl">Auto Target</span></div>
+        <div class="def-item"><strong id="meter-net" class="def-good">1,725 left</strong><span>Deficit Status</span></div>
       </div>
-      <div class="def-item">
-        <strong id="meter-target">~1,725 kcal</strong>
-        <span id="meter-target-lbl">Auto Target</span>
+    </div>
+
+    <!-- LIVE 16:8 FASTING WINDOW CLOCK (v8) -->
+    <div class="fasting-card" id="fasting-card">
+      <div>
+        <span style="text-transform:uppercase;font-weight:800;letter-spacing:0.5px;color:#a5b4fc;font-size:0.65rem;">16:8 Fasting Window Tracker</span>
+        <strong id="fasting-elapsed">--:--</strong>
+        <span id="fasting-status">Log a supper time to auto-track your overnight fast.</span>
       </div>
-      <div class="def-item">
-        <strong id="meter-net" class="def-good">1,725 left</strong>
-        <span>Deficit Status</span>
+      <div style="text-align:right;">
+        <span style="font-size:0.66rem;color:#c7d2fe;">16h Goal Opens</span>
+        <strong id="fasting-goal-time" style="font-size:0.95rem;color:#67e8f9;">--</strong>
       </div>
     </div>
 
@@ -701,10 +889,11 @@
         </div>
         <div>
           <label class="field-label" style="margin-top:0;">Water Drank (Cups / 250ml)</label>
-          <input type="number" id="water-cups" value="6" min="0" max="25" onchange="autoSaveCurrentDay()">
+          <input type="number" id="water-cups" value="6" min="0" max="25" oninput="renderWaterCups(); autoSaveCurrentDay();">
         </div>
       </div>
 
+      <div class="water-cups-row" id="water-cups-row" title="Tap a glass to set water count"></div>
       <label class="field-label">Appetite & Craving Intensity (1–5)</label>
       <div class="chip-group" data-single="appetite">
         <div class="chip" data-val="1">1 (Very Low)</div>
@@ -742,7 +931,7 @@
       <div class="card-header">
         <h2>Weekly Report Card</h2>
         <div style="display:flex; gap:6px; align-items:center;">
-          <button class="btn-copy" onclick="copyWeeklyReport()">Copy Summary</button>
+          <button class="btn-copy" onclick="copyWeeklyReport()">Copy</button><button class="btn-copy" style="background:#dcfce7;color:#166534;border-color:#86efac;" onclick="window.print()">Print / PDF</button>
           <span class="badge indigo" id="wk-range-badge">Mon – Sun</span>
         </div>
       </div>
@@ -923,8 +1112,35 @@
         <div class="stat-box"><div class="val" id="stat-clean">0%</div><div class="lbl">Junk-Free Clean Days</div></div>
         <div class="stat-box"><div class="val" id="stat-sleep-water">--</div><div class="lbl">Avg Sleep / Avg Water</div></div>
       </div>
-      <label class="field-label">Waist Trajectory Across Milestones (cm)</label>
-      <canvas id="waist-chart" width="620" height="190"></canvas>
+      <div class="chart-tabs">
+        <button class="chart-tab active" onclick="switchLabChart('waist', this)">Waist Curve</button>
+        <button class="chart-tab" onclick="switchLabChart('kcal', this)">Daily kcal vs Target</button>
+        <button class="chart-tab" onclick="switchLabChart('junk', this)">Weekly Junk</button>
+        <button class="chart-tab" onclick="switchLabChart('strength', this)">Strength Growth</button>
+      </div>
+      <canvas id="waist-chart" width="620" height="200"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>5-Month Consistency Heatmap</h2>
+        <span class="badge saved">Tap Any Day</span>
+      </div>
+      <span class="hint">Every square is one day (oldest → today). Tap a square to view, edit, or backfill that date.</span>
+      <div class="heatmap-grid" id="heatmap-grid"></div>
+      <div class="hm-legend">
+        <span><i class="pb-dot" style="background:#10b981;"></i>Clean Day</span>
+        <span><i class="pb-dot" style="background:#f59e0b;"></i>Junk / Over Target</span>
+        <span><i class="pb-dot" style="background:#fecdd3;border:1px solid #f43f5e;"></i>Missed</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Streak Badges &amp; Milestones</h2>
+        <span class="badge indigo" id="badges-count-badge">0 / 8 Unlocked</span>
+      </div>
+      <div class="badge-grid" id="badges-grid"></div>
     </div>
 
     <div class="card">
@@ -1027,6 +1243,7 @@
     d.setDate(d.getDate() + diff);
     return toLocalISO(d);
   }
+  var activeLabChart = 'waist';
   let formDirty = false;
   let activeWeekStart = null;
   const todayStr = toLocalISO(new Date());
@@ -1386,7 +1603,15 @@
       `<div class="chip ${p.condiments.includes(c) ? 'selected' : ''}" onclick="togglePlateArr('${prefix}','condiments','${c}')">${c}</div>`
     ).join("");
 
+    const presets = getMealPresets(prefix);
+    const presetHtml = presets.map((pr, idx) =>
+      `<span class="preset-chip" onclick="applyMealPreset('${prefix}',${idx})">${escapeAttr(pr.name)}<span class="del-x" onclick="event.stopPropagation();deleteMealPreset('${prefix}',${idx})">×</span></span>`
+    ).join('');
     wrap.innerHTML = `
+      <div class="preset-bar">
+        <button class="preset-save-btn" onclick="saveCurrentAsPreset('${prefix}')">+ Save as Usual</button>
+        ${presetHtml || '<span style="font-size:0.71rem;color:var(--muted);">Save favorite meals for 1-tap logging</span>'}
+      </div>
       <label class="skip-toggle">
         <input type="checkbox" ${p.skipped ? 'checked' : ''} onchange="setPlateField('${prefix}','skipped',this.checked)">
         Skipped / Light Fruit Only
@@ -1485,6 +1710,7 @@
       <div class="meal-summary-bar" id="${prefix}-summary-bar">
         <strong>Plate Summary:</strong> ${buildMealSummary(p)}
       </div>
+      <div class="plate-bal-wrap" id="${prefix}-plate-balance">${renderPlateBalanceHTML(p)}</div>
     `;
   }
 
@@ -1553,6 +1779,8 @@
     if (lh) lh.innerText = getLegumeHint(p);
     const sb = document.getElementById(prefix + "-summary-bar");
     if (sb) sb.innerHTML = `<strong>Plate Summary:</strong> ${buildMealSummary(p)}`;
+    const pb = document.getElementById(prefix + '-plate-balance');
+    if (pb) pb.innerHTML = renderPlateBalanceHTML(p);
     recalcMeals();
     autoSaveCurrentDay();
   }
@@ -1866,6 +2094,16 @@
       netEl.innerText = `+${Math.abs(remaining).toLocaleString()} over`;
       netEl.className = 'def-bad';
     }
+    const ring = document.getElementById('kcal-ring-fg');
+    const ringPct = document.getElementById('kcal-ring-pct');
+    if (ring && ringPct) {
+      const circ = 207.35;
+      const ratio = target > 0 ? Math.max(0, net / target) : 0;
+      const pct = Math.round(ratio * 100);
+      ring.style.strokeDashoffset = String(circ * (1 - Math.min(1, ratio)));
+      ring.style.stroke = pct > 100 ? '#e11d48' : (pct > 85 ? '#f59e0b' : '#0d9488');
+      ringPct.innerText = `${pct}%`;
+    }
   }
 
   function computeDailyScore(entry) {
@@ -1958,6 +2196,7 @@
   function lockInAndScoreToday() {
     autoSaveCurrentDay();
     const entry = collectFormEntry();
+    if (entry.score >= 85 || entry.junkKcal === 0) launchConfetti();
     showToast(`Locked in! Today's Score: ${entry.score}/100`);
   }
 
@@ -1996,6 +2235,7 @@
 
     document.getElementById('sleep-hrs').value = 7;
     document.getElementById('water-cups').value = 0;
+    renderWaterCups();
     setSelectedChips('appetite', '2');
     setSelectedChips('digestion', 'Normal');
     setSelectedChips('mindset', 'Trusting the 5-Month Process');
@@ -2098,6 +2338,7 @@
 
     document.getElementById('sleep-hrs').value = log.sleepHrs ?? 7;
     document.getElementById('water-cups').value = log.waterCups ?? 6;
+    renderWaterCups();
     setSelectedChips('appetite', String(log.appetite ?? 2));
     setSelectedChips('digestion', log.digestion || 'Normal');
     setSelectedChips('mindset', log.mindset || 'Trusting the 5-Month Process');
@@ -2275,7 +2516,10 @@
       const lowSleep = logs.filter(l => l.sleepHrs < 6.5).length;
       if (lowSleep > 0) box.innerHTML += `<div class="insight-item warn"><strong>Sleep Check:</strong> ${lowSleep} day(s) under 6.5h sleep. Protect 7–8h to calm cravings.</div>`;
     }
-    drawWaistChart(ms);
+    renderActiveLabChart();
+    renderHeatmap();
+    renderBadges();
+    updateFastingClock();
   }
 
   function editLog(dateStr) {
@@ -2668,7 +2912,329 @@
   renderMissedDaysBar();
   renderWeeklyReport(getWeekStartISO(todayStr));
   renderMilestones();
+  applySavedTheme();
+  renderWaterCups();
+  updateFastingClock();
+  setInterval(updateFastingClock, 60000);
   renderAnalytics();
+
+  // =========================================================================
+  // PRO EDITION v8: DARK MODE, PRESETS, BALANCE BAR, WATER CUPS, FASTING,
+  // HEATMAP, MULTI-CHART, BADGES & CONFETTI
+  // =========================================================================
+  
+
+  function applySavedTheme() {
+    const isDark = localStorage.getItem('regimen_theme') === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) btn.innerText = isDark ? '☀️' : '🌙';
+  }
+  function toggleTheme() {
+    const nextDark = !document.body.classList.contains('dark-mode');
+    document.body.classList.toggle('dark-mode', nextDark);
+    localStorage.setItem('regimen_theme', nextDark ? 'dark' : 'light');
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) btn.innerText = nextDark ? '☀️' : '🌙';
+    renderActiveLabChart();
+  }
+
+  // Presets ("My Usual Plates")
+  function getMealPresets(prefix) {
+    return JSON.parse(localStorage.getItem('regimen_presets_' + prefix) || '[]');
+  }
+  function saveCurrentAsPreset(prefix) {
+    const p = mealPlates[prefix];
+    const suggested = buildMealSummary(p).slice(0, 34);
+    const name = prompt(`Name this usual ${prefix} plate:`, suggested);
+    if (!name || !name.trim()) return;
+    const list = getMealPresets(prefix);
+    list.unshift({ name: name.trim(), plate: JSON.parse(JSON.stringify(p)) });
+    localStorage.setItem('regimen_presets_' + prefix, JSON.stringify(list.slice(0, 12)));
+    renderPlateBuilder(prefix);
+    showToast(`Saved "${name.trim()}" preset!`);
+  }
+  function applyMealPreset(prefix, idx) {
+    const list = getMealPresets(prefix);
+    if (!list[idx]) return;
+    mealPlates[prefix] = Object.assign(defaultPlateState(prefix), JSON.parse(JSON.stringify(list[idx].plate)));
+    renderPlateBuilder(prefix);
+    recalcMeals();
+    autoSaveCurrentDay();
+    showToast(`Loaded "${list[idx].name}"!`);
+  }
+  function deleteMealPreset(prefix, idx) {
+    const list = getMealPresets(prefix);
+    list.splice(idx, 1);
+    localStorage.setItem('regimen_presets_' + prefix, JSON.stringify(list));
+    renderPlateBuilder(prefix);
+  }
+
+  // Live Plate-Balance Bar
+  function renderPlateBalanceHTML(p) {
+    if (p.skipped) return '';
+    let starch = 0, mboga = 0, legume = 0, protein = 0, extras = 0;
+    if (p.starchType !== 'None' && p.starchQty > 0) starch = Math.max(20, p.starchQty * (p.starchUnit === 'plate' ? 200 : (p.starchUnit === 'tbsp' ? 18 : 65)));
+    if (p.mbogaTypes.length) mboga = ({ '¼ cup / small side': 40, '½ cup / ½ handful': 75, '1 full handful / bowl': 130, '2+ full handfuls': 210 }[p.mbogaQty] || 80);
+    if (p.legumeType !== 'None' && p.legumeQty > 0) legume = Math.max(20, p.legumeQty * (p.legumeUnit === 'plate' ? 180 : (p.legumeUnit === 'tbsp' ? 22 : 60)));
+    if (p.proteinType !== 'None' && p.proteinQty > 0) protein = 110;
+    if (p.avocado !== 'None') extras += 45;
+    if (p.extraOil !== '0 tsp') extras += 45;
+    if (p.drink !== 'Plain water') extras += 50;
+    if (p.condiments.length) extras += 30;
+    const sum = starch + mboga + legume + protein + extras;
+    if (!sum) return '';
+    const pct = v => Math.round((v / sum) * 100);
+    return `
+      <div class="plate-bal-bar">
+        <div class="pb-seg" style="width:${pct(starch)}%;background:#f59e0b;"></div>
+        <div class="pb-seg" style="width:${pct(mboga)}%;background:#10b981;"></div>
+        <div class="pb-seg" style="width:${pct(legume)}%;background:#6366f1;"></div>
+        <div class="pb-seg" style="width:${pct(protein)}%;background:#ef4444;"></div>
+        <div class="pb-seg" style="width:${pct(extras)}%;background:#64748b;"></div>
+      </div>
+      <div class="pb-legend">
+        ${starch ? `<span><i class="pb-dot" style="background:#f59e0b;"></i>Starch ${pct(starch)}%</span>` : ''}
+        ${mboga ? `<span><i class="pb-dot" style="background:#10b981;"></i>Mboga ${pct(mboga)}%</span>` : ''}
+        ${legume ? `<span><i class="pb-dot" style="background:#6366f1;"></i>Legumes ${pct(legume)}%</span>` : ''}
+        ${protein ? `<span><i class="pb-dot" style="background:#ef4444;"></i>Protein ${pct(protein)}%</span>` : ''}
+        ${extras ? `<span><i class="pb-dot" style="background:#64748b;"></i>Extras ${pct(extras)}%</span>` : ''}
+      </div>`;
+  }
+
+  // Tappable Water Cups
+  function renderWaterCups() {
+    const row = document.getElementById('water-cups-row');
+    const inp = document.getElementById('water-cups');
+    if (!row || !inp) return;
+    const val = parseInt(inp.value) || 0;
+    const total = Math.max(10, Math.min(16, val));
+    let html = '';
+    for (let i = 1; i <= total; i++) {
+      html += `<div class="water-cup ${i <= val ? 'filled' : ''}" onclick="setWaterCups(${i})" title="${i} cup(s)">💧</div>`;
+    }
+    row.innerHTML = html;
+  }
+  function setWaterCups(n) {
+    const inp = document.getElementById('water-cups');
+    if (!inp) return;
+    inp.value = n;
+    renderWaterCups();
+    autoSaveCurrentDay();
+  }
+
+  // Automatic 16:8 Fasting Window Tracker
+  function updateFastingClock() {
+    const el = document.getElementById('fasting-elapsed');
+    const st = document.getElementById('fasting-status');
+    const gt = document.getElementById('fasting-goal-time');
+    if (!el || !st || !gt) return;
+    const logs = getLogs().filter(l => l.supperTime && /^\d{2}:\d{2}$/.test(l.supperTime)).sort((a, b) => b.date.localeCompare(a.date));
+    if (!logs.length) {
+      el.innerText = '--:--';
+      gt.innerText = '--';
+      st.innerText = 'Log a supper time to auto-track your 16h overnight fast.';
+      return;
+    }
+    const last = logs[0];
+    const [hh, mm] = last.supperTime.split(':').map(Number);
+    const startDt = parseLocalISO(last.date);
+    startDt.setHours(hh, mm, 0, 0);
+    const diffMs = Date.now() - startDt.getTime();
+    if (diffMs < 0) {
+      el.innerText = 'Scheduled';
+      gt.innerText = last.supperTime;
+      st.innerText = `Supper logged for ${last.supperTime}.`;
+      return;
+    }
+    const hrs = Math.floor(diffMs / 3600000);
+    const mins = Math.floor((diffMs % 3600000) / 60000);
+    el.innerText = `${hrs}h ${String(mins).padStart(2, '0')}m`;
+    const goalDt = new Date(startDt.getTime() + 16 * 3600000);
+    gt.innerText = goalDt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    st.innerText = hrs >= 16 ? `16h fast reached! Window open (since ${formatShortDate(last.date)} ${last.supperTime}).` : `${16 - hrs - (mins > 0 ? 1 : 0)}h ${60 - mins}m left until 16h (from ${formatShortDate(last.date)} ${last.supperTime}).`;
+  }
+
+  // 150-Day Consistency Heatmap
+  function renderHeatmap() {
+    const grid = document.getElementById('heatmap-grid');
+    if (!grid) return;
+    const logs = getLogs();
+    const map = {};
+    logs.forEach(l => { map[l.date] = l; });
+    const count = 90; // crisp 90-day view (6 rows on desktop, 9 on mobile)
+    let html = '';
+    for (let i = count - 1; i >= 0; i--) {
+      const d = addDaysISO(todayStr, -i);
+      const l = map[d];
+      let cls = 'hm-missed';
+      let label = `${formatShortDate(d)}: Missed (tap to backfill)`;
+      if (l) {
+        const clean = (l.junkKcal || 0) === 0 && (l.overTargetKcal || 0) === 0;
+        cls = clean ? 'hm-clean' : 'hm-warn';
+        label = `${formatShortDate(d)}: ${l.score || '--'}/100 (${l.totalFood || 0} kcal)`;
+      } else if (d === todayStr) {
+        cls = 'hm-future';
+        label = `Today (${formatShortDate(d)}): Not logged yet`;
+      }
+      html += `<div class="hm-cell ${cls}" title="${label}" onclick="jumpToDate('${d}')"></div>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  // Multi-Chart Switcher
+  function switchLabChart(type, btn) {
+    activeLabChart = type;
+    document.querySelectorAll('.chart-tab').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderActiveLabChart();
+  }
+
+  function renderActiveLabChart() {
+    const ms = getMilestones();
+    if (activeLabChart === 'waist') { drawWaistChart(ms); return; }
+    const canvas = document.getElementById('waist-chart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const isDark = document.body.classList.contains('dark-mode');
+    const txtColor = isDark ? '#cbd5e1' : '#334155';
+    const gridColor = isDark ? '#334155' : '#e2e8f0';
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const logs = getLogs();
+    if (!logs.length) {
+      ctx.fillStyle = txtColor; ctx.font = '13px sans-serif';
+      ctx.fillText('Log daily entries to unlock this chart.', 24, 100);
+      return;
+    }
+
+    const pad = 34, w = canvas.width - pad * 2, h = canvas.height - pad * 2;
+    if (activeLabChart === 'kcal') {
+      const slice = logs.slice(-21);
+      const maxV = Math.max(2200, ...slice.map(l => Math.max(l.totalFood || 0, l.autoTarget || 1700)));
+      const bw = Math.max(8, (w / slice.length) - 4);
+      slice.forEach((l, i) => {
+        const x = pad + i * (w / slice.length);
+        const val = l.totalFood || 0;
+        const bh = (val / maxV) * h;
+        const over = val > (l.autoTarget || getAutoTargetKcal());
+        ctx.fillStyle = over ? '#e11d48' : '#0d9488';
+        ctx.fillRect(x, canvas.height - pad - bh, bw, bh);
+        if (i % Math.ceil(slice.length / 7) === 0) {
+          ctx.fillStyle = txtColor; ctx.font = '9px sans-serif';
+          ctx.fillText(l.date.slice(5), x, canvas.height - 12);
+        }
+      });
+      const avgT = slice.reduce((s, l) => s + (l.autoTarget || getAutoTargetKcal()), 0) / slice.length;
+      const ty = canvas.height - pad - (avgT / maxV) * h;
+      ctx.setLineDash([5, 5]); ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pad, ty); ctx.lineTo(canvas.width - pad, ty); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#f59e0b'; ctx.font = 'bold 10px sans-serif';
+      ctx.fillText(`Target ~${Math.round(avgT)} kcal`, pad + 4, Math.max(14, ty - 5));
+    } else if (activeLabChart === 'junk') {
+      const weeks = getAvailableWeekStarts().slice(0, 8).reverse();
+      const vals = weeks.map(ws => computeWeekStats(ws).totalJunk);
+      const maxV = Math.max(300, ...vals);
+      const bw = Math.max(18, (w / Math.max(1, weeks.length)) - 10);
+      weeks.forEach((ws, i) => {
+        const x = pad + i * (w / weeks.length) + 5;
+        const bh = (vals[i] / maxV) * h;
+        ctx.fillStyle = vals[i] === 0 ? '#10b981' : '#e11d48';
+        ctx.fillRect(x, canvas.height - pad - bh, bw, bh);
+        ctx.fillStyle = txtColor; ctx.font = 'bold 10px sans-serif';
+        ctx.fillText(String(vals[i]), x + 2, canvas.height - pad - bh - 5);
+        ctx.font = '9px sans-serif';
+        ctx.fillText(formatShortDate(ws), x, canvas.height - 12);
+      });
+    } else if (activeLabChart === 'strength') {
+      const slice = logs.slice(-21);
+      const vals = slice.map(l => (l.squats || 0) + (l.pushups || 0) + (l.sitUps || 0) + (l.legRaises || 0));
+      const maxV = Math.max(20, ...vals);
+      ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad, canvas.height - pad); ctx.lineTo(canvas.width - pad, canvas.height - pad); ctx.stroke();
+      ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 3; ctx.beginPath();
+      slice.forEach((l, i) => {
+        const x = pad + (slice.length === 1 ? w / 2 : (i / (slice.length - 1)) * w);
+        const y = canvas.height - pad - (vals[i] / maxV) * h;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      slice.forEach((l, i) => {
+        const x = pad + (slice.length === 1 ? w / 2 : (i / (slice.length - 1)) * w);
+        const y = canvas.height - pad - (vals[i] / maxV) * h;
+        ctx.fillStyle = '#6366f1'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.fillStyle = txtColor; ctx.font = 'bold 10px sans-serif';
+      ctx.fillText(`Total Reps / Day (Max ${maxV})`, pad + 4, 16);
+    }
+  }
+
+  // Streak Badges
+  function computeCurrentStreak(logs) {
+    const set = new Set(logs.map(l => l.date));
+    let streak = 0;
+    let cur = set.has(todayStr) ? todayStr : addDaysISO(todayStr, -1);
+    while (set.has(cur) && streak < 365) { streak++; cur = addDaysISO(cur, -1); }
+    return streak;
+  }
+  function renderBadges() {
+    const grid = document.getElementById('badges-grid');
+    const cb = document.getElementById('badges-count-badge');
+    if (!grid) return;
+    const logs = getLogs();
+    const ms = getMilestones();
+    const streak = computeCurrentStreak(logs);
+    const cleanTotal = logs.filter(l => (l.junkKcal || 0) === 0).length;
+    const maxSquats = logs.length ? Math.max(...logs.map(l => l.squats || 0)) : 0;
+    const totalPlank = logs.reduce((s, l) => s + (l.plankSec || 0), 0);
+    const hydroDays = logs.filter(l => (l.waterCups || 0) >= 8).length;
+    const hasM1 = ms.some(m => m.stage === 'Day 1 Baseline') && ms.some(m => m.stage === 'Month 1');
+
+    const list = [
+      { ico: '🌱', title: 'First Step', desc: 'Log your first day', ok: logs.length >= 1 },
+      { ico: '🔥', title: '3-Day Streak', desc: `${Math.min(streak,3)}/3 consecutive days`, ok: streak >= 3 },
+      { ico: '⚡', title: '7-Day Streak', desc: `${Math.min(streak,7)}/7 consecutive days`, ok: streak >= 7 },
+      { ico: '🥗', title: 'Clean Week', desc: `${Math.min(cleanTotal,7)}/7 junk-free days`, ok: cleanTotal >= 7 },
+      { ico: '🦵', title: '100 Squats Day', desc: `Best: ${maxSquats}/100 reps`, ok: maxSquats >= 100 },
+      { ico: '🧱', title: '10-Min Plank Club', desc: `${totalPlank}/600 total sec`, ok: totalPlank >= 600 },
+      { ico: '💧', title: 'Hydration Hero', desc: `${Math.min(hydroDays,5)}/5 days with 8+ cups`, ok: hydroDays >= 5 },
+      { ico: '🏆', title: 'Month 1 Complete', desc: 'Day 1 + Month 1 saved', ok: hasM1 }
+    ];
+    const unlockedCount = list.filter(b => b.ok).length;
+    if (cb) cb.innerText = `${unlockedCount} / ${list.length} Unlocked`;
+    grid.innerHTML = list.map(b =>
+      `<div class="badge-card ${b.ok ? 'unlocked' : ''}"><div class="badge-ico">${b.ico}</div><div class="badge-meta"><strong>${b.title}</strong><span>${b.desc}</span></div></div>`
+    ).join('');
+  }
+
+  // Lightweight Celebration Confetti
+  function launchConfetti() {
+    const c = document.getElementById('confetti-canvas');
+    if (!c) return;
+    c.style.display = 'block'; c.width = window.innerWidth; c.height = window.innerHeight;
+    const ctx = c.getContext('2d');
+    const colors = ['#0d9488', '#10b981', '#f59e0b', '#6366f1', '#ec4899', '#38bdf8'];
+    const parts = Array.from({ length: 70 }, () => ({
+      x: Math.random() * c.width, y: -20 - Math.random() * 80,
+      vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4,
+      r: 4 + Math.random() * 5, col: colors[Math.floor(Math.random() * colors.length)],
+      life: 0
+    }));
+    let frame = 0;
+    function tick() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      parts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life++;
+        ctx.fillStyle = p.col;
+        ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+      });
+      if (++frame < 110) requestAnimationFrame(tick);
+      else { ctx.clearRect(0, 0, c.width, c.height); c.style.display = 'none'; }
+    }
+    tick();
+  }
+
 </script>
 </body>
 </html>
